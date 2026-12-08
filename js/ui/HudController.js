@@ -96,6 +96,31 @@ export class HudController {
       items.push({ villagerSlot: v.slot, el: vBtn });
     });
 
+    // Plaza Pet Gacha Capsule Machine label
+    const gachaBtn = document.createElement('button');
+    gachaBtn.type = 'button';
+    gachaBtn.className = 'world-label world-label--villager';
+    gachaBtn.style.display = 'none';
+    const gIcon = document.createElement('span');
+    gIcon.className = 'world-label__icon';
+    gIcon.textContent = '🎰';
+    const gWrap = document.createElement('div');
+    const gTitle = document.createElement('div');
+    gTitle.className = 'world-label__title';
+    gTitle.textContent = '寵物扭蛋機';
+    const gSub = document.createElement('div');
+    gSub.className = 'world-label__sub';
+    gSub.textContent = '3 🌟 星幣抽跟班';
+    gWrap.append(gTitle, gSub);
+    gachaBtn.append(gIcon, gWrap);
+    gachaBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.closeDrawers();
+      this.engine.navigateToGacha();
+    });
+    this.worldLabelsContainer.appendChild(gachaBtn);
+    items.push({ isGachaMachine: true, el: gachaBtn });
+
     this.indoorExitDoorEl?.addEventListener('click', (e) => {
       e.stopPropagation();
       this.engine.exitIndoorToTown();
@@ -162,10 +187,40 @@ export class HudController {
       }
     });
 
-    // Camera Controls
-    document.getElementById('btn-zoom-in')?.addEventListener('click', () => this.engine.zoomCamera(-1.8));
-    document.getElementById('btn-zoom-out')?.addEventListener('click', () => this.engine.zoomCamera(1.8));
+    // Camera & Pop-out Drawers
     document.getElementById('btn-cam-reset')?.addEventListener('click', () => this.engine.resetCamera());
+
+    document.getElementById('btn-toggle-dpad')?.addEventListener('click', () => {
+      document.getElementById('dpad-card')?.classList.toggle('is-collapsed');
+    });
+
+    document.getElementById('btn-toggle-stages')?.addEventListener('click', () => {
+      const drawer = document.getElementById('stage-drawer');
+      const toolDrawer = document.getElementById('tool-drawer');
+      toolDrawer?.classList.add('hidden');
+      document.getElementById('btn-toggle-toolbag')?.setAttribute('aria-expanded', 'false');
+      const willShow = drawer?.classList.contains('hidden');
+      drawer?.classList.toggle('hidden');
+      document.getElementById('btn-toggle-stages')?.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+      const chev = document.getElementById('stages-chevron');
+      if (chev) chev.textContent = willShow ? '▴' : '▾';
+    });
+
+    document.getElementById('btn-toggle-toolbag')?.addEventListener('click', () => {
+      const toolDrawer = document.getElementById('tool-drawer');
+      const stageDrawer = document.getElementById('stage-drawer');
+      stageDrawer?.classList.add('hidden');
+      document.getElementById('btn-toggle-stages')?.setAttribute('aria-expanded', 'false');
+      const chev = document.getElementById('stages-chevron');
+      if (chev) chev.textContent = '▾';
+      const willShow = toolDrawer?.classList.contains('hidden');
+      toolDrawer?.classList.toggle('hidden');
+      document.getElementById('btn-toggle-toolbag')?.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+    });
+
+    document.getElementById('canvas-container')?.addEventListener('pointerdown', () => {
+      this.closeDrawers();
+    });
 
     // Fullscreen
     document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
@@ -193,11 +248,36 @@ export class HudController {
     this.refreshAll();
   }
 
+  closeDrawers() {
+    document.getElementById('stage-drawer')?.classList.add('hidden');
+    document.getElementById('tool-drawer')?.classList.add('hidden');
+    document.getElementById('btn-toggle-stages')?.setAttribute('aria-expanded', 'false');
+    document.getElementById('btn-toggle-toolbag')?.setAttribute('aria-expanded', 'false');
+    const chev = document.getElementById('stages-chevron');
+    if (chev) chev.textContent = '▾';
+  }
+
   refreshAll() {
     const profile = this.store.getProfile();
     const town = this.store.getTown();
 
     document.getElementById('bells-count').textContent = town.bells.toLocaleString();
+    const starEl = document.getElementById('star-tokens-count');
+    if (starEl) starEl.textContent = String(town.starTokens ?? 0);
+
+    const comboPill = document.getElementById('hud-combo-pill');
+    const comboCountEl = document.getElementById('hud-combo-count');
+    if (comboPill && comboCountEl) {
+      if ((town.comboStreak || 0) >= 2) {
+        comboPill.classList.remove('hidden');
+        comboPill.classList.toggle('combo-pill--fever', town.comboStreak >= 5);
+        comboCountEl.textContent = town.comboStreak >= 5 ? `x${town.comboStreak} ⚡` : `x${town.comboStreak}`;
+      } else {
+        comboPill.classList.add('hidden');
+        comboPill.classList.remove('combo-pill--fever');
+      }
+    }
+
     document.getElementById('player-name-label').textContent = profile.playerName;
     document.getElementById('sound-label').textContent = profile.soundEnabled ? '音效開' : '已靜音';
     document.getElementById('sound-icon').textContent = profile.soundEnabled ? '🔊' : '🔇';
@@ -208,7 +288,11 @@ export class HudController {
     if (jBadge) jBadge.textContent = String(pendingCount);
 
     const expBadge = document.getElementById('expand-level-badge');
-    if (expBadge) expBadge.textContent = `屋Lv.${town.indoorLv}•園Lv.${town.outdoorLv}`;
+    if (expBadge) expBadge.textContent = `屋${town.indoorLv}•園${town.outdoorLv}`;
+
+    const toolIcons = { rod: '🎣', water: '🚿', shovel: '⛏️', axe: '🪓', net: '🕸️' };
+    const bagIconEl = document.getElementById('active-tool-icon');
+    if (bagIconEl) bagIconEl.textContent = toolIcons[town.currentTool] || '🕸️';
 
     const lightBtn = document.getElementById('btn-lighting');
     if (lightBtn) {
@@ -250,7 +334,10 @@ export class HudController {
       pill.type = 'button';
       pill.className = `stage-pill ${isDone ? 'stage-pill--done' : ''}`;
       pill.textContent = `${st.shortTab} ${done}/${qs.length}`;
-      pill.addEventListener('click', () => this.engine.navigateToSlot(st.buildingSlot));
+      pill.addEventListener('click', () => {
+        this.closeDrawers();
+        this.engine.navigateToSlot(st.buildingSlot);
+      });
       bar.appendChild(pill);
     });
 
@@ -260,7 +347,7 @@ export class HudController {
     }) || this.activePack.stages[0];
 
     const guideTxt = document.getElementById('guide-btn-text');
-    if (guideTxt && nextStage) guideTxt.textContent = `帶路去第 ${nextStage.num} 關`;
+    if (guideTxt && nextStage) guideTxt.textContent = `第 ${nextStage.num} 關`;
   }
 
   #updateWorldLabelsContent(prog) {
@@ -290,11 +377,11 @@ export class HudController {
       outDock?.classList.add('hidden');
       inHud?.classList.remove('hidden');
       furnEditPill?.classList.add('hidden');
-      if (homeBtnTxt) homeBtnTxt.textContent = '返小鎮大街';
+      if (homeBtnTxt) homeBtnTxt.textContent = '回大街';
     } else {
       inHud?.classList.add('hidden');
       outDock?.classList.remove('hidden');
-      if (homeBtnTxt) homeBtnTxt.textContent = '返自己屋企';
+      if (homeBtnTxt) homeBtnTxt.textContent = '返屋企';
     }
   }
 
@@ -313,17 +400,18 @@ export class HudController {
       if (ctaIconEl) ctaIconEl.textContent = target.icon;
       if (ctaLabelEl) ctaLabelEl.textContent = target.ctaLabel;
     } else {
-      const tool = this.store.getTown().currentTool;
+      const town = this.store.getTown();
+      const tool = town.currentTool;
       const toolIcons = { rod: '🎣', water: '🚿', shovel: '⛏️', axe: '🪓', net: '🦋' };
       const toolLabels = {
-        rod: '河邊拋竿釣魚',
-        water: '花圃淋水灌溉',
-        shovel: '鏟子掘地尋寶',
-        axe: '揮動斧頭搖樹',
-        net: '揮網捉昆蟲'
+        rod: `釣魚 (${town.fishBaits})`,
+        water: `淋水 (${town.waterDrops})`,
+        shovel: `掘寶 (${town.shovelCharges ?? 0})`,
+        axe: '搖樹摘果',
+        net: `捉昆蟲 (${town.bugNets})`
       };
       if (ctaIconEl) ctaIconEl.textContent = toolIcons[tool] || '🦋';
-      if (ctaLabelEl) ctaLabelEl.textContent = toolLabels[tool] || '揮網捉昆蟲';
+      if (ctaLabelEl) ctaLabelEl.textContent = toolLabels[tool] || `捉昆蟲 (${town.bugNets})`;
     }
   }
 

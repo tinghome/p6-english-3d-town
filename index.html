@@ -40,81 +40,69 @@
     </button>
   </div>
 
-  <!-- TOP HUD BAR -->
+  <!-- MINIMALIST CORNER HUD -->
   <header class="hud-header">
-    <div class="valley-bar hud-shell">
-      <div class="hud-row">
-        <!-- Left Cluster -->
-        <div class="hud-group">
-          <button id="btn-open-toolbox" type="button" class="valley-pill" aria-label="打開選單與工具箱">
-            <span>🏝️</span>
-            <span>選單</span>
-          </button>
+    <div class="hud-top-bar">
+      <!-- Top-Left Corner Cluster -->
+      <div class="hud-corner hud-corner--left">
+        <button id="btn-open-toolbox" type="button" class="valley-pill hud-pill--phone" aria-label="打開小鎮手機選單">
+          <span>📱</span>
+          <span>手機</span>
+        </button>
 
-          <button id="btn-switch-pack" type="button" class="valley-pill hud-pill--pack" title="點擊切換學習單元資料片">
-            <span>🔄</span>
-            <span id="active-pack-label">📘 呈分試衝刺</span>
-          </button>
+        <button id="btn-open-journal" type="button" class="valley-pill hud-pill--journal" aria-label="打開學習日記與錯題">
+          <span>📓</span>
+          <span>日記</span>
+          <span id="journal-mistake-count" class="badge-count">0</span>
+        </button>
 
-          <div class="valley-pill hud-pill--coins" aria-label="目前鈴錢">
-            <span>💰</span>
-            <span id="bells-count">1,200</span>
-          </div>
+        <button id="btn-open-gacha" type="button" class="valley-pill hud-pill--stars" title="前往或打開星光小寵物扭蛋" aria-label="星光小寵物扭蛋">
+          <span>🎰</span>
+          <span id="star-tokens-count">2</span>
+          <span>🌟</span>
+        </button>
+      </div>
 
-          <button id="btn-sound" type="button" class="valley-pill hud-pill--sound" aria-label="切換音效及朗讀">
-            <span id="sound-icon">🔊</span>
-            <span id="sound-label">音效開</span>
-          </button>
-
-          <button id="btn-lang-toggle" type="button" class="valley-pill" aria-label="切換解說語言">
-            <span>🌐</span>
-            <span id="lang-label">中/EN</span>
-          </button>
-
-          <button id="btn-fullscreen" type="button" class="valley-pill" aria-label="切換全螢幕">
-            <span>⛶</span>
-            <span>全螢幕</span>
-          </button>
+      <!-- Top-Right Corner Cluster -->
+      <div class="hud-corner hud-corner--right">
+        <div id="hud-combo-pill" class="valley-pill combo-pill hidden" aria-label="答題連擊">
+          <span>🔥</span>
+          <span id="hud-combo-count">x2</span>
         </div>
 
-        <!-- Right Cluster -->
+        <div class="valley-pill hud-pill--coins" aria-label="目前鈴錢">
+          <span>💰</span>
+          <span id="bells-count">1,200</span>
+        </div>
+
+        <button id="btn-auto-guide" type="button" class="btn-3d btn-amber hud-guide-btn" title="自動帶路前往下一關">
+          <span>🧭</span>
+          <span id="guide-btn-text">第 1 關</span>
+        </button>
+
+        <button id="btn-toggle-stages" type="button" class="valley-pill hud-pill--stages" aria-expanded="false" aria-label="展開或收起關卡抽屜">
+          <span>🗺️</span>
+          <span id="total-mastered-pill" class="badge-count badge-count--green">0/36</span>
+          <span id="stages-chevron">▾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Stage Drawer (Closed by Default) -->
+    <div id="stage-drawer" class="valley-bar stage-drawer hidden" aria-label="單元與關卡選單">
+      <div class="stage-drawer__top">
+        <span id="active-pack-label" class="tag-pill">📘 呈分試衝刺</span>
         <div class="hud-group">
-          <button id="btn-go-my-home" type="button" class="valley-pill hud-pill--home">
-            <span>🏡</span>
-            <span id="my-home-btn-text">返自己屋企</span>
+          <button id="btn-switch-pack" type="button" class="valley-pill hud-pill--pack" title="點擊切換學習單元資料片">
+            <span>🔄</span>
+            <span>切換單元</span>
           </button>
-
-          <button id="btn-go-my-garden" type="button" class="valley-pill">
-            <span>🌻</span>
-            <span>花園</span>
-          </button>
-
-          <button id="btn-auto-guide" type="button" class="btn-3d btn-amber">
-            <span>🧭</span>
-            <span id="guide-btn-text">帶路去第 1 關</span>
-          </button>
-
-          <button id="btn-open-journal" type="button" class="valley-pill hud-pill--journal">
-            <span>📓</span>
-            <span>學習日記</span>
-            <span id="journal-mistake-count" class="badge-count">0</span>
-          </button>
-
-          <button id="btn-open-miles" type="button" class="valley-pill">
-            <span>🏆</span>
-            <span>成績</span>
-            <span id="total-mastered-pill" class="badge-count badge-count--green">0/36</span>
-          </button>
-
-          <button id="btn-player-badge" type="button" class="valley-pill hud-pill--player" title="設定玩家暱稱">
-            <span>🎓</span>
-            <span id="player-name-label">Explorer</span>
-            <span>✎</span>
+          <button id="btn-open-houses" type="button" class="valley-pill" aria-label="打開主題商店溫書筆記">
+            <span>📘</span>
+            <span>溫書筆記</span>
           </button>
         </div>
       </div>
-
-      <!-- Stage Progress Pills -->
       <nav id="stage-pills-bar" class="stage-pills-bar" aria-label="學習關卡列表"></nav>
     </div>
 
@@ -127,54 +115,56 @@
     </div>
   </header>
 
-  <!-- Right-Edge Vertical Revision Notes Tab -->
-  <button id="btn-open-houses" type="button" class="edge-notes-tab" aria-label="打開主題商店溫書筆記">
-    <span>📘</span>
-    <span class="edge-notes-tab__text">溫書筆記</span>
-  </button>
-
-  <!-- Bottom-Left D-Pad + Separate Camera Controls -->
+  <!-- Bottom-Left Compact D-Pad & Mini Camera/Pad Toggles -->
   <div class="bottom-left-controls">
-    <div class="valley-bar dpad-card">
-      <div class="dpad-hint">方向鍵 / 點擊地面行路</div>
+    <div id="dpad-card" class="valley-bar dpad-card">
       <div class="dpad-grid">
         <div></div>
-        <button type="button" data-move="up" class="move-btn" aria-label="向前行"><span>▲</span><span>前</span></button>
+        <button type="button" data-move="up" class="move-btn" aria-label="向前行">▲</button>
         <div></div>
-        <button type="button" data-move="left" class="move-btn" aria-label="向左行"><span>◀</span><span>左</span></button>
+        <button type="button" data-move="left" class="move-btn" aria-label="向左行">◀</button>
         <div></div>
-        <button type="button" data-move="right" class="move-btn" aria-label="向右行"><span>▶</span><span>右</span></button>
+        <button type="button" data-move="right" class="move-btn" aria-label="向右行">▶</button>
         <div></div>
-        <button type="button" data-move="down" class="move-btn" aria-label="向後行"><span>▼</span><span>後</span></button>
+        <button type="button" data-move="down" class="move-btn" aria-label="向後行">▼</button>
         <div></div>
       </div>
     </div>
 
-    <div class="valley-bar cam-controls-pill" aria-label="鏡頭控制">
-      <button id="btn-zoom-in" type="button" class="valley-pill cam-btn" title="放大鏡頭" aria-label="放大鏡頭">🔍+</button>
+    <div class="cam-mini-stack" aria-label="控制列開關與鏡頭重設">
+      <button id="btn-toggle-dpad" type="button" class="valley-pill cam-btn" title="顯示／隱藏方向鍵" aria-label="顯示或隱藏方向鍵">🕹️</button>
       <button id="btn-cam-reset" type="button" class="valley-pill cam-btn" title="重設視角" aria-label="重設視角">🎯</button>
-      <button id="btn-zoom-out" type="button" class="valley-pill cam-btn" title="縮小鏡頭" aria-label="縮小鏡頭">🔍-</button>
     </div>
   </div>
 
-  <!-- Bottom-Right Outdoor Tool Dock -->
+  <!-- Bottom-Right Outdoor Tool Dock (Pop-Out Drawer + Compact Action Row) -->
   <div id="outdoor-tool-dock" class="bottom-right-dock">
-    <button id="btn-context-action" type="button" class="btn-3d btn-gold-cta">
-      <span id="context-action-icon">🦋</span>
-      <span id="context-action-label">揮網捉昆蟲</span>
-    </button>
-
-    <div class="valley-bar tool-dock-bar">
+    <div id="tool-drawer" class="valley-bar tool-drawer hidden" aria-label="工具與換裝背包">
       <button type="button" data-tool="water" class="tool-btn"><span>🚿</span><span>水壺</span></button>
       <button type="button" data-tool="rod" class="tool-btn"><span>🎣</span><span>魚竿</span></button>
       <button type="button" data-tool="net" class="tool-btn is-active"><span>🕸️</span><span>捕蟲</span></button>
       <button type="button" data-tool="shovel" class="tool-btn"><span>⛏️</span><span>鏟子</span></button>
       <button type="button" data-tool="axe" class="tool-btn"><span>🪓</span><span>斧頭</span></button>
-      <button id="btn-outfit-cycle" type="button" class="tool-btn"><span>👕</span><span>換衫</span></button>
+      <button id="btn-outfit-cycle" type="button" class="valley-pill"><span>👕</span><span>換衫</span></button>
       <button id="btn-open-expand" type="button" class="valley-pill">
-        <span>🏗️</span><span id="expand-level-badge">屋Lv.1•園Lv.1</span>
+        <span>🏗️</span><span id="expand-level-badge">屋1•園1</span>
       </button>
       <button id="btn-lighting" type="button" class="valley-pill" aria-label="切換日黃昏夜光影">☀️</button>
+    </div>
+
+    <div class="dock-main-row">
+      <button id="btn-go-my-home" type="button" class="valley-pill hud-pill--home" title="返回自己屋企或回大街">
+        <span>🏡</span>
+        <span id="my-home-btn-text">返屋企</span>
+      </button>
+      <button id="btn-toggle-toolbag" type="button" class="valley-pill" aria-expanded="false" aria-label="打開工具與換裝背包">
+        <span id="active-tool-icon">🕸️</span>
+        <span>工具</span>
+      </button>
+      <button id="btn-context-action" type="button" class="btn-3d btn-gold-cta">
+        <span id="context-action-icon">🦋</span>
+        <span id="context-action-label">捉昆蟲</span>
+      </button>
     </div>
   </div>
 
@@ -189,7 +179,6 @@
     </div>
 
     <div class="valley-bar tool-dock-bar">
-      <span style="font-weight:800;font-size:13px;padding:0 8px;white-space:nowrap;">🏠 溫馨木屋</span>
       <button id="btn-indoor-drop-furn" type="button" class="btn-3d btn-amber"><span>🛋️</span><span>家具圖鑑</span></button>
       <button id="btn-indoor-expand" type="button" class="btn-3d btn-blue"><span>🏗️</span><span>擴建大屋</span></button>
       <button id="btn-indoor-to-garden" type="button" class="btn-3d btn-green"><span>🌻</span><span>去花園</span></button>
@@ -206,6 +195,7 @@
           <span id="npc-name">第 1 關</span>
         </div>
         <div class="hud-group">
+          <span id="quiz-combo-badge" class="tag-pill combo-pill hidden">🔥 Combo x2</span>
           <span class="tag-pill">💛 <span id="q-progress">1 / 5</span></span>
           <button id="btn-read-question" type="button" class="valley-pill">🔊 朗讀</button>
           <button id="btn-toggle-note-detail" type="button" class="valley-pill">💡 提示</button>
@@ -316,56 +306,102 @@
     </div>
   </div>
 
-  <!-- MODAL: TOOLBOX -->
-  <div id="toolbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="小鎮選單與工具箱">
-    <div class="modal-card">
+  <!-- MODAL: NOOKPHONE TOOLBOX -->
+  <div id="toolbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="小鎮手機選單">
+    <div class="modal-card modal-card--wide">
       <div class="modal-card__header">
         <div class="modal-card__title-wrap">
-          <span style="font-size:26px;">🧰</span>
+          <span style="font-size:26px;">📱</span>
           <div>
-            <h2 class="modal-card__title">小鎮選單與工具箱</h2>
-            <p class="modal-card__sub">快速切換場景、打開種植園、釣魚池、送禮、家具與專項特訓</p>
+            <h2 class="modal-card__title">小鎮手機 (NookPhone)</h2>
+            <p class="modal-card__sub">設定、切換單元、寵物扭蛋、學習日記與全鎮圖鑑一鍵直達</p>
           </div>
         </div>
-        <button id="btn-close-toolbox" type="button" class="modal-close-btn" aria-label="關閉選單">✕</button>
+        <button id="btn-close-toolbox" type="button" class="modal-close-btn" aria-label="關閉手機選單">✕</button>
       </div>
 
       <div class="modal-scroll-body">
+        <div class="phone-settings-row">
+          <button id="btn-phone-pack" type="button" class="valley-pill hud-pill--pack">🔄 切換學習單元</button>
+          <button id="btn-sound" type="button" class="valley-pill hud-pill--sound" aria-label="切換音效及朗讀">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-label">音效開</span>
+          </button>
+          <button id="btn-lang-toggle" type="button" class="valley-pill" aria-label="切換解說語言">
+            <span>🌐</span>
+            <span id="lang-label">中/EN</span>
+          </button>
+          <button id="btn-fullscreen" type="button" class="valley-pill" aria-label="切換全螢幕">
+            <span>⛶</span>
+            <span>全螢幕</span>
+          </button>
+          <button id="btn-player-badge" type="button" class="valley-pill hud-pill--player" title="設定玩家暱稱">
+            <span>🎓</span>
+            <span id="player-name-label">Explorer</span>
+            <span>✎</span>
+          </button>
+        </div>
+
         <div class="cards-grid-3">
-          <button id="btn-zone-outdoor" type="button" class="info-card info-card--active">
-            <div style="font-size:24px;">🌳</div>
+          <button id="btn-phone-gacha" type="button" class="info-card info-card--active">
+            <div style="font-size:22px;">🎰 <span id="phone-pet-count">0/6</span></div>
+            <div style="font-weight:800;">寵物扭蛋 ＆ 跟班</div>
+            <div style="font-size:12px;color:var(--ac-muted);">儲 🌟 星幣抽可愛 3D 小跟班</div>
+          </button>
+          <button id="btn-phone-journal" type="button" class="info-card">
+            <div style="font-size:22px;">📓 <span id="phone-mistake-count">0</span> 待清</div>
+            <div style="font-weight:800;">學習日記 ＆ 錯題本</div>
+            <div style="font-size:12px;color:var(--ac-muted);">每日答對率與錯題時間軸</div>
+          </button>
+          <button id="btn-phone-houses" type="button" class="info-card">
+            <div style="font-size:22px;">📘</div>
+            <div style="font-weight:800;">七關溫書筆記</div>
+            <div style="font-size:12px;color:var(--ac-muted);">重點口訣與一鍵傳送</div>
+          </button>
+          <button id="btn-open-miles" type="button" class="info-card">
+            <div style="font-size:22px;">🏆</div>
+            <div style="font-weight:800;">關卡成績表</div>
+            <div style="font-size:12px;color:var(--ac-muted);">進度總覽與存檔重置</div>
+          </button>
+          <button id="btn-zone-outdoor" type="button" class="info-card">
+            <div style="font-size:22px;">🌳</div>
             <div style="font-weight:800;">小鎮大街探索</div>
             <div style="font-size:12px;color:var(--ac-muted);">返回戶外村莊與商店</div>
           </button>
           <button id="btn-zone-indoor" type="button" class="info-card">
-            <div style="font-size:24px;">🏠</div>
+            <div style="font-size:22px;">🏠</div>
             <div style="font-weight:800;">室內木屋賞屋</div>
             <div style="font-size:12px;color:var(--ac-muted);">擺放及互動 3D 家具</div>
           </button>
           <button id="btn-open-garden" type="button" class="info-card">
             <div style="font-size:22px;">🌱 <span id="garden-count">2/6</span></div>
-            <div style="font-weight:800;">種植園 (<span id="water-count">5</span>💧)</div>
-            <div style="font-size:12px;color:var(--ac-muted);">淋水種植與收成鮮花</div>
+            <div style="font-weight:800;">私家花圃 (<span id="water-count">5</span>💧)</div>
+            <div style="font-size:12px;color:var(--ac-muted);">答題賺水滴淋花收成</div>
           </button>
           <button id="btn-open-fishing" type="button" class="info-card">
             <div style="font-size:22px;">🎣 <span id="fish-count">1/6</span></div>
-            <div style="font-weight:800;">釣魚 ＆ 果樹</div>
-            <div style="font-size:12px;color:var(--ac-muted);">河邊釣錦鯉與搖樹摘果</div>
+            <div style="font-weight:800;">釣魚 ＆ 果樹 (<span id="bait-count">5</span>🐟)</div>
+            <div style="font-size:12px;color:var(--ac-muted);">消耗魚餌釣罕見錦鯉</div>
+          </button>
+          <button id="btn-open-critters" type="button" class="info-card">
+            <div style="font-size:22px;">🦋 <span id="critter-count">1/8</span></div>
+            <div style="font-weight:800;">昆蟲圖鑑 (<span id="net-count">5</span>🕸️)</div>
+            <div style="font-size:12px;color:var(--ac-muted);">夜間模式螢火蟲大爆發</div>
+          </button>
+          <button id="btn-open-catalog" type="button" class="info-card">
+            <div style="font-size:22px;">🛋️ <span id="furniture-count">2 / 10</span></div>
+            <div style="font-weight:800;">家具圖鑑</div>
+            <div style="font-size:12px;color:var(--ac-muted);">答對英文題逐件解鎖</div>
           </button>
           <button id="btn-open-friends" type="button" class="info-card">
             <div style="font-size:22px;">❤️ <span id="friendship-total">Lv.4</span></div>
             <div style="font-weight:800;">村民好感度</div>
             <div style="font-size:12px;color:var(--ac-muted);">送出鮮花鮮果升級</div>
           </button>
-          <button id="btn-open-catalog" type="button" class="info-card">
-            <div style="font-size:22px;">🛋️ <span id="furniture-count">2 / 10</span></div>
-            <div style="font-weight:800;">家具圖鑑</div>
-            <div style="font-size:12px;color:var(--ac-muted);">空投與旋轉 3D 家具</div>
-          </button>
-          <button id="btn-open-critters" type="button" class="info-card">
-            <div style="font-size:22px;">🦋</div>
-            <div style="font-weight:800;">昆蟲圖鑑</div>
-            <div style="font-size:12px;color:var(--ac-muted);">日間蝴蝶與夜間螢火蟲</div>
+          <button id="btn-go-my-garden" type="button" class="info-card">
+            <div style="font-size:22px;">🌻</div>
+            <div style="font-weight:800;">傳送去花園</div>
+            <div style="font-size:12px;color:var(--ac-muted);">直接行到屋外花圃</div>
           </button>
         </div>
 
@@ -433,7 +469,7 @@
       </div>
       <div class="quiz-question-meta" style="background:var(--ac-amber-soft);padding:10px 14px;border-radius:16px;">
         <span style="font-weight:800;">💰 現有鈴錢：<strong id="modal-expand-bells">1,200</strong></span>
-        <button id="btn-cheat-bells" type="button" class="btn-3d btn-amber">🎁 測試領取 +500 鈴錢</button>
+        <span class="tag-pill">💡 答題連擊、釣魚與捉蟲可賺鈴錢</span>
       </div>
       <div class="modal-scroll-body cards-grid-2">
         <div class="info-card">
@@ -490,8 +526,8 @@
       </div>
       <div id="catalog-list" class="modal-scroll-body cards-grid-3"></div>
       <div class="quiz-question-meta" style="border-top:2px solid #efe4cb;padding-top:10px;">
-        <button id="btn-unlock-all" type="button" class="btn-3d btn-amber">✨ 一鍵全部解鎖預覽</button>
-        <button id="btn-reset-room" type="button" class="valley-pill">🔄 重設初始擺位</button>
+        <span class="tag-pill">💡 答對英文題目會逐件自動解鎖新家具</span>
+        <button id="btn-reset-room" type="button" class="valley-pill">🔄 重設已解鎖家具擺位</button>
       </div>
     </div>
   </div>
@@ -508,7 +544,7 @@
       </div>
       <div class="quiz-question-meta" style="background:var(--ac-amber-soft);padding:10px 14px;border-radius:16px;">
         <span style="font-weight:800;">💧 水滴：<strong id="modal-water-count">5</strong> ｜ 🎒 禮物籃：<strong id="harvest-bag-count">2</strong> 份</span>
-        <button id="btn-water-all" type="button" class="btn-3d btn-blue">💦 一鍵全園催熟</button>
+        <button id="btn-water-all" type="button" class="btn-3d btn-blue">💦 一鍵淋水 (消耗水滴)</button>
       </div>
       <div id="garden-plots-list" class="modal-scroll-body cards-grid-3"></div>
     </div>
@@ -564,6 +600,35 @@
         <span>💾 進度已自動儲存於本機瀏覽器</span>
         <button id="btn-reset-save" type="button" class="valley-pill" style="color:var(--ac-red);">重置所有存檔</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PET GACHA & COMPANIONS -->
+  <div id="gacha-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="星光小寵物扭蛋機與跟班圖鑑">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-card__header">
+        <div class="modal-card__title-wrap">
+          <span style="font-size:26px;">🎰</span>
+          <div>
+            <h2 class="modal-card__title">星光小寵物扭蛋機 ＆ 3D 跟班圖鑑</h2>
+            <p class="modal-card__sub">答題連擊賺取 🌟 星幣扭蛋！解鎖可愛 3D 小寵物陪你一齊行全鎮；清零錯題再送 🍖 零食升級！</p>
+          </div>
+        </div>
+        <button id="btn-close-gacha" type="button" class="modal-close-btn" aria-label="關閉寵物扭蛋">✕</button>
+      </div>
+
+      <div class="quiz-question-meta" style="background:var(--ac-purple-soft);padding:12px 14px;border-radius:16px;">
+        <div style="font-weight:800;font-size:14px;">
+          🌟 星幣：<strong id="modal-star-count">2</strong> ｜ 🍖 寵物零食：<strong id="modal-treat-count">1</strong>
+        </div>
+        <div class="hud-group">
+          <button id="btn-rest-pet" type="button" class="valley-pill">💤 暫時收起跟班</button>
+          <button id="btn-pull-gacha" type="button" class="btn-3d btn-amber">🎰 投入 3 🌟 扭蛋抽小寵物</button>
+        </div>
+      </div>
+
+      <div id="gacha-reveal-banner" class="gacha-reveal-banner hidden"></div>
+      <div id="pets-list" class="modal-scroll-body cards-grid-3"></div>
     </div>
   </div>
 

@@ -105,11 +105,43 @@ export class QuizModal {
     return Boolean(this.panelEl && !this.panelEl.classList.contains('hidden'));
   }
 
+  #shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  #sampleStageQuestions(pack, stageId, maxCount = 6) {
+    const stageQs = pack.questions.filter((q) => q.stageId === stageId);
+    const prog = this.store.getPackProgress(pack.id);
+    const pendingIds = new Set(this.store.getPendingMistakes(pack.id).map((m) => m.questionId));
+    const masteredSet = new Set(prog.masteredIds || []);
+
+    const pendingBucket = [];
+    const unmasteredBucket = [];
+    const masteredBucket = [];
+    stageQs.forEach((q) => {
+      if (pendingIds.has(q.id)) pendingBucket.push(q);
+      else if (!masteredSet.has(q.id)) unmasteredBucket.push(q);
+      else masteredBucket.push(q);
+    });
+
+    const sampled = [
+      ...this.#shuffleArray(pendingBucket),
+      ...this.#shuffleArray(unmasteredBucket),
+      ...this.#shuffleArray(masteredBucket)
+    ];
+    return sampled.slice(0, maxCount);
+  }
+
   openStage(pack, stage, showNotesFirst = false) {
     this.pack = pack;
     this.activeStage = stage;
     this.mode = 'STAGE';
-    this.questions = pack.questions.filter((q) => q.stageId === stage.id);
+    this.questions = this.#sampleStageQuestions(pack, stage.id, 6);
     this.currentIndex = 0;
     this.#renderHeaderAndNotes(stage, showNotesFirst);
     this.#showModal();
@@ -121,15 +153,15 @@ export class QuizModal {
 
     if (partGroup === 'MISTAKES') {
       const pendingIds = new Set(this.store.getPendingMistakes(pack.id).map((m) => m.questionId));
-      this.questions = pack.questions.filter((q) => pendingIds.has(q.id));
+      this.questions = this.#shuffleArray(pack.questions.filter((q) => pendingIds.has(q.id)));
       if (this.questions.length === 0) {
         this.onToast('🎉', '目前待溫習錯題本是空的！繼續保持滿分狀態！');
         return false;
       }
     } else if (partGroup === 'ALL') {
-      this.questions = [...pack.questions];
+      this.questions = this.#shuffleArray(pack.questions);
     } else {
-      this.questions = pack.questions.filter((q) => q.partGroup === partGroup);
+      this.questions = this.#shuffleArray(pack.questions.filter((q) => q.partGroup === partGroup));
     }
 
     if (this.questions.length === 0) {
@@ -220,9 +252,25 @@ export class QuizModal {
     if (started) this.audio.playPop();
   }
 
+  #syncComboBadge() {
+    const badge = document.getElementById('quiz-combo-badge');
+    if (!badge) return;
+    const streak = this.store.getTown().comboStreak || 0;
+    if (streak < 2) {
+      badge.classList.add('hidden');
+      badge.classList.remove('combo-pill--fever');
+      return;
+    }
+    const mult = streak >= 5 ? '2.0x ⚡ FEVER!' : (streak >= 3 ? '1.5x' : '1.0x');
+    badge.textContent = `🔥 Combo x${streak} (${mult})`;
+    badge.classList.remove('hidden');
+    badge.classList.toggle('combo-pill--fever', streak >= 5);
+  }
+
   #renderQuestion() {
     this.audio.stopSpeech();
     this.answeredCurrent = false;
+    this.#syncComboBadge();
     const q = this.#currentQuestion();
     if (!q) return;
 
@@ -324,13 +372,23 @@ export class QuizModal {
     });
 
     const stage = this.pack.stages.find((s) => s.id === q.stageId) || this.activeStage;
-    const { unlockedFurniture } = this.store.recordQuizAttempt({
+    const {
+      unlockedFurniture,
+      comboStreak,
+      multiplierLabel,
+      earnedBells,
+      earnedStars,
+      clearedMistake,
+      brokenCombo
+    } = this.store.recordQuizAttempt({
       pack: this.pack,
       stage,
       question: q,
       chosenText,
       isCorrect
     });
+
+    this.#syncComboBadge();
 
     const feedbackBox = document.getElementById('feedback-box');
     const feedbackIcon = document.getElementById('feedback-icon');
@@ -351,10 +409,13 @@ export class QuizModal {
     }
 
     if (isCorrect) {
-      this.audio.playSuccess();
-      feedbackIcon.textContent = '🎉';
+      if (comboStreak >= 2) this.audio.playCombo(comboStreak);
+      else this.audio.playSuccess();
+      feedbackIcon.textContent = comboStreak >= 5 ? '⚡' : (comboStreak >= 3 ? '🔥' : '🎉');
       feedbackTitle.className = 'feedback-box__title feedback-box__title--ok';
-      feedbackTitle.textContent = '答啱啦！獲得 +150 💰鈴錢、+1 💧水滴、+1 🐟魚餌！';
+      const prefix = comboStreak >= 3 ? `🔥 ${comboStreak} 連擊 (${multiplierLabel})！` : '答啱啦！';
+      const clearMsg = clearedMistake ? '（✨ 錯題清零額外送 +1 🍖寵物零食！）' : '';
+      feedbackTitle.textContent = `${prefix}獲得 +${earnedBells} 💰、+${earnedStars} 🌟星幣 及工具補給！${clearMsg}`;
       if (unlockedFurniture) {
         this.onToast(unlockedFurniture.icon, `解鎖新 3D 家具【${unlockedFurniture.name}】！可返屋企擺設！`);
       }
@@ -362,9 +423,10 @@ export class QuizModal {
       this.audio.playWrong();
       feedbackIcon.textContent = '💡';
       feedbackTitle.className = 'feedback-box__title feedback-box__title--err';
-      feedbackTitle.textContent = `已記錄至「📓 學習日記・錯題時間軸」！正解為 "${correctText}"：`;
+      const breakNote = brokenCombo >= 2 ? `（🔥 ${brokenCombo} 連擊中斷，唔緊要，睇清解析再衝過！）` : '';
+      feedbackTitle.textContent = `已記錄至「📓 學習日記・錯題時間軸」${breakNote}｜正解為 "${correctText}"：`;
     }
 
-    this.onStageUpdated?.({ isCorrect, unlockedFurniture });
+    this.onStageUpdated?.({ isCorrect, unlockedFurniture, comboStreak });
   }
 }

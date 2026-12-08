@@ -1,4 +1,4 @@
-import { BUILDING_SLOTS } from './OutdoorBuilder.js';
+import { BUILDING_SLOTS, GACHA_MACHINE_POS } from './OutdoorBuilder.js';
 import { ROOM_CENTER_X, getIndoorDimensions } from './IndoorBuilder.js';
 
 const THREE = window.THREE;
@@ -160,6 +160,17 @@ export class InputAndNavigation {
     }
   }
 
+  walkToGachaMachine() {
+    if (this.engine.currentZone !== 'outdoor') this.engine.setZone('outdoor');
+    const destX = GACHA_MACHINE_POS.x - 1.35;
+    const destZ = GACHA_MACHINE_POS.z + 1.1;
+    if (Math.hypot(this.engine.playerPos.x - destX, this.engine.playerPos.z - destZ) < 5.5) {
+      this.engine.eventBus.emit('gacha:open', {});
+    } else {
+      this.planRouteTo(destX, destZ, () => this.engine.eventBus.emit('gacha:open', {}));
+    }
+  }
+
   handleCanvasTap(clientX, clientY) {
     if (this.engine.modalPaused) return;
     const rect = this.engine.renderer.domElement.getBoundingClientRect();
@@ -168,6 +179,15 @@ export class InputAndNavigation {
     this.pointerNdc.x = ((clientX - rect.left) / rw) * 2 - 1;
     this.pointerNdc.y = -((clientY - rect.top) / rh) * 2 + 1;
     this.raycaster.setFromCamera(this.pointerNdc, this.engine.camera);
+
+    if (this.engine.petMesh && this.engine.petMesh.visible) {
+      const petHits = this.raycaster.intersectObject(this.engine.petMesh, true);
+      if (petHits.length > 0) {
+        this.engine.triggerPetTrick();
+        this.engine.eventBus.emit('pet:interact', {});
+        return;
+      }
+    }
 
     const targets = this.engine.currentZone === 'outdoor'
       ? this.engine.outdoorBuilder.interactables
@@ -180,6 +200,10 @@ export class InputAndNavigation {
       let obj = hit.object;
       while (obj) {
         const u = obj.userData || {};
+        if (u.isGachaMachine) {
+          this.walkToGachaMachine();
+          return;
+        }
         if (u.isStrollingVillager) {
           this.engine.eventBus.emit('villager:talk', { villagerSlot: u.villagerSlot });
           return;
@@ -320,6 +344,11 @@ export class InputAndNavigation {
           }
         }
 
+        if (Math.hypot(nextX - GACHA_MACHINE_POS.x, nextZ - GACHA_MACHINE_POS.z) < 0.98) {
+          if (Math.abs(p.z - GACHA_MACHINE_POS.z) >= 0.72) nextZ = p.z;
+          if (Math.abs(p.x - GACHA_MACHINE_POS.x) >= 0.72) nextX = p.x;
+        }
+
         p.set(nextX, 0, nextZ);
         this.engine.playerRotationY = Math.atan2(vx, vz);
         avatar.position.set(p.x, Math.abs(Math.sin(t * 15)) * 0.16, p.z);
@@ -455,6 +484,15 @@ export class InputAndNavigation {
           break;
         }
       }
+    }
+
+    if (!target && Math.hypot(px - GACHA_MACHINE_POS.x, pz - GACHA_MACHINE_POS.z) < 3.1) {
+      target = {
+        type: 'gacha_machine',
+        icon: '🎰',
+        bubbleText: '🎰 星光寵物扭蛋機（3🌟抽跟班）',
+        ctaLabel: '抽小寵物扭蛋'
+      };
     }
 
     if (!target) {

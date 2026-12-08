@@ -239,7 +239,7 @@ button:focus-visible, input:focus-visible {
   box-shadow: 0 4px 0 var(--ac-gold-cta-shadow), 0 8px 18px rgba(0, 0, 0, 0.18);
 }
 
-/* Top HUD */
+/* Minimalist ACNH Corner HUD */
 .hud-header {
   position: fixed;
   top: max(8px, env(safe-area-inset-top, 8px));
@@ -252,18 +252,70 @@ button:focus-visible, input:focus-visible {
   pointer-events: none;
 }
 
-.hud-shell {
+.hud-top-bar {
   width: 100%;
-  max-width: 1400px;
-  border-radius: 24px;
-  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-corner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  background: rgba(255, 251, 240, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid var(--ac-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 6px;
+  box-shadow: var(--shadow-bar);
+}
+
+.hud-corner .valley-pill,
+.hud-corner .btn-3d {
+  min-height: 44px;
+  padding: 5px 11px;
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hud-pill--phone {
+  background: #e6f7f2;
+  border-color: #7dc79f;
+  color: #14533c;
+}
+
+.hud-pill--stars {
+  background: var(--ac-purple-soft);
+  border-color: #c8a2e8;
+  color: var(--ac-purple);
+}
+
+.hud-pill--stages {
+  background: var(--ac-cream);
+  border-color: var(--ac-border-strong);
+}
+
+.stage-drawer {
+  align-self: flex-end;
+  margin-top: 6px;
+  max-width: min(96vw, 800px);
+  border-radius: 20px;
+  padding: 10px 12px;
   pointer-events: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  animation: popIn 0.16s ease forwards;
 }
 
-.hud-row {
+.stage-drawer__top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -276,6 +328,30 @@ button:focus-visible, input:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
+}
+
+.phone-settings-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #efe4cb;
+}
+
+.combo-pill {
+  background: linear-gradient(135deg, #ff7b00, #e63946);
+  border-color: #b8281c;
+  color: #ffffff;
+  font-weight: 900;
+  animation: popIn 0.2s ease;
+}
+
+.combo-pill--fever {
+  background: linear-gradient(135deg, #9b5de5, #f15bb5, #ff9f1c);
+  border-color: #ffd166;
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(241, 91, 181, 0.45);
 }
 
 .hud-pill--pack {
@@ -391,85 +467,62 @@ button:focus-visible, input:focus-visible {
   animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-/* Right-Edge Revision Tab */
-.edge-notes-tab {
-  position: fixed;
-  right: max(0px, env(safe-area-inset-right, 0px));
-  top: 52%;
-  transform: translateY(-50%);
-  z-index: 20;
-  background: #465362;
-  color: #ffffff;
-  min-width: 44px;
-  min-height: 110px;
-  padding: 12px 8px;
-  border-radius: 16px 0 0 16px;
-  box-shadow: -4px 4px 14px rgba(0, 0, 0, 0.22);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.edge-notes-tab__text {
-  writing-mode: vertical-rl;
-  letter-spacing: 2px;
-}
-
-/* Bottom-Left Ergonomic D-Pad & Separate Camera Controls */
+/* Bottom-Left Translucent Compact D-Pad & Mini Stack */
 .bottom-left-controls {
   position: fixed;
-  bottom: max(12px, env(safe-area-inset-bottom, 12px));
-  left: max(12px, env(safe-area-inset-left, 12px));
+  bottom: max(10px, env(safe-area-inset-bottom, 10px));
+  left: max(10px, env(safe-area-inset-left, 10px));
   z-index: 20;
   display: flex;
   align-items: flex-end;
-  gap: 10px;
+  gap: 8px;
   pointer-events: auto;
 }
 
 .dpad-card {
   border-radius: 22px;
-  padding: 10px;
+  padding: 6px;
+  background: rgba(255, 251, 240, 0.48);
+  border-color: rgba(215, 198, 163, 0.78);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  opacity: 0.78;
+  transition: opacity 0.18s ease, background-color 0.18s ease;
 }
 
-.dpad-hint {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ac-muted);
-  text-align: center;
+.dpad-card:hover,
+.dpad-card:active {
+  opacity: 1;
+  background: rgba(255, 251, 240, 0.88);
+}
+
+.dpad-card.is-collapsed {
+  display: none !important;
 }
 
 .dpad-grid {
   display: grid;
-  grid-template-columns: repeat(3, 48px);
-  grid-template-rows: repeat(3, 48px);
-  gap: 6px;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 3px;
 }
 
 .move-btn {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: 14px;
-  background: var(--ac-cream);
+  background: rgba(255, 253, 247, 0.88);
   border: 1.5px solid var(--ac-border);
   box-shadow: var(--shadow-pill);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--ac-text);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .move-btn:active, .move-btn.is-active {
@@ -478,39 +531,71 @@ button:focus-visible, input:focus-visible {
   border-color: var(--ac-amber-shadow);
 }
 
-.cam-controls-pill {
-  border-radius: 20px;
-  padding: 8px;
+.cam-mini-stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .cam-btn {
   width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 12px;
-  font-size: 15px;
+  border-radius: 14px;
+  font-size: 17px;
+  background: rgba(255, 251, 240, 0.82);
 }
 
-/* Bottom-Right Outdoor Tool Dock & Indoor Cabin Bar */
+/* Bottom-Right Outdoor Tool Dock & Pop-Out Tool Drawer */
 .bottom-right-dock {
   position: fixed;
-  bottom: max(12px, env(safe-area-inset-bottom, 12px));
-  right: max(12px, env(safe-area-inset-right, 12px));
+  bottom: max(10px, env(safe-area-inset-bottom, 10px));
+  right: max(10px, env(safe-area-inset-right, 10px));
   z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 8px;
-  max-width: calc(100vw - 294px);
+  max-width: calc(100vw - 216px);
   pointer-events: auto;
 }
 
 .bottom-right-dock .btn-3d {
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.dock-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tool-drawer {
+  border-radius: 20px;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  max-width: min(92vw, 560px);
+  animation: popIn 0.16s ease forwards;
+}
+
+#indoor-cabin-hud .tool-dock-bar {
+  border-radius: 22px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  overflow-x: visible;
+  gap: 6px;
+}
+
+#indoor-cabin-hud .btn-3d {
+  padding: 6px 12px;
+  font-size: 13px;
 }
 
 .tool-dock-bar {
@@ -954,6 +1039,34 @@ button:focus-visible, input:focus-visible {
   color: var(--ac-green);
 }
 
+.rarity-pill--R {
+  background: var(--ac-blue-soft);
+  color: #165e94;
+}
+
+.rarity-pill--SR {
+  background: var(--ac-purple-soft);
+  color: var(--ac-purple);
+}
+
+.rarity-pill--SSR {
+  background: linear-gradient(135deg, #ffd166, #ff70a6);
+  color: #3d1800;
+}
+
+.gacha-reveal-banner {
+  background: linear-gradient(135deg, #fff6dc, #ffeaf5);
+  border: 2.5px solid var(--ac-amber-top);
+  border-radius: 18px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
 .nickname-input {
   width: 100%;
   min-height: 44px;
@@ -1010,7 +1123,11 @@ button:focus-visible, input:focus-visible {
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hud-row {
+  .hud-top-bar {
+    flex-wrap: nowrap;
+  }
+  .hud-corner {
+    max-width: none;
     flex-wrap: nowrap;
     overflow-x: auto;
     touch-action: pan-x;
@@ -1021,14 +1138,13 @@ button:focus-visible, input:focus-visible {
     flex-shrink: 0;
   }
   .bottom-right-dock {
-    max-width: calc(100vw - 284px);
+    max-width: calc(100vw - 208px);
   }
 }
 
 @media (max-height: 700px) {
-  .hud-shell {
-    padding: 6px 10px;
-    gap: 5px;
+  .stage-drawer {
+    padding: 8px 10px;
   }
   .valley-pill, .stage-pill {
     min-height: 44px;

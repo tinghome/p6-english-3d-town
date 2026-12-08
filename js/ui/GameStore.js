@@ -61,6 +61,17 @@ export const NPC_CATALOG = {
   barnaby: { name: 'Chef Barnaby 烘焙小熊', emoji: '🐻', pitch: 230, role: '詞彙、自我介紹與小組討論' }
 };
 
+export const GACHA_COST_STARS = 3;
+
+export const PET_CATALOG = [
+  { id: 'shiba', name: '豆柴小汪 (Shiba Pup)', icon: '🐕', rarity: 'R', weight: 26, bodyHex: 0xe09f3e, accentHex: 0xfff8e7, collarHex: 0xe63946, soundText: '汪汪！Woof!', desc: '忠心活潑的小柴犬，最鍾意跟住主人跑勻全鎮！' },
+  { id: 'calico', name: '橘白小奶貓 (Ginger Kitty)', icon: '🐱', rarity: 'R', weight: 26, bodyHex: 0xf4a261, accentHex: 0xffffff, collarHex: 0x3ea6ec, soundText: '喵～！Meow!', desc: '愛撒嬌的橘白小貓，答啱題目會開心跳起！' },
+  { id: 'bunny', name: '雪球垂耳兔 (Snowy Bunny)', icon: '🐰', rarity: 'R', weight: 22, bodyHex: 0xfffdf9, accentHex: 0xffafcc, collarHex: 0xff70a6, soundText: '蹦蹦跳！Hop!', desc: '長長耳朵一跳一跳的雪白垂耳兔！' },
+  { id: 'hamster', name: '葵花籽小倉鼠 (Golden Hammy)', icon: '🐹', rarity: 'SR', weight: 12, bodyHex: 0xf6bd60, accentHex: 0xfffdf7, collarHex: 0x52b788, soundText: '吱吱！Squeak!', desc: '面珠墩圓滾滾的稀有金色小倉鼠！' },
+  { id: 'panda', name: '竹葉小熊貓 (Mini Panda)', icon: '🐼', rarity: 'SR', weight: 10, bodyHex: 0xfffdf9, accentHex: 0x231912, collarHex: 0x2a9d8f, soundText: '滾滾～Bamboo!', desc: '戴住竹葉領巾的超萌稀有小熊貓！' },
+  { id: 'starlight_deer', name: '星光金角小鹿 (Starlight Fawn)', icon: '🦌', rarity: 'SSR', weight: 4, bodyHex: 0xffe5ec, accentHex: 0xffd166, collarHex: 0x9b5de5, soundText: '星光閃耀！Sparkle!', desc: '傳說級星光守護小鹿，頭頂閃耀金色星角與光環！' }
+];
+
 export const DAILY_STAMPS = [
   '💪 今日狀態極佳！',
   '🔍 留心動詞字尾與介詞',
@@ -145,6 +156,13 @@ export function createDefaultState() {
     },
     town: {
       bells: 1200,
+      starTokens: 2,
+      petTreats: 1,
+      shovelCharges: 3,
+      comboStreak: 0,
+      maxCombo: 0,
+      equippedPetId: null,
+      petsOwned: {},
       waterDrops: 5,
       bugNets: 5,
       fishBaits: 5,
@@ -203,6 +221,28 @@ export class GameStore {
     if (saved.town && typeof saved.town === 'object') {
       const t = saved.town;
       def.town.bells = safeInt(t.bells, def.town.bells);
+      def.town.starTokens = safeInt(t.starTokens, def.town.starTokens, 0, 9999);
+      def.town.petTreats = safeInt(t.petTreats, def.town.petTreats, 0, 999);
+      def.town.shovelCharges = safeInt(t.shovelCharges, def.town.shovelCharges, 0, 999);
+      def.town.comboStreak = safeInt(t.comboStreak, def.town.comboStreak, 0, 9999);
+      def.town.maxCombo = safeInt(t.maxCombo, def.town.maxCombo, 0, 9999);
+      if (t.petsOwned && typeof t.petsOwned === 'object') {
+        const cleanPets = {};
+        PET_CATALOG.forEach((p) => {
+          const entry = t.petsOwned[p.id];
+          if (entry && typeof entry === 'object') {
+            cleanPets[p.id] = {
+              level: safeInt(entry.level, 1, 1, 10),
+              exp: safeInt(entry.exp, 0, 0, 99),
+              count: safeInt(entry.count, 1, 1, 999)
+            };
+          }
+        });
+        def.town.petsOwned = cleanPets;
+      }
+      if (typeof t.equippedPetId === 'string' && PET_CATALOG.some((p) => p.id === t.equippedPetId) && def.town.petsOwned[t.equippedPetId]) {
+        def.town.equippedPetId = t.equippedPetId;
+      }
       def.town.waterDrops = safeInt(t.waterDrops, def.town.waterDrops, 0, 999);
       def.town.bugNets = safeInt(t.bugNets, def.town.bugNets, 0, 999);
       def.town.fishBaits = safeInt(t.fishBaits, def.town.fishBaits, 0, 999);
@@ -334,15 +374,49 @@ export class GameStore {
     day.attempts += 1;
     if (isCorrect) day.correct += 1;
 
+    const existingMistake = prog.mistakeLog.find((m) => m.questionId === question.id);
+    const clearedMistake = Boolean(isCorrect && existingMistake && existingMistake.status === 'pending');
+
     let unlockedFurniture = null;
+    let earnedBells = 0;
+    let earnedStars = 0;
+    let multiplierLabel = '1.0x';
+    let brokenCombo = 0;
+
     if (isCorrect) {
       if (!prog.masteredIds.includes(question.id)) {
         prog.masteredIds.push(question.id);
       }
-      this.state.town.bells += 150;
+      this.state.town.comboStreak += 1;
+      const streak = this.state.town.comboStreak;
+      this.state.town.maxCombo = Math.max(this.state.town.maxCombo, streak);
+      day.maxCombo = Math.max(day.maxCombo || 0, streak);
+
+      if (streak >= 5) {
+        earnedBells = 300;
+        earnedStars = 3;
+        multiplierLabel = '2.0x ⚡ FEVER';
+      } else if (streak >= 3) {
+        earnedBells = 225;
+        earnedStars = 2;
+        multiplierLabel = '1.5x 🔥 連擊';
+      } else {
+        earnedBells = 150;
+        earnedStars = 1;
+        multiplierLabel = '1.0x';
+      }
+
+      if (clearedMistake) {
+        earnedStars += 1;
+        this.state.town.petTreats += 1;
+      }
+
+      this.state.town.bells += earnedBells;
+      this.state.town.starTokens += earnedStars;
       this.state.town.waterDrops += 1;
       this.state.town.bugNets += 1;
       this.state.town.fishBaits += 1;
+      this.state.town.shovelCharges += 1;
 
       const nextFurn = FURNITURE_CATALOG.find((f) => !this.state.town.furniture[f.id]?.unlocked);
       if (nextFurn) {
@@ -351,10 +425,9 @@ export class GameStore {
         unlockedFurniture = nextFurn;
       }
 
-      const mItem = prog.mistakeLog.find((m) => m.questionId === question.id);
-      if (mItem) {
-        mItem.status = 'mastered';
-        mItem.masteredAt = `${today} ${nowTime}`;
+      if (existingMistake) {
+        existingMistake.status = 'mastered';
+        existingMistake.masteredAt = `${today} ${nowTime}`;
       }
 
       if (stage) {
@@ -375,12 +448,14 @@ export class GameStore {
         }
       }
     } else {
-      const existing = prog.mistakeLog.find((m) => m.questionId === question.id);
-      if (existing) {
-        existing.wrongCount = (existing.wrongCount || 1) + 1;
-        existing.chosenText = chosenText;
-        existing.lastWrongAt = `${today} ${nowTime}`;
-        existing.status = 'pending';
+      brokenCombo = this.state.town.comboStreak;
+      this.state.town.comboStreak = 0;
+
+      if (existingMistake) {
+        existingMistake.wrongCount = (existingMistake.wrongCount || 1) + 1;
+        existingMistake.chosenText = chosenText;
+        existingMistake.lastWrongAt = `${today} ${nowTime}`;
+        existingMistake.status = 'pending';
       } else {
         prog.mistakeLog.push({
           questionId: question.id,
@@ -400,14 +475,100 @@ export class GameStore {
     }
 
     this.save();
-    return { unlockedFurniture };
+    return {
+      unlockedFurniture,
+      comboStreak: this.state.town.comboStreak,
+      multiplierLabel,
+      earnedBells,
+      earnedStars,
+      clearedMistake,
+      brokenCombo
+    };
   }
 
   recordOralPractice(rewardBells = 120) {
     const day = this.#ensureDayEntry();
     day.oralSessions += 1;
+    this.state.town.comboStreak += 1;
+    this.state.town.maxCombo = Math.max(this.state.town.maxCombo, this.state.town.comboStreak);
+    day.maxCombo = Math.max(day.maxCombo || 0, this.state.town.comboStreak);
     this.state.town.bells += rewardBells;
+    this.state.town.starTokens += 1;
     this.save();
+    return { comboStreak: this.state.town.comboStreak };
+  }
+
+  pullPetGacha() {
+    const town = this.state.town;
+    if (town.starTokens < GACHA_COST_STARS) {
+      return { ok: false, reason: 'no_stars', needed: GACHA_COST_STARS - town.starTokens };
+    }
+    town.starTokens -= GACHA_COST_STARS;
+
+    const totalWeight = PET_CATALOG.reduce((sum, p) => sum + p.weight, 0);
+    let roll = Math.random() * totalWeight;
+    let pet = PET_CATALOG[0];
+    for (const candidate of PET_CATALOG) {
+      roll -= candidate.weight;
+      if (roll <= 0) {
+        pet = candidate;
+        break;
+      }
+    }
+
+    const existing = town.petsOwned[pet.id];
+    if (!existing) {
+      town.petsOwned[pet.id] = { level: 1, exp: 0, count: 1 };
+      town.equippedPetId = pet.id;
+      this.save();
+      return { ok: true, pet, isNew: true, level: 1, exp: 0, leveledUp: false };
+    }
+
+    existing.count += 1;
+    town.petTreats += 1;
+    existing.exp += 50;
+    let leveledUp = false;
+    while (existing.exp >= 100 && existing.level < 10) {
+      existing.exp -= 100;
+      existing.level += 1;
+      leveledUp = true;
+    }
+    if (existing.level >= 10) existing.exp = 0;
+    if (!town.equippedPetId) {
+      town.equippedPetId = pet.id;
+    }
+    this.save();
+    return { ok: true, pet, isNew: false, level: existing.level, exp: existing.exp, leveledUp };
+  }
+
+  equipPet(petId) {
+    const town = this.state.town;
+    if (petId === null) {
+      town.equippedPetId = null;
+    } else if (town.petsOwned[petId]) {
+      town.equippedPetId = petId;
+    }
+    this.save();
+    return town.equippedPetId;
+  }
+
+  feedPet(petId) {
+    const town = this.state.town;
+    const entry = town.petsOwned[petId];
+    if (!entry) return { ok: false, reason: 'not_owned' };
+    if (town.petTreats <= 0) return { ok: false, reason: 'no_treats' };
+
+    town.petTreats -= 1;
+    entry.exp += 50;
+    let leveledUp = false;
+    while (entry.exp >= 100 && entry.level < 10) {
+      entry.exp -= 100;
+      entry.level += 1;
+      leveledUp = true;
+    }
+    if (entry.level >= 10) entry.exp = 0;
+    this.save();
+    return { ok: true, level: entry.level, exp: entry.exp, leveledUp, remainingTreats: town.petTreats };
   }
 
   setDailyStamp(dateKey, stamp) {

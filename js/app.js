@@ -1,5 +1,5 @@
 import { EventBus } from './ui/EventBus.js';
-import { GameStore, FURNITURE_CATALOG } from './ui/GameStore.js';
+import { GameStore, FURNITURE_CATALOG, PET_CATALOG } from './ui/GameStore.js';
 import { PackLoader } from './ui/PackLoader.js';
 import { AudioManager } from './ui/AudioManager.js';
 import { TownEngine } from './engine/TownEngine.js';
@@ -50,6 +50,8 @@ async function bootstrap() {
     lightingMode: town.lightingMode,
     furniture: town.furniture,
     gardenStages: town.gardenStages,
+    equippedPetId: town.equippedPetId,
+    equippedPetLevel: town.petsOwned?.[town.equippedPetId]?.level || 1,
     stageSlotMap: buildStageSlotMap(activePack)
   });
 
@@ -85,9 +87,14 @@ async function bootstrap() {
       syncEnginePause();
       hud.refreshAll();
     },
-    onStageUpdated: ({ isCorrect, unlockedFurniture } = {}) => {
+    onStageUpdated: ({ isCorrect, unlockedFurniture, comboStreak } = {}) => {
       if (isCorrect) {
         engine.regrowAllFruitTrees();
+        if (comboStreak >= 3) {
+          engine.triggerCelebrationJump();
+        } else {
+          engine.triggerPetTrick();
+        }
         if (unlockedFurniture) {
           engine.syncRoom(store.getTown().indoorLv, store.getTown().furniture, false);
         }
@@ -142,9 +149,11 @@ async function bootstrap() {
   }
 
   function handleContextAction() {
+    hud.closeDrawers();
     const near = engine.nearInteractiveTarget;
     if (near) {
-      if (near.type === 'villager_chat') townModals.openVillagerChat(near.villagerSlot);
+      if (near.type === 'gacha_machine') townModals.openGachaModal();
+      else if (near.type === 'villager_chat') townModals.openVillagerChat(near.villagerSlot);
       else if (near.type === 'my_home') engine.navigateToHome();
       else if (near.type === 'building_slot') openStageBySlot(near.buildingSlot);
       else if (near.type === 'tree') engine.shakeTree(near.treeRef);
@@ -161,12 +170,25 @@ async function bootstrap() {
       const unwatered = curTown.gardenStages.slice(0, maxPlots).findIndex((s) => s < 3);
       townModals.waterOrHarvestPlot(unwatered !== -1 ? unwatered : 0);
     } else if (curTown.currentTool === 'shovel') {
+      if ((curTown.shovelCharges ?? 0) <= 0) {
+        audio.playWrong();
+        hud.showToast('⛏️', '尋寶體力用完啦！答對 1 題英文題即可補充鏟子次數！');
+        return;
+      }
+      curTown.shovelCharges -= 1;
       engine.triggerToolSwing();
-      curTown.bells += 200;
+      curTown.bells += 160;
+      const gotStar = Math.random() < 0.25;
+      if (gotStar) curTown.starTokens += 1;
       store.save();
       audio.playSuccess();
       hud.refreshAll();
-      hud.showToast('💎', '用鏟子掘出【遠古寶石／鈴錢袋】！(+200 💰)');
+      hud.showToast(
+        '💎',
+        gotStar
+          ? `掘出【遠古寶石＋星光碎片】！(+160 💰 & +1 🌟｜餘 ${curTown.shovelCharges} 次)`
+          : `掘出【遠古寶石／鈴錢袋】！(+160 💰｜餘 ${curTown.shovelCharges} 次)`
+      );
     } else if (curTown.currentTool === 'axe') {
       engine.shakeTree();
     } else {
@@ -177,15 +199,27 @@ async function bootstrap() {
   // Subscribe to Engine Events
   eventBus.on('slot:enter', ({ buildingSlot }) => openStageBySlot(buildingSlot));
   eventBus.on('villager:talk', ({ villagerSlot }) => townModals.openVillagerChat(villagerSlot));
+  eventBus.on('gacha:open', () => {
+    townModals.openGachaModal();
+    syncEnginePause();
+  });
+  eventBus.on('pet:interact', () => {
+    const t = store.getTown();
+    const pet = PET_CATALOG.find((p) => p.id === t.equippedPetId);
+    if (!pet) return;
+    const lv = t.petsOwned?.[pet.id]?.level || 1;
+    audio.playBlip(580);
+    hud.showToast(pet.icon, `【${pet.name} Lv.${lv}】開心轉圈：「${pet.soundText}」`);
+  });
   eventBus.on('action:bug', () => townModals.catchRandomBug());
   eventBus.on('action:fish', () => townModals.castFishingRod());
   eventBus.on('action:plot', ({ plotIndex }) => townModals.waterOrHarvestPlot(plotIndex));
   eventBus.on('proximity:changed', ({ target }) => hud.updateProximityUI(target));
 
   eventBus.on('action:tree_shake_start', () => audio.playPop());
-  eventBus.on('action:tree_regrow', ({ fruitIcon, fruitName }) => {
+  eventBus.on('action:tree_empty', () => {
     audio.playPop();
-    hud.showToast(fruitIcon, `果樹重新結出 3 顆${fruitName}！再點擊即可搖樹摘果！`);
+    hud.showToast('🌳', '呢棵果樹已經摘晒啦！去商店答對 1 題英文題，全鎮果樹就會重新結滿鮮果！');
   });
   eventBus.on('action:tree_harvest', ({ fruitIcon, fruitName }) => {
     const t = store.getTown();
@@ -272,7 +306,7 @@ async function bootstrap() {
   }
 
   // Top HUD & Indoor Furniture Bar Bindings
-  document.getElementById('btn-switch-pack')?.addEventListener('click', async () => {
+  async function switchActivePack() {
     const packs = manifest.packs || [];
     if (packs.length < 2) return;
     const idx = packs.findIndex((p) => p.id === activePack.id);
@@ -280,12 +314,16 @@ async function bootstrap() {
     try {
       const nextPack = await packLoader.loadPack(nextMeta.id);
       applyActivePack(nextPack);
+      hud.closeDrawers();
       audio.playSuccess();
       hud.showToast('🔄', `已切換至【${nextPack.title}】！城鎮招牌與題庫已即時更新！`);
     } catch (err) {
       hud.showToast('⚠️', err.message || '切換單元失敗');
     }
-  });
+  }
+
+  document.getElementById('btn-switch-pack')?.addEventListener('click', switchActivePack);
+  document.getElementById('btn-phone-pack')?.addEventListener('click', switchActivePack);
 
   document.getElementById('btn-sound')?.addEventListener('click', () => {
     const enabled = store.toggleSound();
@@ -301,16 +339,25 @@ async function bootstrap() {
   });
 
   document.getElementById('btn-open-journal')?.addEventListener('click', () => {
+    hud.closeDrawers();
     journalModal.open('daily');
     syncEnginePause();
   });
 
-  document.getElementById('btn-go-my-home')?.addEventListener('click', () => engine.navigateToHome());
-  document.getElementById('btn-go-my-garden')?.addEventListener('click', () => engine.navigateToGarden());
+  document.getElementById('btn-go-my-home')?.addEventListener('click', () => {
+    hud.closeDrawers();
+    engine.navigateToHome();
+  });
+  document.getElementById('btn-go-my-garden')?.addEventListener('click', () => {
+    townModals.closeModal('toolbox-modal');
+    hud.closeDrawers();
+    engine.navigateToGarden();
+  });
   document.getElementById('btn-indoor-to-garden')?.addEventListener('click', () => engine.navigateToGarden());
   document.getElementById('btn-indoor-exit-town')?.addEventListener('click', () => engine.setZone('outdoor'));
 
   document.getElementById('btn-auto-guide')?.addEventListener('click', () => {
+    hud.closeDrawers();
     if (!activePack) return;
     const prog = store.getPackProgress(activePack.id);
     const nextStage = activePack.stages.find((st) => {

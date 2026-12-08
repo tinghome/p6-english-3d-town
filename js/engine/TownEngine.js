@@ -1,7 +1,7 @@
 import { ResourcePool } from './ResourcePool.js';
-import { OutdoorBuilder, BUILDING_SLOTS } from './OutdoorBuilder.js';
+import { OutdoorBuilder, BUILDING_SLOTS, GACHA_MACHINE_POS } from './OutdoorBuilder.js';
 import { IndoorBuilder, ROOM_CENTER_X, getIndoorDimensions } from './IndoorBuilder.js';
-import { buildPlayerAvatarMesh, rebuildEquippedToolMesh } from './AvatarAndNPCs.js';
+import { buildPlayerAvatarMesh, rebuildEquippedToolMesh, buildPetCompanionMesh } from './AvatarAndNPCs.js';
 import { InputAndNavigation } from './InputAndNavigation.js';
 
 const THREE = window.THREE;
@@ -64,6 +64,14 @@ export class TownEngine {
     this.treeShakeTimer = 0;
     this.jumpingFishTimer = 0;
     this.animatedBounces = [];
+
+    this.equippedPetId = null;
+    this.equippedPetLevel = 1;
+    this.petMesh = null;
+    this.petPos = new THREE.Vector3(-1.1, 0, 9.6);
+    this.petIndoorPos = new THREE.Vector3(-0.9, 0, 2.5);
+    this.petTrickTimer = 0;
+    this.playerCelebrateTimer = 0;
 
     this.nearInteractiveTarget = null;
     this.worldLabelItems = [];
@@ -137,6 +145,7 @@ export class TownEngine {
     this.indoorBuilder.applyFurnitureLayout(initialState.furniture || {}, this.indoorLv);
 
     this.rebuildPlayerAvatar();
+    this.setCompanionPet(initialState.equippedPetId || null, initialState.equippedPetLevel || 1);
     this.setLightingMode(this.lightingMode);
 
     this.input.attachEvents(this.renderer.domElement);
@@ -208,6 +217,7 @@ export class TownEngine {
       this.moveFurnitureMode = false;
     }
     this.syncPlayerMeshPosition();
+    this.syncPetZone(true);
     this.eventBus.emit('zone:changed', { zone });
   }
 
@@ -229,6 +239,52 @@ export class TownEngine {
     this.setZone('outdoor');
     this.playerPos.set(5.8, 0, 25.5);
     this.syncPlayerMeshPosition();
+    this.syncPetZone(true);
+  }
+
+  navigateToGacha() {
+    this.input.walkToGachaMachine();
+  }
+
+  setCompanionPet(petId, petLevel = 1) {
+    if (this.petMesh) {
+      if (this.petMesh.parent) this.petMesh.parent.remove(this.petMesh);
+      this.pool.disposeHierarchy(this.petMesh);
+      this.petMesh = null;
+    }
+    this.equippedPetId = petId || null;
+    this.equippedPetLevel = petLevel || 1;
+    if (this.equippedPetId) {
+      this.petMesh = buildPetCompanionMesh(this.pool, this.equippedPetId, this.equippedPetLevel);
+      this.syncPetZone(true);
+    }
+  }
+
+  syncPetZone(snapBehind = false) {
+    if (!this.petMesh) return;
+    const isIndoor = this.currentZone === 'indoor';
+    if (isIndoor) {
+      this.roomGroup.add(this.petMesh);
+    } else {
+      this.outdoorGroup.add(this.petMesh);
+    }
+    const activeP = isIndoor ? this.indoorPlayerPos : this.playerPos;
+    const activePetPos = isIndoor ? this.petIndoorPos : this.petPos;
+    if (snapBehind) {
+      const backX = activeP.x - Math.sin(this.playerRotationY) * 1.25 - Math.cos(this.playerRotationY) * 0.45;
+      const backZ = activeP.z - Math.cos(this.playerRotationY) * 1.25 + Math.sin(this.playerRotationY) * 0.45;
+      activePetPos.set(backX, 0, backZ);
+    }
+    this.petMesh.position.copy(activePetPos);
+  }
+
+  triggerPetTrick() {
+    if (this.petMesh) this.petTrickTimer = 1.0;
+  }
+
+  triggerCelebrationJump() {
+    this.playerCelebrateTimer = 1.0;
+    if (this.petMesh) this.petTrickTimer = 1.0;
   }
 
   navigateToSlot(buildingSlot) {
@@ -287,8 +343,12 @@ export class TownEngine {
     if (rebuildFull) {
       const wasAvatarOutdoor = this.playerAvatarMesh && this.playerAvatarMesh.parent === this.outdoorGroup;
       if (wasAvatarOutdoor) this.outdoorGroup.remove(this.playerAvatarMesh);
+      if (this.petMesh && this.petMesh.parent === this.outdoorGroup) {
+        this.outdoorGroup.remove(this.petMesh);
+      }
       this.outdoorBuilder.build(this.outdoorGroup, outdoorLv, gardenStages);
       this.syncPlayerMeshPosition();
+      this.syncPetZone(false);
       this.setLightingMode(this.lightingMode);
     } else {
       this.outdoorBuilder.refreshGardenPlots(outdoorLv, gardenStages);
@@ -414,8 +474,7 @@ export class TownEngine {
     } else if (u.fruitState === 'dropped_on_ground') {
       this.#collectTreeFruits(targetTree);
     } else {
-      this.#regrowSingleTree(targetTree);
-      this.eventBus.emit('action:tree_regrow', { fruitIcon: u.fruitIcon, fruitName: u.fruitName });
+      this.eventBus.emit('action:tree_empty', { fruitIcon: u.fruitIcon, fruitName: u.fruitName });
     }
   }
 
@@ -502,6 +561,11 @@ export class TownEngine {
 
     this.input.stepMovement(step60, t);
 
+    if (this.playerCelebrateTimer > 0 && this.playerAvatarMesh) {
+      this.playerCelebrateTimer = Math.max(0, this.playerCelebrateTimer - 0.035 * step60);
+      this.playerAvatarMesh.position.y += Math.sin((1 - this.playerCelebrateTimer) * Math.PI) * 0.65;
+    }
+
     // Tool Swing
     if (this.playerAvatarMesh && this.playerAvatarMesh.userData.toolMesh) {
       const tm = this.playerAvatarMesh.userData.toolMesh;
@@ -536,6 +600,7 @@ export class TownEngine {
     } else {
       this.#animateIndoorEntities(step60, t);
     }
+    this.#animateCompanionPet(step60, t);
 
     for (let i = this.animatedBounces.length - 1; i >= 0; i--) {
       const anim = this.animatedBounces[i];
@@ -635,6 +700,61 @@ export class TownEngine {
     if (this.outdoorBuilder.windmillBladesMesh) {
       this.outdoorBuilder.windmillBladesMesh.rotation.z = t * 1.2;
     }
+
+    if (this.outdoorBuilder.gachaStarTopperMesh) {
+      this.outdoorBuilder.gachaStarTopperMesh.rotation.y = t * 2.2;
+      this.outdoorBuilder.gachaStarTopperMesh.position.y = 2.55 + Math.sin(t * 3.2) * 0.08;
+    }
+  }
+
+  #animateCompanionPet(step60, t) {
+    if (!this.petMesh) return;
+    const isIndoor = this.currentZone === 'indoor';
+    const pPos = isIndoor ? this.indoorPlayerPos : this.playerPos;
+    const petPos = isIndoor ? this.petIndoorPos : this.petPos;
+
+    const targetX = pPos.x - Math.sin(this.playerRotationY) * 1.25 - Math.cos(this.playerRotationY) * 0.45;
+    const targetZ = pPos.z - Math.cos(this.playerRotationY) * 1.25 + Math.sin(this.playerRotationY) * 0.45;
+    const dx = targetX - petPos.x;
+    const dz = targetZ - petPos.z;
+    const dist = Math.hypot(dx, dz);
+
+    const u = this.petMesh.userData;
+    if (dist > 8.0) {
+      petPos.set(targetX, 0, targetZ);
+    } else if (dist > 0.14) {
+      const alpha = Math.min(1, 0.11 * step60);
+      petPos.x += dx * alpha;
+      petPos.z += dz * alpha;
+      if (this.petTrickTimer <= 0) {
+        this.petMesh.rotation.y = Math.atan2(dx, dz);
+      }
+      const stride = Math.sin(t * 17) * 0.06;
+      if (u.legFL) u.legFL.position.z = 0.16 + stride;
+      if (u.legBR) u.legBR.position.z = -0.16 + stride;
+      if (u.legFR) u.legFR.position.z = 0.16 - stride;
+      if (u.legBL) u.legBL.position.z = -0.16 - stride;
+      this.petMesh.position.set(petPos.x, Math.abs(Math.sin(t * 17)) * 0.16, petPos.z);
+    } else {
+      if (this.petTrickTimer <= 0) {
+        this.petMesh.rotation.y = Math.atan2(pPos.x - petPos.x, pPos.z - petPos.z);
+      }
+      if (u.legFL) u.legFL.position.z = 0.16;
+      if (u.legBR) u.legBR.position.z = -0.16;
+      if (u.legFR) u.legFR.position.z = 0.16;
+      if (u.legBL) u.legBL.position.z = -0.16;
+      this.petMesh.position.set(petPos.x, 0, petPos.z);
+    }
+
+    if (u.tailMesh) {
+      u.tailMesh.rotation.z = Math.sin(t * 9) * 0.35;
+    }
+
+    if (this.petTrickTimer > 0) {
+      this.petTrickTimer = Math.max(0, this.petTrickTimer - 0.035 * step60);
+      this.petMesh.position.y += Math.sin((1 - this.petTrickTimer) * Math.PI) * 1.15;
+      this.petMesh.rotation.y += 0.22 * step60;
+    }
   }
 
   #animateIndoorEntities(step60, t) {
@@ -679,6 +799,8 @@ export class TownEngine {
         this._projVec.set(b.pos.x, 4.3, b.pos.z + 1.2);
       } else if (item.isMyHome) {
         this._projVec.set(0, 4.35, 26.8);
+      } else if (item.isGachaMachine) {
+        this._projVec.set(GACHA_MACHINE_POS.x, 3.05, GACHA_MACHINE_POS.z);
       } else {
         item.el.style.display = 'none';
         continue;

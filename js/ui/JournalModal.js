@@ -71,14 +71,15 @@ export class JournalModal {
     const todayData = days[todayKey] || { attempts: 0, correct: 0, oralSessions: 0, completedStages: [], stamp: '' };
     const accuracy = todayData.attempts > 0 ? Math.round((todayData.correct / todayData.attempts) * 100) : 0;
     const totalPending = this.store.getPendingMistakes().length;
+    const town = this.store.getTown();
 
     const kpiGrid = document.createElement('div');
     kpiGrid.className = 'kpi-grid';
     [
       { val: `${todayData.attempts}`, label: '今日作答題數' },
       { val: `${accuracy}%`, label: '今日答對率' },
-      { val: `${(todayData.completedStages || []).length}`, label: '今日全通關數' },
-      { val: `${totalPending}`, label: '待清零錯題' }
+      { val: `🔥 x${town.maxCombo || 0}`, label: '最高連擊紀錄' },
+      { val: `${totalPending} (${town.starTokens ?? 0}🌟)`, label: '待清零錯題｜星幣' }
     ].forEach((k) => {
       const box = document.createElement('div');
       box.className = 'kpi-box';

@@ -64,6 +64,23 @@ export class AudioManager {
     });
   }
 
+  playCombo(streak = 1) {
+    const shift = Math.min(Math.max(0, streak - 1), 7) * 45;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      this.#safePlayTone(streak >= 5 ? 'triangle' : 'sine', freq + shift, freq + shift * 1.1, 0.24, 0.15, idx * 0.06);
+    });
+  }
+
+  playGachaFanfare(rarity = 'R') {
+    this.playPop();
+    const notes = rarity === 'SSR'
+      ? [587.33, 739.99, 880, 1174.66, 1479.98]
+      : (rarity === 'SR' ? [523.25, 659.25, 783.99, 1174.66] : [523.25, 659.25, 783.99, 1046.5]);
+    notes.forEach((freq, idx) => {
+      this.#safePlayTone('triangle', freq, freq * 1.02, 0.28, 0.14, 0.12 + idx * 0.08);
+    });
+  }
+
   playPop() {
     this.#safePlayTone('sine', 260, 640, 0.14, 0.15, 0);
   }

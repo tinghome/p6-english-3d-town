@@ -512,3 +512,239 @@ export function buildStrollingVillagers(pool, outdoorGroup) {
   });
   return meshes;
 }
+
+const PET_PALETTES = {
+  shiba: { body: 0xe09f3e, accent: 0xfff8e7, collar: 0xe63946 },
+  calico: { body: 0xf4a261, accent: 0xffffff, collar: 0x3ea6ec },
+  bunny: { body: 0xfffdf9, accent: 0xffafcc, collar: 0xff70a6 },
+  hamster: { body: 0xf6bd60, accent: 0xfffdf7, collar: 0x52b788 },
+  panda: { body: 0xfffdf9, accent: 0x231912, collar: 0x2a9d8f },
+  starlight_deer: { body: 0xffe5ec, accent: 0xffd166, collar: 0x9b5de5 }
+};
+
+export function buildPetCompanionMesh(pool, petId = 'shiba', petLevel = 1) {
+  const pal = PET_PALETTES[petId] || PET_PALETTES.shiba;
+  const g = new THREE.Group();
+
+  const bodyMat = pool.getToonMaterial(pal.body);
+  const accentMat = pool.getToonMaterial(pal.accent);
+  const collarMat = pool.getToonMaterial(pal.collar);
+  const darkMat = pool.getToonMaterial(0x231912);
+  const pinkMat = pool.getToonMaterial(0xff9aa2);
+  const goldMat = pool.getToonMaterial(0xffd166);
+  const whiteLightMat = pool.getBasicMaterial(0xffffff);
+
+  // Subtle floor ring
+  const shadowRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.28, 0.36, 20),
+    new THREE.MeshBasicMaterial({ color: pal.collar, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+  );
+  shadowRing.rotation.x = -Math.PI / 2;
+  shadowRing.position.y = 0.04;
+  g.add(shadowRing);
+
+  // Chubby quadruped body
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), bodyMat);
+  body.scale.set(0.95, 0.85, 1.25);
+  body.position.set(0, 0.28, 0);
+  body.castShadow = true;
+  g.add(body);
+
+  // Tummy / chest accent
+  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), accentMat);
+  chest.scale.set(0.9, 0.85, 0.7);
+  chest.position.set(0, 0.26, 0.16);
+  g.add(chest);
+
+  // 4 Paws
+  const pawMat = petId === 'panda' ? darkMat : accentMat;
+  const makePaw = (px, pz) => {
+    const paw = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), pawMat);
+    paw.scale.set(1, 0.85, 1.15);
+    paw.position.set(px, 0.1, pz);
+    g.add(paw);
+    return paw;
+  };
+  const legFL = makePaw(-0.14, 0.16);
+  const legFR = makePaw(0.14, 0.16);
+  const legBL = makePaw(-0.14, -0.16);
+  const legBR = makePaw(0.14, -0.16);
+
+  // Collar + Golden Bell
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.03, 8, 16), collarMat);
+  collar.rotation.x = Math.PI / 2 - 0.35;
+  collar.position.set(0, 0.39, 0.14);
+  const bell = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), goldMat);
+  bell.position.set(0, 0.35, 0.31);
+  g.add(collar, bell);
+
+  // Head Group
+  const headGroup = new THREE.Group();
+  headGroup.position.set(0, 0.54, 0.19);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 14), bodyMat);
+  head.scale.set(1.12, 0.96, 1.02);
+  head.castShadow = true;
+  headGroup.add(head);
+
+  // Glossy Eyes, Catchlights & Blush
+  [-0.105, 0.105].forEach((ex) => {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), darkMat);
+    eye.position.set(ex, 0.03, 0.23);
+    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.016, 6, 6), whiteLightMat);
+    shine.position.set(ex + 0.012, 0.048, 0.265);
+    const blush = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), pinkMat);
+    blush.scale.set(1.3, 0.65, 0.4);
+    blush.position.set(ex * 1.65, -0.04, 0.21);
+    headGroup.add(eye, shine, blush);
+  });
+
+  const nose = new THREE.Mesh(
+    new THREE.SphereGeometry(0.032, 8, 8),
+    petId === 'bunny' ? pinkMat : darkMat
+  );
+  nose.position.set(0, -0.025, 0.27);
+  headGroup.add(nose);
+
+  // Species-specific silhouette & tail
+  let tailMesh = null;
+  if (petId === 'shiba') {
+    [-0.18, 0.18].forEach((ex, i) => {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.18, 6), bodyMat);
+      ear.position.set(ex, 0.24, 0);
+      ear.rotation.z = i === 0 ? 0.25 : -0.25;
+      headGroup.add(ear);
+    });
+    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), accentMat);
+    muzzle.scale.set(1.2, 0.85, 0.85);
+    muzzle.position.set(0, -0.055, 0.21);
+    headGroup.add(muzzle);
+
+    tailMesh = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.038, 8, 12), bodyMat);
+    tailMesh.position.set(0, 0.41, -0.28);
+    tailMesh.rotation.y = Math.PI / 2;
+    g.add(tailMesh);
+  } else if (petId === 'calico') {
+    [-0.18, 0.18].forEach((ex, i) => {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.2, 4), i === 0 ? bodyMat : darkMat);
+      ear.position.set(ex, 0.24, 0);
+      ear.rotation.y = Math.PI / 4;
+      ear.rotation.z = i === 0 ? 0.26 : -0.26;
+      const inner = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 4), pinkMat);
+      inner.position.set(ex, 0.23, 0.03);
+      inner.rotation.y = Math.PI / 4;
+      inner.rotation.z = ear.rotation.z;
+      headGroup.add(ear, inner);
+    });
+    const spot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), darkMat);
+    spot.scale.set(1.0, 0.5, 1.0);
+    spot.position.set(-0.08, 0.37, -0.08);
+    g.add(spot);
+
+    tailMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.38, 8), bodyMat);
+    tailMesh.position.set(0, 0.42, -0.32);
+    tailMesh.rotation.x = -0.55;
+    g.add(tailMesh);
+  } else if (petId === 'bunny') {
+    [-0.22, 0.22].forEach((ex, i) => {
+      const ear = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.068, 0.34, 10), bodyMat);
+      ear.scale.set(1, 1, 0.55);
+      ear.position.set(ex, 0.08, -0.02);
+      ear.rotation.z = i === 0 ? 0.42 : -0.42;
+      const earTip = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), pinkMat);
+      earTip.position.set(ex * 1.18, -0.06, -0.02);
+      headGroup.add(ear, earTip);
+    });
+    tailMesh = new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 8), accentMat);
+    tailMesh.position.set(0, 0.26, -0.3);
+    g.add(tailMesh);
+  } else if (petId === 'hamster') {
+    [-0.19, 0.19].forEach((ex) => {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), bodyMat);
+      ear.position.set(ex, 0.2, -0.02);
+      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.095, 10, 8), accentMat);
+      cheek.position.set(ex * 0.95, -0.06, 0.14);
+      headGroup.add(ear, cheek);
+    });
+    const seed = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.1, 6), darkMat);
+    seed.position.set(0, 0.22, 0.28);
+    seed.rotation.x = Math.PI / 3;
+    g.add(seed);
+
+    tailMesh = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), accentMat);
+    tailMesh.position.set(0, 0.24, -0.29);
+    g.add(tailMesh);
+  } else if (petId === 'panda') {
+    [-0.19, 0.19].forEach((ex) => {
+      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), darkMat);
+      ear.position.set(ex, 0.22, -0.02);
+      const patch = new THREE.Mesh(new THREE.SphereGeometry(0.072, 10, 8), darkMat);
+      patch.scale.set(1.05, 0.9, 0.45);
+      patch.position.set(ex * 0.62, 0.03, 0.2);
+      headGroup.add(ear, patch);
+    });
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.16, 12), darkMat);
+    band.rotation.x = Math.PI / 2;
+    band.position.set(0, 0.28, 0.08);
+    g.add(band);
+
+    tailMesh = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), darkMat);
+    tailMesh.position.set(0, 0.25, -0.29);
+    g.add(tailMesh);
+  } else {
+    // starlight_deer (SSR)
+    const glowAntlerMat = new THREE.MeshStandardMaterial({
+      color: 0xffd166,
+      emissive: 0xffbe0b,
+      emissiveIntensity: 0.55,
+      roughness: 0.25
+    });
+    [-0.13, 0.13].forEach((ax, i) => {
+      const stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.24, 8), glowAntlerMat);
+      stalk.position.set(ax, 0.3, -0.02);
+      stalk.rotation.z = i === 0 ? 0.22 : -0.22;
+      const tipStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.045, 0), glowAntlerMat);
+      tipStar.position.set(ax * 1.25, 0.42, -0.02);
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.16, 8), bodyMat);
+      ear.position.set(ax * 1.8, 0.16, 0);
+      ear.rotation.z = i === 0 ? 1.0 : -1.0;
+      headGroup.add(stalk, tipStar, ear);
+    });
+    const halo = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.02, 8, 20), glowAntlerMat);
+    halo.rotation.x = Math.PI / 2;
+    halo.position.set(0, 0.44, -0.02);
+    headGroup.add(halo);
+
+    [[-0.08, 0.42, -0.08], [0.08, 0.42, -0.06], [0, 0.43, -0.14]].forEach((sp) => {
+      const spot = new THREE.Mesh(new THREE.SphereGeometry(0.032, 6, 6), whiteLightMat);
+      spot.position.set(sp[0], sp[1], sp[2]);
+      g.add(spot);
+    });
+
+    tailMesh = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), goldMat);
+    tailMesh.position.set(0, 0.32, -0.29);
+    g.add(tailMesh);
+  }
+
+  // Lv.3+ Companion Golden Star Charm
+  if (petLevel >= 3) {
+    const crownStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.072, 0), goldMat);
+    crownStar.position.set(0, petId === 'starlight_deer' ? 0.56 : 0.37, 0.02);
+    headGroup.add(crownStar);
+  }
+
+  g.add(headGroup);
+  g.userData = {
+    isPetCompanion: true,
+    petId,
+    legFL,
+    legFR,
+    legBL,
+    legBR,
+    tailMesh,
+    headGroup
+  };
+  g.traverse((c) => {
+    if (c.isMesh) c.userData.isPetCompanion = true;
+  });
+  return g;
+}

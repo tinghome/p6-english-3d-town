@@ -2,6 +2,8 @@ import { buildAnimalNPCMesh, buildStrollingVillagers } from './AvatarAndNPCs.js'
 
 const THREE = window.THREE;
 
+export const GACHA_MACHINE_POS = { x: 4.2, z: 6.2 };
+
 export const BUILDING_SLOTS = [
   {
     slot: 'shop_1',
@@ -140,6 +142,7 @@ export class OutdoorBuilder {
     this.pondFishGroup = null;
     this.jumpingFishMesh = null;
     this.windmillBladesMesh = null;
+    this.gachaStarTopperMesh = null;
     this.lampBulbMaterials = [];
     this.interactables = [];
     this.treeToShakeMesh = null;
@@ -162,6 +165,7 @@ export class OutdoorBuilder {
     this.lampBulbMaterials = [];
     this.interactables = [];
     this.windmillBladesMesh = null;
+    this.gachaStarTopperMesh = null;
     this.treeToShakeMesh = null;
 
     // 1. Meadow Ground
@@ -214,9 +218,10 @@ export class OutdoorBuilder {
     // 3. River & Stone Bridge
     this.#buildRiverAndBridge(outdoorGroup);
 
-    // 4. 6 Shops + Town Hall + Personal Home
+    // 4. 6 Shops + Town Hall + Personal Home + Plaza Gacha Machine
     this.#buildBuildings(outdoorGroup, stageSlotMap);
     this.#buildPersonalHome(outdoorGroup);
+    this.#buildGachaMachine(outdoorGroup);
 
     // 5. Trees, Lamps, Tulips, Expandable Garden & Landmarks
     this.#buildTreesAndDecorations(outdoorGroup, outdoorLv, gardenStages);
@@ -521,6 +526,83 @@ export class OutdoorBuilder {
     myHomeGroup.traverse((c) => { if (c.isMesh) c.userData.isMyHome = true; });
     outdoorGroup.add(myHomeGroup);
     this.interactables.push(myHomeGroup);
+  }
+
+  #buildGachaMachine(outdoorGroup) {
+    const gGroup = new THREE.Group();
+    gGroup.position.set(GACHA_MACHINE_POS.x, 0, GACHA_MACHINE_POS.z);
+
+    const basePlat = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, 0.14, 22), this.pool.getToonMaterial(0xffe8a3));
+    basePlat.position.y = 0.07;
+    basePlat.receiveShadow = true;
+
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(1.18, 1.34, 24),
+      new THREE.MeshBasicMaterial({ color: 0xff70a6, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.05;
+
+    const cabinet = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.72, 1.12, 20), this.pool.getToonMaterial(0xff5964));
+    cabinet.position.y = 0.68;
+    cabinet.castShadow = true;
+
+    const trimRing = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.045, 8, 22), this.pool.getToonMaterial(0xffd166));
+    trimRing.rotation.x = Math.PI / 2;
+    trimRing.position.y = 1.24;
+
+    // Front dial & chute facing road (-x / +z)
+    const frontGroup = new THREE.Group();
+    frontGroup.rotation.y = -0.55;
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.58, 0.12), this.pool.getToonMaterial(0xfffdf7));
+    plate.position.set(0, 0.72, 0.64);
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 12), this.pool.getToonMaterial(0xd8e2ec));
+    dial.rotation.x = Math.PI / 2;
+    dial.position.set(0, 0.84, 0.71);
+    const chute = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.22, 0.14), this.pool.getToonMaterial(0x231912));
+    chute.position.set(0, 0.53, 0.69);
+    frontGroup.add(plate, dial, chute);
+
+    // Translucent glass dome + colorful capsule balls inside
+    const glassDome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.68, 18, 14),
+      new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.34,
+        roughness: 0.1,
+        metalness: 0.1
+      })
+    );
+    glassDome.position.y = 1.65;
+
+    const capColors = [0xff6b9d, 0xffbe0b, 0x3ea6ec, 0x52b788, 0x9b5de5, 0xf77f00, 0xef476f];
+    const capOffsets = [
+      [-0.26, 1.48, 0.2], [0.24, 1.46, 0.18], [0, 1.45, -0.26],
+      [-0.22, 1.72, -0.15], [0.25, 1.74, -0.12], [0, 1.62, 0.25], [0.02, 1.86, 0.05]
+    ];
+    capOffsets.forEach((op, idx) => {
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), this.pool.getToonMaterial(capColors[idx]));
+      cap.position.set(op[0], op[1], op[2]);
+      gGroup.add(cap);
+    });
+
+    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.36, 0.18, 14), this.pool.getToonMaterial(0xff5964));
+    topCap.position.y = 2.26;
+
+    this.gachaStarTopperMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.22, 0),
+      this.pool.getToonMaterial(0xffd166)
+    );
+    this.gachaStarTopperMesh.position.y = 2.55;
+
+    gGroup.add(basePlat, ring, cabinet, trimRing, frontGroup, glassDome, topCap, this.gachaStarTopperMesh);
+    gGroup.userData = { isGachaMachine: true };
+    gGroup.traverse((c) => {
+      if (c.isMesh) c.userData.isGachaMachine = true;
+    });
+    outdoorGroup.add(gGroup);
+    this.interactables.push(gGroup);
   }
 
   #buildTreesAndDecorations(outdoorGroup, outdoorLv, gardenStages) {
@@ -828,7 +910,7 @@ export class OutdoorBuilder {
       { p: 0xf72585, s: 0xb5179e }
     ];
     const bugCenters = [
-      { x: 4.8, z: 5.5 }, { x: -5.2, z: 10.5 }, { x: 5.8, z: -6.8 },
+      { x: 5.8, z: 10.5 }, { x: -5.2, z: 10.5 }, { x: 5.8, z: -6.8 },
       { x: -5.6, z: -8.8 }, { x: 10.5, z: 24.5 }, { x: 0, z: -14.5 }
     ];
 
