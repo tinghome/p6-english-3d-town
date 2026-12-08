@@ -1,0 +1,907 @@
+import {
+  FURNITURE_CATALOG,
+  GARDEN_CATALOG,
+  FISH_CATALOG,
+  CRITTER_CATALOG,
+  NPC_CATALOG
+} from './GameStore.js';
+import { PackLoader } from './PackLoader.js';
+import { getActivePlotCount } from '../engine/OutdoorBuilder.js';
+
+const ALL_TOWN_MODAL_IDS = [
+  'npc-chat-modal',
+  'toolbox-modal',
+  'houses-modal',
+  'fishing-modal',
+  'expand-modal',
+  'catalog-modal',
+  'garden-modal',
+  'critters-modal',
+  'friends-modal',
+  'miles-modal',
+  'nickname-modal'
+];
+
+export class TownModals {
+  constructor({ store, engine, audio, hud, onOpenStage, onOpenFiltered, onOpenJournal }) {
+    this.store = store;
+    this.engine = engine;
+    this.audio = audio;
+    this.hud = hud;
+    this.onOpenStage = onOpenStage;
+    this.onOpenFiltered = onOpenFiltered;
+    this.onOpenJournal = onOpenJournal;
+
+    this.activePack = null;
+    this.resetArmed = false;
+    this.resetArmTimer = null;
+
+    this.#bindEvents();
+  }
+
+  setPackContext(pack) {
+    this.activePack = pack;
+    this.#renderToolboxFilters();
+  }
+
+  isAnyOpen() {
+    return ALL_TOWN_MODAL_IDS.some((id) => {
+      const el = document.getElementById(id);
+      return el && !el.classList.contains('hidden');
+    });
+  }
+
+  openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('hidden');
+    this.engine.setModalPaused(true);
+  }
+
+  closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('hidden');
+    if (id === 'npc-chat-modal') this.audio.stopSpeech();
+    this.engine.setModalPaused(this.isAnyOpen());
+  }
+
+  #bindEvents() {
+    ALL_TOWN_MODAL_IDS.forEach((mid) => {
+      const el = document.getElementById(mid);
+      el?.addEventListener('click', (e) => {
+        if (e.target === el) this.closeModal(mid);
+      });
+    });
+
+    document.getElementById('btn-open-toolbox')?.addEventListener('click', () => {
+      this.#refreshToolboxCounts();
+      this.openModal('toolbox-modal');
+    });
+    document.getElementById('btn-close-toolbox')?.addEventListener('click', () => this.closeModal('toolbox-modal'));
+
+    document.getElementById('btn-zone-outdoor')?.addEventListener('click', () => {
+      this.closeModal('toolbox-modal');
+      this.engine.setZone('outdoor');
+    });
+    document.getElementById('btn-zone-indoor')?.addEventListener('click', () => {
+      this.closeModal('toolbox-modal');
+      this.engine.setZone('indoor');
+    });
+
+    // Houses Revision Notes Hub
+    document.getElementById('btn-open-houses')?.addEventListener('click', () => {
+      this.renderHousesModal();
+      this.openModal('houses-modal');
+    });
+    document.getElementById('btn-close-houses')?.addEventListener('click', () => this.closeModal('houses-modal'));
+
+    // Fishing
+    document.getElementById('btn-open-fishing')?.addEventListener('click', () => {
+      this.closeModal('toolbox-modal');
+      this.renderFishingModal();
+      this.openModal('fishing-modal');
+    });
+    document.getElementById('btn-close-fishing')?.addEventListener('click', () => this.closeModal('fishing-modal'));
+    document.getElementById('btn-modal-cast-rod')?.addEventListener('click', () => this.castFishingRod());
+    document.getElementById('btn-modal-shake-tree')?.addEventListener('click', () => this.engine.shakeTree());
+
+    // Expand
+    document.getElementById('btn-open-expand')?.addEventListener('click', () => {
+      this.renderExpandModal();
+      this.openModal('expand-modal');
+    });
+    document.getElementById('btn-indoor-expand')?.addEventListener('click', () => {
+      this.renderExpandModal();
+      this.openModal('expand-modal');
+    });
+    document.getElementById('btn-close-expand')?.addEventListener('click', () => this.closeModal('expand-modal'));
+    document.getElementById('btn-cheat-bells')?.addEventListener('click', () => {
+      this.store.getTown().bells += 500;
+      this.store.save();
+      this.hud.refreshAll();
+      this.renderExpandModal();
+      this.audio.playSuccess();
+    });
+    document.getElementById('btn-upgrade-indoor')?.addEventListener('click', () => this.#upgradeIndoor());
+    document.getElementById('btn-upgrade-outdoor')?.addEventListener('click', () => this.#upgradeOutdoor());
+    document.getElementById('btn-reset-expansion')?.addEventListener('click', () => {
+      const town = this.store.getTown();
+      town.indoorLv = 1;
+      town.outdoorLv = 1;
+      this.store.save();
+      this.engine.syncRoom(1, town.furniture, true);
+      this.engine.syncGarden(1, town.gardenStages, true);
+      this.hud.refreshAll();
+      this.renderExpandModal();
+    });
+
+    // Catalog
+    document.getElementById('btn-open-catalog')?.addEventListener('click', () => {
+      this.closeModal('toolbox-modal');
+      this.renderCatalogModal();
+      this.openModal('catalog-modal');
+    });
+    document.getElementById('btn-indoor-drop-furn')?.addEventListener('click', () => {
+      this.renderCatalogModal();
+      this.openModal('catalog-modal');
+    });
+    document.getElementById('btn-close-catalog')?.addEventListener('click', () => this.closeModal('catalog-modal'));
+    document.getElementById('btn-unlock-all')?.addEventListener('click', () => {
+      const town = this.store.getTown();
+      FURNITURE_CATALOG.forEach((f) => {
+        town.furniture[f.id].unlocked = true;
+        town.furniture[f.id].placed = true;
+      });
+      this.store.save();
+      this.closeModal('catalog-modal');
+      this.engine.setZone('indoor');
+      this.engine.syncRoom(town.indoorLv, town.furniture, false);
+      FURNITURE_CATALOG.forEach((f, idx) => setTimeout(() => this.engine.triggerFurnitureDrop(f.id), idx * 90));
+      this.hud.refreshAll();
+    });
+    document.getElementById('btn-reset-room')?.addEventListener('click', () => {
+      const town = this.store.getTown();
+      FURNITURE_CATALOG.forEach((f) => {
+        town.furniture[f.id] = {
+          unlocked: f.defaultUnlocked,
+          placed: f.defaultUnlocked,
+          x: f.defaultX,
+          z: f.defaultZ,
+          rotY: 0
+        };
+      });
+      this.store.save();
+      this.engine.syncRoom(town.indoorLv, town.furniture, false);
+      this.renderCatalogModal();
+      this.hud.refreshAll();
+    });
+
+    // Garden
+    document.getElementById('btn-open-garden')?.addEventListener('click', () => {
+      this.closeModal('toolbox-modal');
+      this.renderGardenModal();
+      this.openModal('garden-modal');
+    });
+    document.getElementById('btn-close-garden')?.addEventListener('click', () => this.closeModal('garden-modal'));
+    document.getElementById('btn-water-all')?.addEventListener('click', () => {
+      const town = this.store.getTown();
+      const maxPlots = getActivePlotCount(town.outdoorLv);
+      for (let i = 0; i < maxPlots; i++) town.gardenStages[i] = 3;
+      this.store.save();
+      this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
+      this.renderGardenModal();
+      this.hud.refreshAll();
+      this.audio.playSuccess();
+    });
+
+    // Critters
+    document.getElementById('btn-open-critters')?.addEventListener('click', () => {
+      this.renderCrittersModal();
+      this.openModal('critters-modal');
+    });
+    document.getElementById('btn-close-critters')?.addEventListener('click', () => this.closeModal('critters-modal'));
+    document.getElementById('btn-catch-random')?.addEventListener('click', () => this.catchRandomBug());
+
+    // Friends
+    document.getElementById('btn-open-friends')?.addEventListener('click', () => {
+      this.closeModal('toolbox-modal');
+      this.renderFriendsModal();
+      this.openModal('friends-modal');
+    });
+    document.getElementById('btn-close-friends')?.addEventListener('click', () => this.closeModal('friends-modal'));
+
+    // Miles / Scoreboard
+    document.getElementById('btn-open-miles')?.addEventListener('click', () => {
+      this.renderMilesModal();
+      this.openModal('miles-modal');
+    });
+    document.getElementById('btn-close-miles')?.addEventListener('click', () => this.closeModal('miles-modal'));
+    document.getElementById('btn-reset-save')?.addEventListener('click', () => this.#handleResetSaveClick());
+
+    // Villager Chat Close
+    document.getElementById('btn-close-npc-chat')?.addEventListener('click', () => this.closeModal('npc-chat-modal'));
+
+    // Nickname Modal
+    document.getElementById('btn-player-badge')?.addEventListener('click', () => {
+      const input = document.getElementById('nickname-input');
+      if (input) input.value = this.store.getProfile().playerName;
+      this.openModal('nickname-modal');
+      setTimeout(() => input?.focus(), 60);
+    });
+    document.getElementById('btn-close-nickname')?.addEventListener('click', () => this.closeModal('nickname-modal'));
+    document.getElementById('btn-save-nickname')?.addEventListener('click', () => {
+      const input = document.getElementById('nickname-input');
+      this.store.setPlayerName(input ? input.value : 'Explorer');
+      this.closeModal('nickname-modal');
+      this.hud.refreshAll();
+      this.hud.showToast('🎓', `已更新玩家名稱為「${this.store.getProfile().playerName}」！`);
+    });
+  }
+
+  #refreshToolboxCounts() {
+    const town = this.store.getTown();
+    const maxPlots = getActivePlotCount(town.outdoorLv);
+    const blooming = town.gardenStages.slice(0, maxPlots).filter((s) => s >= 3).length;
+    const unlockedFurn = FURNITURE_CATALOG.filter((f) => town.furniture[f.id]?.unlocked).length;
+    const fishCaught = FISH_CATALOG.filter((f) => (town.fishCaught[f.id] || 0) > 0).length;
+    const totalLv = Object.values(town.npcFriendship).reduce((acc, n) => acc + n.level, 0);
+
+    document.getElementById('garden-count').textContent = `${blooming}/${maxPlots}`;
+    document.getElementById('water-count').textContent = String(town.waterDrops);
+    document.getElementById('fish-count').textContent = `${fishCaught}/${FISH_CATALOG.length}`;
+    document.getElementById('furniture-count').textContent = `${unlockedFurn} / ${FURNITURE_CATALOG.length}`;
+    document.getElementById('friendship-total').textContent = `Lv.${totalLv}`;
+  }
+
+  #renderToolboxFilters() {
+    const box = document.getElementById('toolbox-part-filters');
+    if (!box || !this.activePack) return;
+    box.innerHTML = '';
+
+    (this.activePack.partFilters || []).forEach((pf) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'valley-pill';
+      btn.textContent = pf.label;
+      btn.addEventListener('click', () => {
+        this.closeModal('toolbox-modal');
+        this.onOpenFiltered?.(pf.id, `${this.activePack.shortLabel}・${pf.label}`);
+      });
+      box.appendChild(btn);
+    });
+
+    const journalBtn = document.createElement('button');
+    journalBtn.type = 'button';
+    journalBtn.className = 'valley-pill';
+    journalBtn.textContent = '📓 打開學習日記與錯題';
+    journalBtn.addEventListener('click', () => {
+      this.closeModal('toolbox-modal');
+      this.onOpenJournal?.('daily');
+    });
+    box.appendChild(journalBtn);
+  }
+
+  openVillagerChat(villagerSlot) {
+    if (!this.activePack) return;
+    const pool = (this.activePack.oralDialogues || []).filter((d) => d.villagerSlot === villagerSlot);
+    const list = pool.length > 0 ? pool : (this.activePack.oralDialogues || []);
+    if (list.length === 0) return;
+
+    const dlg = list[Math.floor(Math.random() * list.length)];
+    const playerName = this.store.getProfile().playerName;
+    const bilingual = this.store.getProfile().bilingualMode !== false;
+
+    const isDeer = villagerSlot === 'deer';
+    document.getElementById('chat-npc-icon').textContent = isDeer ? '🦌' : '🐿️';
+    document.getElementById('chat-npc-name').textContent = isDeer ? '小鹿斑比 (Fauna)' : '松鼠潤潤 (Marshal)';
+    document.getElementById('chat-npc-role').textContent = `${this.activePack.shortLabel}・英語實戰對答夥伴`;
+
+    const speechText = PackLoader.interpolatePlayer(dlg.speech, playerName);
+    const speechEl = document.getElementById('chat-npc-speech');
+    speechEl.textContent = speechText;
+    this.audio.playBlip(460);
+    this.audio.speak(speechText.replace(/[☀️🐾🐿️✨💖🌟!]/g, ''), 0.96);
+
+    const choicesBox = document.getElementById('chat-choices-box');
+    choicesBox.innerHTML = '';
+
+    dlg.choices.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `btn-3d ${idx === 0 ? 'btn-blue' : 'btn-amber'} option-btn`;
+      btn.style.width = '100%';
+      btn.textContent = ch.text;
+
+      btn.addEventListener('click', () => {
+        const replyText = bilingual
+          ? `${ch.replyZh}\n🇬🇧 ${ch.replyEn || ''}`.trim()
+          : (ch.replyEn || ch.replyZh);
+        speechEl.textContent = replyText;
+
+        if (ch.correct) {
+          this.store.recordOralPractice(120);
+          this.audio.playSuccess();
+          this.hud.refreshAll();
+          this.hud.showToast(isDeer ? '🦌' : '🐿️', '英語口試對答過關！獲得 +120 💰鈴錢並計入今日學習日記！');
+        } else {
+          this.audio.playWrong();
+        }
+
+        choicesBox.innerHTML = '';
+        const actionRow = document.createElement('div');
+        actionRow.className = 'tab-bar';
+
+        if (ch.modelSpeech) {
+          const shadowBtn = document.createElement('button');
+          shadowBtn.type = 'button';
+          shadowBtn.className = 'btn-3d btn-blue';
+          shadowBtn.textContent = '🗣️ 聽標準示範跟讀';
+          shadowBtn.addEventListener('click', () => this.audio.speak(ch.modelSpeech, 0.92));
+          actionRow.appendChild(shadowBtn);
+        }
+
+        const againBtn = document.createElement('button');
+        againBtn.type = 'button';
+        againBtn.className = 'btn-3d btn-green';
+        againBtn.textContent = '💬 再練一題';
+        againBtn.addEventListener('click', () => this.openVillagerChat(villagerSlot));
+
+        const giftBtn = document.createElement('button');
+        giftBtn.type = 'button';
+        giftBtn.className = 'btn-3d btn-amber';
+        giftBtn.textContent = '🎁 送禮物打氣 (+100 💰)';
+        giftBtn.addEventListener('click', () => {
+          const town = this.store.getTown();
+          if (town.harvestBag <= 0) {
+            this.audio.playWrong();
+            this.hud.showToast('🌷', '未有鮮花或鮮果禮物！請先搖樹摘果或到花圃收成！');
+            return;
+          }
+          town.harvestBag -= 1;
+          town.bells += 100;
+          this.store.save();
+          this.audio.playSuccess();
+          this.hud.refreshAll();
+          speechEl.textContent = `"Thank you for the lovely gift, ${playerName}! 💖 Keep shining! (+100 💰)"`;
+        });
+
+        actionRow.append(againBtn, giftBtn);
+        choicesBox.appendChild(actionRow);
+      });
+
+      choicesBox.appendChild(btn);
+    });
+
+    this.openModal('npc-chat-modal');
+  }
+
+  renderHousesModal() {
+    const grid = document.getElementById('houses-grid');
+    if (!grid || !this.activePack) return;
+    grid.innerHTML = '';
+
+    this.activePack.stages.forEach((st) => {
+      const card = document.createElement('div');
+      card.className = 'info-card selectable-text';
+
+      const top = document.createElement('div');
+      const head = document.createElement('div');
+      head.className = 'quiz-question-meta';
+      const title = document.createElement('strong');
+      title.textContent = `${st.icon} ${st.shopName}`;
+      const sub = document.createElement('span');
+      sub.className = 'tag-pill';
+      sub.textContent = st.signSubtitle;
+      head.append(title, sub);
+      top.appendChild(head);
+
+      const notesBox = document.createElement('div');
+      notesBox.className = 'notes-banner';
+      notesBox.style.marginTop = '8px';
+      (st.notes || []).forEach((n) => {
+        const row = document.createElement('div');
+        row.className = 'note-item';
+        const nt = document.createElement('div');
+        nt.className = 'note-item__title';
+        nt.textContent = `${n.icon || '📌'} ${n.title}`;
+        const nb = document.createElement('div');
+        nb.textContent = n.body;
+        row.append(nt, nb);
+        notesBox.appendChild(row);
+      });
+      top.appendChild(notesBox);
+
+      const goBtn = document.createElement('button');
+      goBtn.type = 'button';
+      goBtn.className = 'btn-3d btn-green';
+      goBtn.textContent = `🧭 前往第 ${st.num} 關並開始特訓`;
+      goBtn.addEventListener('click', () => {
+        this.closeModal('houses-modal');
+        this.engine.navigateToSlot(st.buildingSlot);
+      });
+
+      card.append(top, goBtn);
+      grid.appendChild(card);
+    });
+  }
+
+  renderFishingModal() {
+    const town = this.store.getTown();
+    document.getElementById('modal-bait-count').textContent = String(town.fishBaits);
+    document.getElementById('modal-fruit-count').textContent = String(town.fruitCount);
+
+    const listEl = document.getElementById('fish-list');
+    listEl.innerHTML = '';
+    FISH_CATALOG.forEach((f) => {
+      const count = town.fishCaught[f.id] || 0;
+      const isCaught = count > 0;
+      const card = document.createElement('div');
+      card.className = `info-card ${isCaught ? 'info-card--active' : 'info-card--muted'}`;
+      card.innerHTML = '';
+
+      const top = document.createElement('div');
+      const row = document.createElement('div');
+      row.className = 'quiz-question-meta';
+      const ic = document.createElement('span');
+      ic.style.fontSize = '24px';
+      ic.textContent = isCaught ? f.icon : '🐟';
+      const rar = document.createElement('span');
+      rar.className = 'tag-pill';
+      rar.textContent = f.rarity;
+      row.append(ic, rar);
+
+      const name = document.createElement('div');
+      name.style.fontWeight = '800';
+      name.textContent = isCaught ? f.name : '藍河神秘魚影';
+      const desc = document.createElement('div');
+      desc.style.fontSize = '13px';
+      desc.textContent = f.desc;
+      top.append(row, name, desc);
+
+      const bot = document.createElement('div');
+      bot.className = 'quiz-question-meta';
+      bot.style.fontSize = '13px';
+      bot.style.fontWeight = '800';
+      bot.textContent = `💰 ${f.bells} ｜ ${isCaught ? `已釣獲 x${count}` : '未釣獲'}`;
+
+      card.append(top, bot);
+      listEl.appendChild(card);
+    });
+  }
+
+  castFishingRod() {
+    const town = this.store.getTown();
+    this.engine.triggerToolSwing();
+    this.engine.triggerJumpFish();
+
+    const uncaught = FISH_CATALOG.filter((f) => !(town.fishCaught[f.id] > 0));
+    const pool = uncaught.length > 0 && Math.random() < 0.7 ? uncaught : FISH_CATALOG;
+    const fish = pool[Math.floor(Math.random() * pool.length)];
+
+    town.fishCaught[fish.id] = (town.fishCaught[fish.id] || 0) + 1;
+    town.bells += fish.bells;
+    this.store.save();
+    this.audio.playSuccess();
+    this.hud.refreshAll();
+    this.hud.showToast(fish.icon, `Caught a ${fish.name}! (+${fish.bells} 💰)`);
+    if (!document.getElementById('fishing-modal').classList.contains('hidden')) {
+      this.renderFishingModal();
+    }
+  }
+
+  catchRandomBug() {
+    const town = this.store.getTown();
+    this.engine.triggerToolSwing();
+
+    // Night mode gives a strong bonus chance for Firefly!
+    let bug;
+    if (town.lightingMode === 'night' && Math.random() < 0.45) {
+      bug = CRITTER_CATALOG.find((c) => c.id === 'firefly');
+    } else {
+      const uncaught = CRITTER_CATALOG.filter((c) => !(town.crittersCaught[c.id] > 0) && (town.lightingMode === 'night' || c.id !== 'firefly'));
+      const pool = uncaught.length > 0 && Math.random() < 0.7 ? uncaught : CRITTER_CATALOG.filter((c) => town.lightingMode === 'night' || c.id !== 'firefly');
+      bug = pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    town.crittersCaught[bug.id] = (town.crittersCaught[bug.id] || 0) + 1;
+    town.bells += bug.bells;
+    this.store.save();
+    this.audio.playSuccess();
+    this.hud.refreshAll();
+    this.hud.showToast(bug.icon, `Caught a ${bug.name}! (+${bug.bells} 💰)`);
+    if (!document.getElementById('critters-modal').classList.contains('hidden')) {
+      this.renderCrittersModal();
+    }
+  }
+
+  waterOrHarvestPlot(plotIndex) {
+    const town = this.store.getTown();
+    const meta = GARDEN_CATALOG[plotIndex];
+    if (!meta) return;
+
+    const stage = town.gardenStages[plotIndex] ?? 0;
+    if (stage >= 3) {
+      town.gardenStages[plotIndex] = 1;
+      town.harvestBag += 1;
+      town.bells += 120;
+      this.store.save();
+      this.audio.playSuccess();
+      this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
+      this.hud.refreshAll();
+      this.hud.showToast(meta.icon, `收成【${meta.name}】！(+120 💰 & +1 鮮花禮盒)`);
+    } else {
+      if (town.waterDrops <= 0) {
+        this.audio.playWrong();
+        this.hud.showToast('💧', '水滴用完啦！答對 1 題英文題即可獲得新水滴！');
+        return;
+      }
+      town.waterDrops -= 1;
+      town.gardenStages[plotIndex] = stage + 1;
+      this.store.save();
+      this.audio.playPop();
+      this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
+      this.hud.refreshAll();
+      this.hud.showToast('🚿', `已淋水灌溉【${meta.name}】(階段 ${town.gardenStages[plotIndex]}/3)`);
+    }
+  }
+
+  renderExpandModal() {
+    const town = this.store.getTown();
+    document.getElementById('modal-expand-bells').textContent = town.bells.toLocaleString();
+
+    const inNames = ['', 'Lv.1 寬敞原木大屋', 'Lv.2 音樂海洋大廳', 'Lv.3 雙層閣樓別墅', 'Lv.4 翡翠噴泉大宅', 'Lv.5 皇家五星莊園 MAX'];
+    document.getElementById('indoor-lv-pill').textContent = inNames[town.indoorLv] || inNames[1];
+    document.getElementById('indoor-tier-2').textContent = `${town.indoorLv >= 2 ? '✅' : '⬜'} Lv.2：16×13 音樂海洋大廳（+三角鋼琴 +熱帶魚缸）— 💰300`;
+    document.getElementById('indoor-tier-3').textContent = `${town.indoorLv >= 3 ? '✅' : '⬜'} Lv.3：19×15 雙層閣樓別墅（+二樓觀景閣樓 +醫療台）— 💰600`;
+    document.getElementById('indoor-tier-4').textContent = `${town.indoorLv >= 4 ? '✅' : '⬜'} Lv.4：22×17 翡翠噴泉大宅（+雙層白玉噴泉）— 💰900`;
+    document.getElementById('indoor-tier-5').textContent = `${town.indoorLv >= 5 ? '✅' : '⬜'} Lv.5：25×19 皇家五星莊園（+歐式紅磚壁爐）— 💰1,200`;
+
+    const costs = [0, 300, 600, 900, 1200];
+    const btnIn = document.getElementById('btn-upgrade-indoor');
+    if (town.indoorLv < 5) {
+      btnIn.disabled = false;
+      btnIn.textContent = `🏗️ 擴建室內大屋至 Lv.${town.indoorLv + 1} (💰 ${costs[town.indoorLv]})`;
+    } else {
+      btnIn.disabled = true;
+      btnIn.textContent = '🌟 室內大屋已達最高等級 (Lv.5 MAX)';
+    }
+
+    const outNames = ['', 'Lv.1 初級花圃 (6塊)', 'Lv.2 百草莊園 (9塊)', 'Lv.3 櫻花風車園 (12塊)', 'Lv.4 竹林溫泉園 (15塊)', 'Lv.5 皇家生態園 (18塊 MAX)'];
+    document.getElementById('outdoor-lv-pill').textContent = outNames[town.outdoorLv] || outNames[1];
+    document.getElementById('outdoor-tier-2').textContent = `${town.outdoorLv >= 2 ? '✅' : '⬜'} Lv.2：9 塊花圃 + 露營篝火原木椅 — 💰300`;
+    document.getElementById('outdoor-tier-3').textContent = `${town.outdoorLv >= 3 ? '✅' : '⬜'} Lv.3：12 塊花圃 + 櫻花樹 + 大風車 — 💰600`;
+    document.getElementById('outdoor-tier-4').textContent = `${town.outdoorLv >= 4 ? '✅' : '⬜'} Lv.4：15 塊花圃 + 露天溫泉 + 鳥居 — 💰900`;
+    document.getElementById('outdoor-tier-5').textContent = `${town.outdoorLv >= 5 ? '✅' : '⬜'} Lv.5：18 塊花圃 + 歐式涼亭 — 💰1,200`;
+
+    const btnOut = document.getElementById('btn-upgrade-outdoor');
+    if (town.outdoorLv < 5) {
+      btnOut.disabled = false;
+      btnOut.textContent = `🌱 擴建屋外大花園至 Lv.${town.outdoorLv + 1} (💰 ${costs[town.outdoorLv]})`;
+    } else {
+      btnOut.disabled = true;
+      btnOut.textContent = '🌟 屋外大花園已達最高等級 (Lv.5 MAX)';
+    }
+  }
+
+  #upgradeIndoor() {
+    const town = this.store.getTown();
+    if (town.indoorLv >= 5) return;
+    const cost = [0, 300, 600, 900, 1200][town.indoorLv];
+    if (town.bells < cost) {
+      this.audio.playWrong();
+      this.hud.showToast('💰', `鈴錢不足（需 ${cost} 💰）！答題或按領取測試鈴錢即可升級！`);
+      return;
+    }
+    town.bells -= cost;
+    town.indoorLv += 1;
+    this.store.save();
+    this.engine.syncRoom(town.indoorLv, town.furniture, true);
+    this.hud.refreshAll();
+    this.closeModal('expand-modal');
+    this.engine.setZone('indoor');
+    this.audio.playSuccess();
+    this.hud.showToast('🏰', `室內大屋已擴建至 Lv.${town.indoorLv}！`);
+  }
+
+  #upgradeOutdoor() {
+    const town = this.store.getTown();
+    if (town.outdoorLv >= 5) return;
+    const cost = [0, 300, 600, 900, 1200][town.outdoorLv];
+    if (town.bells < cost) {
+      this.audio.playWrong();
+      this.hud.showToast('💰', `鈴錢不足（需 ${cost} 💰）！答題或按領取測試鈴錢即可升級！`);
+      return;
+    }
+    town.bells -= cost;
+    town.outdoorLv += 1;
+    this.store.save();
+    this.engine.syncGarden(town.outdoorLv, town.gardenStages, true);
+    if (this.activePack) {
+      const slotMap = {};
+      this.activePack.stages.forEach((s) => { slotMap[s.buildingSlot] = s; });
+      this.engine.applyPackSignboards(slotMap);
+    }
+    this.hud.refreshAll();
+    this.closeModal('expand-modal');
+    this.engine.navigateToGarden();
+    this.audio.playSuccess();
+    this.hud.showToast('🌸', `私家大花園已擴建至 Lv.${town.outdoorLv}（共 ${getActivePlotCount(town.outdoorLv)} 塊花圃）！`);
+  }
+
+  renderCatalogModal() {
+    const town = this.store.getTown();
+    const listEl = document.getElementById('catalog-list');
+    listEl.innerHTML = '';
+
+    FURNITURE_CATALOG.forEach((item) => {
+      const st = town.furniture[item.id] || {};
+      const isPlaced = Boolean(st.unlocked && st.placed !== false);
+      const card = document.createElement('div');
+      card.className = `info-card ${isPlaced ? 'info-card--active' : ''}`;
+
+      const top = document.createElement('div');
+      const head = document.createElement('div');
+      head.className = 'quiz-question-meta';
+      const ic = document.createElement('span');
+      ic.style.fontSize = '24px';
+      ic.textContent = item.icon;
+      const badge = document.createElement('span');
+      badge.className = `tag-pill ${isPlaced ? 'tag-pill--ok' : ''}`;
+      badge.textContent = isPlaced ? '✅ 已擺放' : '📦 收納中';
+      head.append(ic, badge);
+
+      const nm = document.createElement('div');
+      nm.style.fontWeight = '800';
+      nm.style.marginTop = '4px';
+      nm.textContent = item.name;
+      const desc = document.createElement('div');
+      desc.style.fontSize = '12px';
+      desc.textContent = item.desc;
+      top.append(head, nm, desc);
+
+      const acts = document.createElement('div');
+      acts.style.display = 'flex';
+      acts.style.flexDirection = 'column';
+      acts.style.gap = '6px';
+
+      const dropBtn = document.createElement('button');
+      dropBtn.type = 'button';
+      dropBtn.className = 'btn-3d btn-green';
+      dropBtn.textContent = '🎯 空投至木屋';
+      dropBtn.addEventListener('click', () => {
+        this.store.updateFurnitureTransform(item.id, { unlocked: true, placed: true });
+        this.closeModal('catalog-modal');
+        this.engine.setZone('indoor');
+        this.engine.syncRoom(town.indoorLv, town.furniture, false);
+        this.engine.triggerFurnitureDrop(item.id);
+        const editPill = document.getElementById('indoor-furn-edit-pill');
+        const lbl = document.getElementById('selected-furn-label');
+        if (lbl) lbl.textContent = `${item.icon} ${item.name}`;
+        editPill?.classList.remove('hidden');
+        this.audio.playPop();
+        this.hud.refreshAll();
+      });
+
+      const subRow = document.createElement('div');
+      subRow.className = 'tab-bar';
+      const rotBtn = document.createElement('button');
+      rotBtn.type = 'button';
+      rotBtn.className = 'valley-pill';
+      rotBtn.style.flex = '1';
+      rotBtn.textContent = '🔄 旋轉90°';
+      rotBtn.addEventListener('click', () => {
+        this.store.updateFurnitureTransform(item.id, { unlocked: true, placed: true });
+        this.closeModal('catalog-modal');
+        this.engine.setZone('indoor');
+        this.engine.syncRoom(town.indoorLv, town.furniture, false);
+        const pos = this.engine.rotateFurniture(item.id);
+        if (pos) this.store.updateFurnitureTransform(item.id, pos);
+        this.audio.playPop();
+      });
+
+      const togBtn = document.createElement('button');
+      togBtn.type = 'button';
+      togBtn.className = 'valley-pill';
+      togBtn.style.flex = '1';
+      togBtn.textContent = isPlaced ? '📦 收起' : '👁️ 顯示';
+      togBtn.addEventListener('click', () => {
+        this.store.updateFurnitureTransform(item.id, { unlocked: !isPlaced, placed: !isPlaced });
+        this.engine.syncRoom(town.indoorLv, town.furniture, false);
+        this.renderCatalogModal();
+        this.hud.refreshAll();
+      });
+
+      subRow.append(rotBtn, togBtn);
+      acts.append(dropBtn, subRow);
+      card.append(top, acts);
+      listEl.appendChild(card);
+    });
+  }
+
+  renderGardenModal() {
+    const town = this.store.getTown();
+    document.getElementById('modal-water-count').textContent = String(town.waterDrops);
+    document.getElementById('harvest-bag-count').textContent = String(town.harvestBag);
+
+    const listEl = document.getElementById('garden-plots-list');
+    listEl.innerHTML = '';
+    const maxPlots = getActivePlotCount(town.outdoorLv);
+
+    for (let idx = 0; idx < maxPlots; idx++) {
+      const meta = GARDEN_CATALOG[idx];
+      const stage = town.gardenStages[idx] ?? 0;
+      const card = document.createElement('div');
+      card.className = 'info-card';
+
+      const top = document.createElement('div');
+      const ic = document.createElement('div');
+      ic.style.fontSize = '24px';
+      ic.textContent = meta.icon;
+      const nm = document.createElement('div');
+      nm.style.fontWeight = '800';
+      nm.style.fontSize = '14px';
+      nm.textContent = `${meta.name} (${stage}/3)`;
+      top.append(ic, nm);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `btn-3d ${stage >= 3 ? 'btn-green' : 'btn-blue'}`;
+      btn.textContent = stage >= 3 ? '🌸 收成 (+120 💰)' : '💧 淋水灌溉';
+      btn.addEventListener('click', () => {
+        this.waterOrHarvestPlot(idx);
+        this.renderGardenModal();
+      });
+
+      card.append(top, btn);
+      listEl.appendChild(card);
+    }
+  }
+
+  renderCrittersModal() {
+    const town = this.store.getTown();
+    document.getElementById('modal-nets-count').textContent = String(town.bugNets);
+
+    const listEl = document.getElementById('critters-list');
+    listEl.innerHTML = '';
+    CRITTER_CATALOG.forEach((c) => {
+      const count = town.crittersCaught[c.id] || 0;
+      const isCaught = count > 0;
+      const card = document.createElement('div');
+      card.className = `info-card ${isCaught ? 'info-card--active' : 'info-card--muted'}`;
+      const ic = document.createElement('div');
+      ic.style.fontSize = '24px';
+      ic.textContent = isCaught ? c.icon : '❓';
+      const nm = document.createElement('div');
+      nm.style.fontWeight = '800';
+      nm.style.fontSize = '13px';
+      nm.textContent = isCaught ? c.name : `未知昆蟲 (${c.rarity})`;
+      const st = document.createElement('div');
+      st.style.fontSize = '12px';
+      st.style.fontWeight = '700';
+      st.textContent = `💰 ${c.bells} (${isCaught ? `x${count}` : '未捕獲'})`;
+      card.append(ic, nm, st);
+      listEl.appendChild(card);
+    });
+  }
+
+  renderFriendsModal() {
+    const town = this.store.getTown();
+    const listEl = document.getElementById('friends-list');
+    listEl.innerHTML = '';
+
+    Object.entries(NPC_CATALOG).forEach(([key, npc]) => {
+      const fState = town.npcFriendship[key] || { level: 1, exp: 0 };
+      const card = document.createElement('div');
+      card.className = 'info-card';
+
+      const head = document.createElement('div');
+      head.className = 'quiz-question-meta';
+      const nm = document.createElement('strong');
+      nm.textContent = `${npc.emoji} ${npc.name}`;
+      const lv = document.createElement('span');
+      lv.className = 'tag-pill tag-pill--warn';
+      lv.textContent = `❤️ Lv.${fState.level} (${fState.exp}/100)`;
+      head.append(nm, lv);
+
+      const role = document.createElement('div');
+      role.style.fontSize = '13px';
+      role.textContent = npc.role;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-3d btn-amber';
+      btn.textContent = `🎁 送鮮花/鮮果 (+40 好感｜餘 ${town.harvestBag} 份)`;
+      btn.addEventListener('click', () => {
+        const res = this.store.giftNpc(key);
+        if (!res.ok) {
+          this.audio.playWrong();
+          this.hud.showToast('🌷', '未有鮮花或鮮果！請先搖樹摘果或到花圃收成！');
+          return;
+        }
+        this.audio.playSuccess();
+        this.hud.refreshAll();
+        this.renderFriendsModal();
+        this.hud.showToast(
+          npc.emoji,
+          res.leveledUp
+            ? `好感度升至 Lv.${res.level}！回贈 +100 💰（餘 ${res.remainingGifts} 份）`
+            : `已送出禮物！${npc.name} 好感進度 ${res.exp}/100，回贈 +100 💰`
+        );
+      });
+
+      card.append(head, role, btn);
+      listEl.appendChild(card);
+    });
+  }
+
+  renderMilesModal() {
+    const gridEl = document.getElementById('exam-parts-grid');
+    if (!gridEl || !this.activePack) return;
+    gridEl.innerHTML = '';
+
+    const prog = this.store.getPackProgress(this.activePack.id);
+    this.activePack.stages.forEach((st) => {
+      const qs = this.activePack.questions.filter((q) => q.stageId === st.id);
+      const done = qs.filter((q) => prog.masteredIds.includes(q.id)).length;
+      const isComplete = qs.length > 0 && done === qs.length;
+
+      const card = document.createElement('div');
+      card.className = `info-card ${isComplete ? 'info-card--active' : ''}`;
+
+      const nm = document.createElement('div');
+      nm.style.fontWeight = '800';
+      nm.style.fontSize = '14px';
+      nm.textContent = `${st.icon} ${st.shopName}`;
+      const sub = document.createElement('div');
+      sub.style.fontSize = '13px';
+      sub.style.fontWeight = '700';
+      sub.textContent = `${st.signSubtitle} (${done}/${qs.length})`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'valley-pill';
+      btn.textContent = '🎯 前往此關卡';
+      btn.addEventListener('click', () => {
+        this.closeModal('miles-modal');
+        this.engine.navigateToSlot(st.buildingSlot);
+      });
+
+      card.append(nm, sub, btn);
+      gridEl.appendChild(card);
+    });
+  }
+
+  #handleResetSaveClick() {
+    const btn = document.getElementById('btn-reset-save');
+    if (!btn) return;
+    if (!this.resetArmed) {
+      this.resetArmed = true;
+      btn.textContent = '⚠️ 確定清空？再撳一次重置所有存檔';
+      if (this.resetArmTimer) clearTimeout(this.resetArmTimer);
+      this.resetArmTimer = setTimeout(() => {
+        this.resetArmed = false;
+        btn.textContent = '重置所有存檔';
+      }, 3500);
+      return;
+    }
+
+    this.resetArmed = false;
+    if (this.resetArmTimer) clearTimeout(this.resetArmTimer);
+    btn.textContent = '重置所有存檔';
+
+    this.store.resetAllSave();
+    const town = this.store.getTown();
+    this.engine.syncRoom(town.indoorLv, town.furniture, true);
+    this.engine.syncGarden(town.outdoorLv, town.gardenStages, true);
+    this.engine.setLightingMode(town.lightingMode);
+    if (this.activePack) {
+      const slotMap = {};
+      this.activePack.stages.forEach((s) => { slotMap[s.buildingSlot] = s; });
+      this.engine.applyPackSignboards(slotMap);
+    }
+    this.hud.refreshAll();
+    this.renderMilesModal();
+    this.hud.showToast('🔄', '所有存檔、學習日記及擺位已全新重置！');
+  }
+}

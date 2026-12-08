@@ -1,0 +1,125 @@
+export class AudioManager {
+  constructor(store) {
+    this.store = store;
+    this.audioCtx = null;
+    this.lastBlipTime = 0;
+    this._currentUtterance = null;
+    this._speakTimer = null;
+  }
+
+  isSoundEnabled() {
+    return this.store.getProfile().soundEnabled !== false;
+  }
+
+  #initCtx() {
+    try {
+      if (!this.audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) this.audioCtx = new AudioContextClass();
+      }
+      if (this.audioCtx && this.audioCtx.state === 'suspended') {
+        this.audioCtx.resume().catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  #safePlayTone(type, startFreq, endFreq, duration, maxGain, delay = 0) {
+    if (!this.isSoundEnabled()) return;
+    try {
+      this.#initCtx();
+      if (!this.audioCtx) return;
+      const now = this.audioCtx.currentTime + delay;
+      const osc = this.audioCtx.createOscillator();
+      const gain = this.audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(Math.max(20, startFreq), now);
+      if (endFreq && endFreq !== startFreq) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration * 0.85);
+      }
+      gain.gain.setValueAtTime(0.005, now);
+      gain.gain.linearRampToValueAtTime(maxGain, now + Math.min(0.02, duration * 0.2));
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(gain);
+      gain.connect(this.audioCtx.destination);
+      osc.onended = () => {
+        try { osc.disconnect(); gain.disconnect(); } catch (e) {}
+      };
+      osc.start(now);
+      osc.stop(now + duration + 0.01);
+    } catch (e) {}
+  }
+
+  playBlip(basePitch = 420) {
+    if (!this.isSoundEnabled()) return;
+    const nowMs = performance.now();
+    if (nowMs - this.lastBlipTime < 45) return;
+    this.lastBlipTime = nowMs;
+    const freq = basePitch + (Math.random() * 140 - 50);
+    this.#safePlayTone('triangle', freq, freq * 1.18, 0.055, 0.09, 0);
+  }
+
+  playSuccess() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      this.#safePlayTone('sine', freq, freq, 0.25, 0.14, idx * 0.07);
+    });
+  }
+
+  playPop() {
+    this.#safePlayTone('sine', 260, 640, 0.14, 0.15, 0);
+  }
+
+  playWrong() {
+    this.#safePlayTone('sawtooth', 165, 125, 0.23, 0.08, 0);
+  }
+
+  stopSpeech() {
+    if (this._speakTimer) {
+      clearTimeout(this._speakTimer);
+      this._speakTimer = null;
+    }
+    this._currentUtterance = null;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+  }
+
+  speak(text, rate = 0.95, callbacks = {}) {
+    if (!this.isSoundEnabled()) {
+      if (callbacks.onMuted) callbacks.onMuted();
+      return false;
+    }
+    if (!('speechSynthesis' in window)) {
+      if (callbacks.onUnsupported) callbacks.onUnsupported();
+      return false;
+    }
+
+    this.stopSpeech();
+    const cleanText = String(text || '').replace(/_+/g, ' blank ').trim();
+    if (!cleanText) return false;
+
+    const utter = new SpeechSynthesisUtterance(cleanText);
+    utter.lang = 'en-GB';
+    utter.rate = Math.max(0.65, Math.min(1.25, rate));
+    utter.onstart = () => {
+      if (callbacks.onStart) callbacks.onStart();
+    };
+    utter.onend = () => {
+      if (this._currentUtterance === utter) this._currentUtterance = null;
+      if (callbacks.onEnd) callbacks.onEnd();
+    };
+    utter.onerror = () => {
+      if (this._currentUtterance === utter) this._currentUtterance = null;
+      if (callbacks.onEnd) callbacks.onEnd();
+    };
+
+    // Retain strong reference to avoid iPadOS Safari premature GC mid-utterance
+    this._currentUtterance = utter;
+    this._speakTimer = setTimeout(() => {
+      this._speakTimer = null;
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }, 65);
+    return true;
+  }
+}

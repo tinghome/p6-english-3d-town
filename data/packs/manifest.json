@@ -1,0 +1,19 @@
+{
+  "defaultPackId": "p6-sspa-sprint-2026",
+  "packs": [
+    {
+      "id": "p6-sspa-sprint-2026",
+      "file": "./data/packs/p6-sspa-sprint-2026.json",
+      "title": "小六呈分試全卷衝刺（盲點清零篇）",
+      "shortLabel": "📘 呈分試衝刺",
+      "badge": "P.6 SSPA"
+    },
+    {
+      "id": "s1-interview-mastery",
+      "file": "./data/packs/s1-interview-mastery.json",
+      "title": "升中英語面試與小組討論實戰（PREP 篇）",
+      "shortLabel": "🎙️ 升中面試",
+      "badge": "S1 Interview"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+:root {
+  /* Core Palette - Warm Animal Crossing Cream & Wood */
+  --ac-grass: #6bc950;
+  --ac-cream: #fffdf7;
+  --ac-cream-soft: #faf5e8;
+  --ac-cream-glass: rgba(255, 253, 247, 0.94);
+  --ac-border: #e2d4b5;
+  --ac-border-strong: #cfb88a;
+  --ac-wood: #8c5832;
+  --ac-text: #3b2d20;
+  --ac-muted: #6b5844;
+
+  /* Semantic High-Contrast Action Colors (WCAG AA >= 4.5:1) */
+  --ac-blue: #1f74b5;
+  --ac-blue-top: #2686cf;
+  --ac-blue-shadow: #155382;
+  --ac-blue-soft: #e8f4fa;
+
+  --ac-red: #c84339;
+  --ac-red-top: #db5247;
+  --ac-red-shadow: #8f2b24;
+  --ac-red-soft: #fdeceb;
+
+  --ac-green: #267d53;
+  --ac-green-top: #309464;
+  --ac-green-shadow: #195739;
+  --ac-green-soft: #e8f8ee;
+
+  --ac-amber: #b8620c;
+  --ac-amber-top: #cf7215;
+  --ac-amber-shadow: #824305;
+  --ac-amber-soft: #fff6d6;
+
+  --ac-gold-cta-top: #ffda6b;
+  --ac-gold-cta-bot: #f5b82e;
+  --ac-gold-cta-text: #3a2210;
+  --ac-gold-cta-shadow: #c2870e;
+
+  --ac-purple: #6e359c;
+  --ac-purple-soft: #f5ecfc;
+
+  /* Typography */
+  --font-sans: ui-rounded, "SF Pro Rounded", "PingFang HK", "Microsoft JhengHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+
+  /* Radii & Elevation */
+  --radius-pill: 9999px;
+  --radius-card: 24px;
+  --radius-box: 16px;
+  --shadow-bar: 0 8px 24px rgba(58, 46, 33, 0.14), 0 2px 0 #e2d6b5;
+  --shadow-card: 0 20px 50px rgba(35, 28, 20, 0.3), 0 4px 0 #dfd2b8;
+  --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
