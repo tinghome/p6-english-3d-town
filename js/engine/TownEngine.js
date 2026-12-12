@@ -83,6 +83,8 @@ export class TownEngine {
     this._projVec = new THREE.Vector3();
     this._lastNearSig = '';
     this._rafId = null;
+    this.stageSlotMap = {};
+    this.contextLost = false;
   }
 
   init(containerEl, initialState = {}) {
@@ -92,6 +94,7 @@ export class TownEngine {
     this.outfitIndex = initialState.outfitIndex || 0;
     this.currentTool = initialState.currentTool || 'net';
     this.lightingMode = initialState.lightingMode || 'day';
+    this.stageSlotMap = initialState.stageSlotMap || {};
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x9be2f5);
@@ -100,12 +103,26 @@ export class TownEngine {
     const { w, h } = this.getViewportDimensions();
     this.camera = new THREE.PerspectiveCamera(38, w / h, 0.1, 180);
 
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    try {
+      this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      throw new Error('您的瀏覽器或裝置暫時未能啟動 3D WebGL 引擎，請關閉低耗電／限制模式或重新整理頁面再試。');
+    }
     this.renderer.setSize(w, h);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.container.appendChild(this.renderer.domElement);
+
+    this.renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      this.contextLost = true;
+    });
+    this.renderer.domElement.addEventListener('webglcontextrestored', () => {
+      this.contextLost = false;
+      this.clock.getDelta();
+      this.onWindowResize();
+    });
 
     const isTouchDevice = (navigator.maxTouchPoints || 0) > 0;
     const shadowSize = isTouchDevice ? 1024 : 2048;
@@ -150,6 +167,9 @@ export class TownEngine {
 
     this.input.attachEvents(this.renderer.domElement);
     window.addEventListener('resize', () => this.onWindowResize());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) this.clock.getDelta();
+    });
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(() => this.onWindowResize());
       ro.observe(this.container);
@@ -196,7 +216,8 @@ export class TownEngine {
   }
 
   applyPackSignboards(stageSlotMap) {
-    this.outdoorBuilder.updateSignboards(stageSlotMap);
+    this.stageSlotMap = stageSlotMap || {};
+    this.outdoorBuilder.updateSignboards(this.stageSlotMap);
   }
 
   setZone(zone) {
@@ -346,7 +367,8 @@ export class TownEngine {
       if (this.petMesh && this.petMesh.parent === this.outdoorGroup) {
         this.outdoorGroup.remove(this.petMesh);
       }
-      this.outdoorBuilder.build(this.outdoorGroup, outdoorLv, gardenStages);
+      this.outdoorBuilder.build(this.outdoorGroup, outdoorLv, gardenStages, this.stageSlotMap);
+      this.animatedBounces = this.animatedBounces.filter((a) => a.mesh && a.mesh.parent);
       this.syncPlayerMeshPosition();
       this.syncPetZone(false);
       this.setLightingMode(this.lightingMode);
@@ -555,6 +577,7 @@ export class TownEngine {
 
   #animate() {
     this._rafId = requestAnimationFrame(() => this.#animate());
+    if (this.contextLost || document.hidden) return;
     const dt = Math.min(this.clock.getDelta(), 0.05);
     const step60 = dt * 60;
     const t = this.clock.elapsedTime;

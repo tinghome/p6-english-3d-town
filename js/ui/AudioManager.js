@@ -5,6 +5,51 @@ export class AudioManager {
     this.lastBlipTime = 0;
     this._currentUtterance = null;
     this._speakTimer = null;
+    this._preferredVoice = null;
+    this._unlocked = false;
+
+    const unlockOnce = () => {
+      this.#unlockAudioAndSpeech();
+      window.removeEventListener('pointerdown', unlockOnce);
+      window.removeEventListener('touchend', unlockOnce);
+      window.removeEventListener('keydown', unlockOnce);
+    };
+    window.addEventListener('pointerdown', unlockOnce, { passive: true });
+    window.addEventListener('touchend', unlockOnce, { passive: true });
+    window.addEventListener('keydown', unlockOnce, { passive: true });
+
+    if ('speechSynthesis' in window) {
+      this.#refreshVoices();
+      window.speechSynthesis.addEventListener?.('voiceschanged', () => this.#refreshVoices());
+    }
+  }
+
+  #unlockAudioAndSpeech() {
+    if (this._unlocked) return;
+    this._unlocked = true;
+    try {
+      this.#initCtx();
+    } catch (e) {}
+    this.#refreshVoices();
+  }
+
+  #refreshVoices() {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (voices.length === 0) return;
+      const gbVoices = voices.filter((v) => /^en[-_]GB/i.test(v.lang || ''));
+      const priorityNames = ['daniel', 'serena', 'martha', 'siri', 'google uk'];
+      const preferredGb = gbVoices.find((v) =>
+        priorityNames.some((n) => (v.name || '').toLowerCase().includes(n))
+      ) || gbVoices.find((v) => v.localService) || gbVoices[0];
+
+      if (preferredGb) {
+        this._preferredVoice = preferredGb;
+      } else {
+        this._preferredVoice = voices.find((v) => /^en/i.test(v.lang || '')) || null;
+      }
+    } catch (e) {}
   }
 
   isSoundEnabled() {
@@ -115,7 +160,13 @@ export class AudioManager {
     if (!cleanText) return false;
 
     const utter = new SpeechSynthesisUtterance(cleanText);
-    utter.lang = 'en-GB';
+    if (!this._preferredVoice) this.#refreshVoices();
+    if (this._preferredVoice) {
+      utter.voice = this._preferredVoice;
+      utter.lang = this._preferredVoice.lang || 'en-GB';
+    } else {
+      utter.lang = 'en-GB';
+    }
     utter.rate = Math.max(0.65, Math.min(1.25, rate));
     utter.onstart = () => {
       if (callbacks.onStart) callbacks.onStart();
@@ -134,6 +185,7 @@ export class AudioManager {
     this._speakTimer = setTimeout(() => {
       this._speakTimer = null;
       try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         window.speechSynthesis.speak(utter);
       } catch (e) {}
     }, 65);

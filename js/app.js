@@ -444,8 +444,36 @@ async function bootstrap() {
   hud.syncZoneUI('outdoor');
 }
 
+if (
+  'serviceWorker' in navigator &&
+  (window.location.protocol === 'https:' ||
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1')
+) {
+  const registerSw = () => navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if (document.readyState === 'complete') registerSw();
+  else window.addEventListener('load', registerSw, { once: true });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   bootstrap().catch((err) => {
     console.error('Initialization failed:', err);
+    const overlay = document.getElementById('protocol-warning');
+    const titleEl = document.getElementById('protocol-warning-title');
+    const bodyEl = document.getElementById('protocol-warning-body');
+    const reloadBtn = document.getElementById('btn-reload-app');
+    if (titleEl) titleEl.textContent = '⚠️ 載入小鎮時遇到問題';
+    if (bodyEl) {
+      bodyEl.innerHTML = '';
+      const p = document.createElement('p');
+      p.style.margin = '10px 0 0';
+      p.textContent = err?.message || '請檢查網絡連線或重新整理頁面再試。';
+      bodyEl.appendChild(p);
+    }
+    if (reloadBtn) {
+      reloadBtn.classList.remove('hidden');
+      reloadBtn.onclick = () => window.location.reload();
+    }
+    overlay?.classList.remove('hidden');
   });
 });

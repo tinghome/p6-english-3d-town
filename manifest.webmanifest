@@ -1,0 +1,26 @@
+{
+  "name": "P6 English 3D Town — 英語小鎮互動特訓與面試實戰",
+  "short_name": "英語小鎮",
+  "description": "小六呈分試與升中英語面試互動 3D 學習小鎮（支援離線練習）",
+  "lang": "zh-HK",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#6ec850",
+  "theme_color": "#52b788",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

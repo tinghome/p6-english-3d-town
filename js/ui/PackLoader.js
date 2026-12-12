@@ -1,3 +1,6 @@
+const MANIFEST_CACHE_KEY = 'p6_eng_town_manifest_v1';
+const PACK_CACHE_PREFIX = 'p6_eng_town_pack_v1_';
+
 export class PackLoader {
   constructor(manifestUrl = './data/packs/manifest.json') {
     this.manifestUrl = manifestUrl;
@@ -5,11 +8,42 @@ export class PackLoader {
     this.packCache = new Map();
   }
 
+  async #fetchJsonWithFallback(url, cacheKey) {
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+    try {
+      const res = await fetch(url, {
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify(data));
+        } catch (e) {}
+        return data;
+      }
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+    }
+
+    try {
+      const cachedRaw = localStorage.getItem(cacheKey);
+      if (cachedRaw) return JSON.parse(cachedRaw);
+    } catch (e) {}
+
+    try {
+      const resCached = await fetch(url, { cache: 'force-cache' });
+      if (resCached.ok) return await resCached.json();
+    } catch (e) {}
+
+    throw new Error(`無法載入題庫資料 (${url})，請檢查網絡連線後再試。`);
+  }
+
   async loadManifest() {
     if (this.manifest) return this.manifest;
-    const res = await fetch(this.manifestUrl, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`無法載入題庫清單 (${res.status})`);
-    const data = await res.json();
+    const data = await this.#fetchJsonWithFallback(this.manifestUrl, MANIFEST_CACHE_KEY);
     if (!data || !Array.isArray(data.packs) || data.packs.length === 0) {
       throw new Error('題庫清單格式無效');
     }
@@ -24,9 +58,7 @@ export class PackLoader {
       return this.packCache.get(meta.id);
     }
 
-    const res = await fetch(meta.file, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`無法載入單元資料片 ${meta.id} (${res.status})`);
-    const pack = await res.json();
+    const pack = await this.#fetchJsonWithFallback(meta.file, `${PACK_CACHE_PREFIX}${meta.id}`);
     this.#validatePack(pack);
     this.packCache.set(pack.id, pack);
     return pack;

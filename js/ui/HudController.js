@@ -224,6 +224,14 @@ export class HudController {
 
     // Fullscreen
     document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
+      const isStandalone = Boolean(
+        window.matchMedia?.('(display-mode: standalone)')?.matches || window.navigator.standalone === true
+      );
+      if (isStandalone) {
+        this.engine.onWindowResize();
+        this.showToast('⛶', '目前已處於「主畫面」獨立全螢幕模式！');
+        return;
+      }
       const docEl = document.documentElement;
       const isFs = document.fullscreenElement || document.webkitFullscreenElement;
       if (!isFs) {

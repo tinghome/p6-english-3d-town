@@ -4,21 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>P6 English 3D Town — 英語小鎮互動特訓與面試實戰</title>
+  <meta name="theme-color" content="#52b788" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="英語小鎮" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
   <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/ui.css" />
   <script src="./vendor/three.min.js"></script>
 </head>
 <body>
-  <!-- Friendly warning if opened directly via file:// -->
+  <!-- Friendly warning if opened directly via file:// or startup fails -->
   <div id="protocol-warning" class="protocol-warning hidden" role="alert">
     <div class="protocol-warning__card">
-      <h2 class="modal-card__title">⚠️ 請以本機或網站伺服器開啟</h2>
-      <p style="margin:10px 0 0;">
-        由於瀏覽器安全限制，直接雙擊本機檔案（<code>file://</code>）無法載入模組與 JSON 題庫資料片。
-      </p>
-      <p style="margin:8px 0 0;">
-        請使用 <code>python -m http.server 8080</code> 或 GitHub Pages 透過 HTTP(S) 網址開啟本頁面。
-      </p>
+      <h2 id="protocol-warning-title" class="modal-card__title">⚠️ 請以本機或網站伺服器開啟</h2>
+      <div id="protocol-warning-body">
+        <p style="margin:10px 0 0;">
+          由於瀏覽器安全限制，直接雙擊本機檔案（<code>file://</code>）無法載入模組與 JSON 題庫資料片。
+        </p>
+        <p style="margin:8px 0 0;">
+          請使用 <code>python -m http.server 8080</code> 或 GitHub Pages 透過 HTTP(S) 網址開啟本頁面。
+        </p>
+      </div>
+      <button id="btn-reload-app" type="button" class="btn-3d btn-green hidden" style="margin-top:12px;">🔄 重新載入小鎮</button>
     </div>
   </div>
 

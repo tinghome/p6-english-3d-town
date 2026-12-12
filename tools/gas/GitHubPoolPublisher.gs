@@ -157,7 +157,12 @@ function pullExistingPacksFromGitHub() {
   POOL_CONFIGS.forEach((poolCfg) => {
     const sheet = ensurePoolSheet_(ss, poolCfg);
     const remote = fetchGitHubFile_(cfg, poolCfg.filePath);
-    const pack = JSON.parse(remote.text);
+    let pack;
+    try {
+      pack = JSON.parse(remote.text);
+    } catch (e) {
+      throw new Error('解析 GitHub 題庫 JSON 失敗 (' + poolCfg.filePath + '): ' + e.message);
+    }
     const existingIds = getExistingQuestionIdSet_(sheet);
     const rowsToAppend = [];
 
@@ -188,7 +193,7 @@ function pullExistingPacksFromGitHub() {
     });
 
     if (rowsToAppend.length > 0) {
-      const startRow = Math.max(2, sheet.getLastRow() + 1);
+      const startRow = getNextAppendRow_(sheet);
       sheet.getRange(startRow, 1, rowsToAppend.length, POOL_HEADERS.length).setValues(rowsToAppend);
       applySheetValidations_(sheet, poolCfg);
     }
@@ -250,7 +255,7 @@ function migrateLegacyQuestionsTab() {
   }
 
   if (rowsToAppend.length > 0) {
-    const startRow = Math.max(2, targetSheet.getLastRow() + 1);
+    const startRow = getNextAppendRow_(targetSheet);
     targetSheet.getRange(startRow, 1, rowsToAppend.length, POOL_HEADERS.length).setValues(rowsToAppend);
     applySheetValidations_(targetSheet, sspaCfg);
   }
@@ -289,7 +294,12 @@ function pushAllPoolsToGitHub() {
       }
 
       const remote = fetchGitHubFile_(cfg, poolCfg.filePath);
-      const packObj = JSON.parse(remote.text);
+      let packObj;
+      try {
+        packObj = JSON.parse(remote.text);
+      } catch (e) {
+        throw new Error('解析 GitHub 題庫 JSON 失敗 (' + poolCfg.filePath + '): ' + e.message);
+      }
       const prevQuestionsJson = JSON.stringify(packObj.questions || []);
       const nextQuestionsJson = JSON.stringify(nextQuestions);
 
@@ -356,17 +366,34 @@ function ensurePoolSheet_(ss, poolCfg) {
   return sheet;
 }
 
+function getNextAppendRow_(sheet) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return 2;
+  const rows = sheet.getRange(2, 2, lastRow - 1, 6).getValues();
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const qid = String(rows[i][0] || '').trim();
+    const prompt = String(rows[i][5] || '').trim();
+    if (qid !== '' || prompt !== '') {
+      return i + 3;
+    }
+  }
+  return 2;
+}
+
 function applySheetValidations_(sheet, poolCfg) {
-  const maxRows = Math.max(sheet.getMaxRows(), 200);
+  const lastContentRow = getNextAppendRow_(sheet) - 1;
+  const targetLastRow = Math.min(sheet.getMaxRows(), Math.max(lastContentRow + 50, 120));
+  if (targetLastRow < 2) return;
+  const numRows = targetLastRow - 1;
   const checkboxRule = SpreadsheetApp.newDataValidation().requireCheckbox().build();
   const stageRule = SpreadsheetApp.newDataValidation().requireValueInList(poolCfg.validStages, true).build();
   const partRule = SpreadsheetApp.newDataValidation().requireValueInList(VALID_PART_GROUPS, true).build();
   const ansRule = SpreadsheetApp.newDataValidation().requireValueInList(VALID_ANSWERS, true).build();
 
-  sheet.getRange(2, 1, maxRows - 1, 1).setDataValidation(checkboxRule);
-  sheet.getRange(2, 3, maxRows - 1, 1).setDataValidation(stageRule);
-  sheet.getRange(2, 4, maxRows - 1, 1).setDataValidation(partRule);
-  sheet.getRange(2, 12, maxRows - 1, 1).setDataValidation(ansRule);
+  sheet.getRange(2, 1, numRows, 1).setDataValidation(checkboxRule);
+  sheet.getRange(2, 3, numRows, 1).setDataValidation(stageRule);
+  sheet.getRange(2, 4, numRows, 1).setDataValidation(partRule);
+  sheet.getRange(2, 12, numRows, 1).setDataValidation(ansRule);
 }
 
 function getExistingQuestionIdSet_(sheet) {
@@ -432,8 +459,18 @@ function buildQuestionsFromSheet_(sheet, poolCfg, blocklist) {
     if (options.some((o) => !o)) {
       throw new Error(poolCfg.sheetName + ' 第 ' + rowNum + ' 行 Opt_A–Opt_D 不可留空！');
     }
+    const seenOpts = {};
+    for (let i = 0; i < options.length; i++) {
+      const normOpt = options[i].toLowerCase().replace(/\s+/g, ' ');
+      if (seenOpts[normOpt]) {
+        throw new Error(
+          poolCfg.sheetName + ' 第 ' + rowNum + ' 行 Opt_A–Opt_D 出現重複選項文字：「' + options[i] + '」，請修正後再同步！'
+        );
+      }
+      seenOpts[normOpt] = true;
+    }
 
-    const answer = normalizeAnswerIdx_(row[11]);
+    const answer = parseStrictAnswerIdx_(row[11], poolCfg.sheetName, rowNum);
     const explanationZh = String(row[12] || '').trim();
     const explanationEn = String(row[13] || '').trim();
     const contextPassage = String(row[14] || '').trim();
@@ -442,6 +479,11 @@ function buildQuestionsFromSheet_(sheet, poolCfg, blocklist) {
 
     if (!explanationZh) {
       throw new Error(poolCfg.sheetName + ' 第 ' + rowNum + ' 行缺少 Explanation_Zh 中文解析！');
+    }
+    if ((stageId === 'S7' || stageId === 'INT_S7' || partGroup === 'LISTENING') && !listeningScript) {
+      throw new Error(
+        poolCfg.sheetName + ' 第 ' + rowNum + ' 行屬於聆聽題 (' + stageId + ' / LISTENING)，必須填寫 Listening_Script 朗讀稿！'
+      );
     }
 
     const piiHit = findPiiViolation_(
@@ -484,6 +526,18 @@ function normalizeStageId_(rawVal, poolCfg) {
   return '';
 }
 
+function parseStrictAnswerIdx_(rawVal, sheetName, rowNum) {
+  if (typeof rawVal === 'number' && !isNaN(rawVal) && Number.isInteger(rawVal) && rawVal >= 0 && rawVal <= 3) {
+    return rawVal;
+  }
+  const str = String(rawVal === undefined || rawVal === null ? '' : rawVal).trim().toUpperCase();
+  if (str === 'A' || str === '0') return 0;
+  if (str === 'B' || str === '1') return 1;
+  if (str === 'C' || str === '2') return 2;
+  if (str === 'D' || str === '3') return 3;
+  throw new Error(sheetName + ' 第 ' + rowNum + ' 行 Answer 無效（必須為 A、B、C 或 D）！');
+}
+
 function normalizeAnswerIdx_(rawVal) {
   if (typeof rawVal === 'number' && !isNaN(rawVal)) {
     return rawVal >= 0 && rawVal <= 3 ? Math.floor(rawVal) : 0;
@@ -499,10 +553,12 @@ function normalizeAnswerIdx_(rawVal) {
 
 function inferSspaStage_(text) {
   const t = String(text || '').toLowerCase();
-  if (/which|where|who|unless|conditional|\bwould\b|\bwere\b/.test(t)) return 'S5';
-  if (/proofread|mistake|uncountable|so much|so many|look forward to|prevent from/.test(t)) return 'S4';
-  if (/so far|has\s+\w+|have\s+\w+|made\s+\w+|saw\s+\w+|heard\s+\w+|bare infinitive|tense|past participle/.test(t)) return 'S3';
-  if (/preposition|popular with|excited about|word form|adverb|adjective|-ly|noun/.test(t)) return 'S2';
+  if (/\blistening\b|radio broadcast|announcement|listening_script/.test(t)) return 'S7';
+  if (/christmas carol|scrooge|cratchit|reading comprehension|according to the (?:story|passage)/.test(t)) return 'S6';
+  if (/proofread|mistake|uncountable|so much|so many|look forward to|prevent\b.*\bfrom|double verb/.test(t)) return 'S4';
+  if (/relative clause|conditional|\bunless\b|if\s+i\s+were|second conditional|first conditional|delete\s+['"]?there['"]?|where\s+vs\s+which/.test(t)) return 'S5';
+  if (/\bso far\b|present perfect|past participle|bare infinitive|\b(?:made|saw|heard|watched|let)\s+\w+\s+[a-z]+|irregular verb/.test(t)) return 'S3';
+  if (/preposition|popular with|excited about|congratulate|complain to|by hand|in time|on purpose|word form|adverb|adjective|-ly\b|abstract noun|bravery|gratitude/.test(t)) return 'S2';
   return 'S1';
 }
 
@@ -517,6 +573,9 @@ function findPiiViolation_(fields, blocklist) {
   const joined = fields.join('\n');
   const emailMatch = joined.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
   if (emailMatch) return emailMatch[0];
+
+  const hkPhoneMatch = joined.match(/\+852[-\s]?\d{4}[-\s]?\d{4}/);
+  if (hkPhoneMatch) return hkPhoneMatch[0];
 
   const lower = joined.toLowerCase();
   for (let i = 0; i < blocklist.length; i++) {
@@ -567,7 +626,32 @@ function fetchGitHubFile_(cfg, filePath) {
   }
 
   const payload = JSON.parse(bodyText);
-  const cleanB64 = String(payload.content || '').replace(/\s+/g, '');
+  let rawContent = payload.content;
+  if (!rawContent && payload.sha) {
+    const blobUrl =
+      'https://api.github.com/repos/' +
+      encodeURIComponent(cfg.owner) + '/' +
+      encodeURIComponent(cfg.repo) + '/git/blobs/' +
+      encodeURIComponent(payload.sha);
+    const blobRes = UrlFetchApp.fetch(blobUrl, {
+      method: 'get',
+      muteHttpExceptions: true,
+      headers: {
+        Authorization: 'Bearer ' + cfg.token,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'GAS-P6-English-3D-Town-Publisher'
+      }
+    });
+    const blobCode = blobRes.getResponseCode();
+    const blobText = blobRes.getContentText();
+    if (blobCode !== 200) {
+      throw new Error('讀取 GitHub Blob 失敗 (' + filePath + ', HTTP ' + blobCode + '): ' + blobText);
+    }
+    const blobPayload = JSON.parse(blobText);
+    rawContent = blobPayload.content;
+  }
+  const cleanB64 = String(rawContent || '').replace(/\s+/g, '');
   const decodedText = Utilities.newBlob(Utilities.base64Decode(cleanB64)).getDataAsString('UTF-8');
   return { sha: payload.sha, text: decodedText };
 }

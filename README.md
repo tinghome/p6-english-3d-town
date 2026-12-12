@@ -7,14 +7,17 @@
 - **極簡動森四季體驗 HUD**：四角懸浮極簡膠囊＋可摺合關卡／工具抽屜＋NookPhone 手機選單，釋放約 90% 視野欣賞 3D 城鎮與室內木屋。
 - **知識經濟閉環 ＋ 🔥 Combo 連擊**：答對題目累積連擊倍率（1.5x／2.0x FEVER）賺取鈴錢、🌟 扭蛋星幣與釣魚／捉蟲／澆花補給，徹底移除無條件作弊按鈕；每次入店採用「待清零錯題 ➔ 未掌握新題 ➔ 已掌握舊題」智能加權隨機抽題。
 - **廣場 3D 寵物扭蛋機 ＆ 跟班系統**：使用星幣扭蛋解鎖 6 款稀有度（R / SR / SSR）Q 版 3D 小寵物，於戶外小鎮及室內木屋平滑跟隨探索，清零錯題更可獲贈零食升級解鎖金色星冠。
-- **離線與校園網絡友善**：本地內置 Three.js r128（`vendor/three.min.js`）與原生 CSS Design Tokens（`css/tokens.css`、`css/ui.css`），不依賴外部 CDN。
+- **離線與校園網絡友善（真 PWA 離線快取）**：本地內置 Three.js r128（`vendor/three.min.js`）、原生 CSS Design Tokens（`css/tokens.css`、`css/ui.css`）、`manifest.webmanifest` 本地 App 圖示及 Network-First Service Worker（`sw.js`＋`PackLoader` `localStorage` 備援），有網即拎最新題庫、斷網或 iPad Safari「加入主畫面」亦可全螢幕離線暢玩。
 - **雙資料片即時切換**：內置 `p6-sspa-sprint-2026`（小六呈分試衝刺）與 `s1-interview-mastery`（升中英語面試與小組討論 PREP 實戰），切換後 3D 商店招牌、題庫與筆記即時更新。
 - **學習日記與錯題時間軸**：自動記錄每日答對率、最高連擊、通關紀錄、1-Tap 反思蓋章、待溫習錯題累積次數與跟讀示範句。
 
 ## 目錄結構
 
 ```text
-├── index.html                  # 主頁入口（ES Modules + 本地資源）
+├── index.html                  # 主頁入口（ES Modules + PWA Meta + 本地資源）
+├── manifest.webmanifest        # iPad / 桌面加入主畫面設定（全螢幕獨立模式）
+├── sw.js                       # Network-First 離線快取 Service Worker
+├── assets/                     # 本地 PNG App 圖示（apple-touch-icon / PWA icons）
 ├── vendor/three.min.js         # 本地化 Three.js r128
 ├── css/
 │   ├── tokens.css              # 色系、字體與高對比語義變數
