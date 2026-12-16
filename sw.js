@@ -1,4 +1,4 @@
-const CACHE_NAME = 'p6-eng-town-v1.2';
+const CACHE_NAME = 'p6-eng-town-v1.3';
 
 const CORE_ASSETS = [
   './',

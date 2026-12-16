@@ -184,11 +184,11 @@ function pullExistingPacksFromGitHub() {
         String(opts[2] || ''),
         String(opts[3] || ''),
         VALID_ANSWERS[normalizeAnswerIdx_(q.answer)] || 'A',
-        String(q.explanationZh || ''),
-        String(q.explanationEn || ''),
-        String(q.contextPassage || ''),
-        String(q.listeningScript || ''),
-        String(q.oralModelAnswer || '')
+        escapeSheetText_(q.explanationZh || ''),
+        escapeSheetText_(q.explanationEn || ''),
+        escapeSheetText_(q.contextPassage || ''),
+        escapeSheetText_(q.listeningScript || ''),
+        escapeSheetText_(q.oralModelAnswer || '')
       ]);
     });
 
@@ -246,8 +246,8 @@ function migrateLegacyQuestionsTab() {
       String(r[4] || ''),
       String(r[5] || ''),
       VALID_ANSWERS[normalizeAnswerIdx_(r[6])] || 'A',
-      zhExp,
-      enRule,
+      escapeSheetText_(zhExp),
+      escapeSheetText_(enRule),
       '',
       '',
       ''
@@ -516,6 +516,11 @@ function buildQuestionsFromSheet_(sheet, poolCfg, blocklist) {
   }
 
   return questions;
+}
+
+function escapeSheetText_(val) {
+  const s = String(val === undefined || val === null ? '' : val);
+  return s.charAt(0) === "'" ? "'" + s : s;
 }
 
 function normalizeStageId_(rawVal, poolCfg) {
