@@ -5,11 +5,26 @@
   "badge": "S1 Interview",
   "description": "升中個人面見與小組討論實戰訓練：1 分鐘英語自我介紹、PREP 結構化破題（Point-Reason-Example-Point）、STEAM／AI 思辨、閱讀心得、同理情境與小組領袖金句。",
   "partFilters": [
-    { "id": "ALL", "label": "🎙️ 全部面試特訓" },
-    { "id": "LISTENING", "label": "🎧 考官盲聽追問" },
-    { "id": "GRAMMAR", "label": "🗣️ PREP 邏輯與自我介紹" },
-    { "id": "WRITING", "label": "💡 創科／閱讀與品格應對" },
-    { "id": "READING", "label": "🤝 小組討論與領袖金句" }
+    {
+      "id": "ALL",
+      "label": "🎙️ 全部面試特訓"
+    },
+    {
+      "id": "LISTENING",
+      "label": "🎧 考官盲聽追問"
+    },
+    {
+      "id": "GRAMMAR",
+      "label": "🗣️ PREP 邏輯與自我介紹"
+    },
+    {
+      "id": "WRITING",
+      "label": "💡 創科／閱讀與品格應對"
+    },
+    {
+      "id": "READING",
+      "label": "🤝 小組討論與領袖金句"
+    }
   ],
   "stages": [
     {
@@ -315,7 +330,7 @@
       ],
       "answer": 0,
       "explanationZh": "善用 'For instance,' 或 'For example,' 自然過渡到實例，避免口頭禪 'and then' 重複。",
-      "explanationEn": "'For instance,' or 'For example,' signals your concrete example smoothly and professionally."
+      "explanationEn": "For instance,' or 'For example,' signals your concrete example smoothly and professionally."
     },
     {
       "id": "INT_S2_04",
@@ -615,7 +630,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 1",
       "category": "Follow-Up: Multiple Deadlines",
-      "listeningScript": "Examiner: Thank you for sharing your strength in curiosity. Here is my follow-up question: How do you handle stress when multiple school deadlines and competitions arrive in the same week?",
       "prompt": "[Listen to the Examiner] Choose the calmest, most structured response to this follow-up question:",
       "options": [
         "I immediately create a priority matrix by urgency and importance, tackle the top task step by step, and take a brief walk to refresh my mind.",
@@ -626,6 +640,7 @@
       "answer": 0,
       "explanationZh": "考官追問抗壓能力時，展現「拆解優先級＋保持冷靜＋健康減壓」的具體習慣最能說服老師。",
       "explanationEn": "Demonstrating a clear priority matrix combined with healthy stress relief proves composure under pressure.",
+      "listeningScript": "Examiner: Thank you for sharing your strength in curiosity. Here is my follow-up question: How do you handle stress when multiple school deadlines and competitions arrive in the same week?",
       "oralModelAnswer": "I immediately create a priority matrix based on urgency and importance, tackle the critical tasks first, and take a brief walk to refresh my mind."
     },
     {
@@ -634,7 +649,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 2",
       "category": "Follow-Up: Free-Riding Teammate",
-      "listeningScript": "Examiner: You mentioned acting as a mediator in group projects. What if one teammate completely refuses to contribute and expects others to do all the work?",
       "prompt": "[Listen to the Examiner] Choose the fairest and most mature response:",
       "options": [
         "I would check in privately first to see if they lack confidence, assign a clear subtask suited to their strength, and consult the teacher transparently if it persists.",
@@ -644,7 +658,8 @@
       ],
       "answer": 0,
       "explanationZh": "處理「搭便車組員（free-riding）」要兼顧同理與界線：先私下關心原因、分配清晰合適的小任務，若仍無改善再透明向老師反映。",
-      "explanationEn": "Check in privately first, assign a clear strength-matched subtask, and involve the teacher transparently if non-cooperation persists."
+      "explanationEn": "Check in privately first, assign a clear strength-matched subtask, and involve the teacher transparently if non-cooperation persists.",
+      "listeningScript": "Examiner: You mentioned acting as a mediator in group projects. What if one teammate completely refuses to contribute and expects others to do all the work?"
     },
     {
       "id": "INT_S7_03",
@@ -652,7 +667,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 3",
       "category": "Follow-Up: Disappointing Exam Result",
-      "listeningScript": "Examiner: Imagine after your first secondary school test, your score is much lower than expected. How would you respond?",
       "prompt": "[Listen to the Examiner] Choose the response that shows a true Growth Mindset:",
       "options": [
         "I would treat it as a useful learning check-up, analyze each mistake calmly to spot knowledge gaps or pacing issues, and seek advice from my teacher.",
@@ -663,6 +677,7 @@
       "answer": 0,
       "explanationZh": "展現「成長型思維（Growth Mindset）」：將低分視為「學情體檢」，冷靜歸因錯題並主動求教老師調整策略。",
       "explanationEn": "Reframing a setback as a diagnostic check-up and proactively seeking teacher feedback shows a genuine Growth Mindset.",
+      "listeningScript": "Examiner: Imagine after your first secondary school test, your score is much lower than expected. How would you respond?",
       "oralModelAnswer": "I would view it as a helpful learning check-up, analyze each mistake to spot gaps, and ask my teacher for guidance to adjust my study plan."
     },
     {
@@ -671,7 +686,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 4",
       "category": "Follow-Up: Reading Aloud & AI Era",
-      "listeningScript": "Examiner: Before we finish, why do some adults worry about young people relying on AI tools, and how do you make sure AI helps rather than hurts your learning?",
       "prompt": "[Listen to the Examiner] Choose the clearest PREP-style response:",
       "options": [
         "Adults worry AI can weaken independent thinking if used as a lazy shortcut; therefore, I only use it to test ideas and explain concepts while solving every question myself.",
@@ -682,7 +696,63 @@
       "answer": 0,
       "explanationZh": "先同理成年人擔憂（怕懶惰依賴削弱獨立思考），再用具體個人守則（只用於腦力激盪與概念解釋、堅持親自做題）漂亮收結！",
       "explanationEn": "Acknowledge the real concern (eroding independent thinking) and state your personal boundary clearly.",
+      "listeningScript": "Examiner: Before we finish, why do some adults worry about young people relying on AI tools, and how do you make sure AI helps rather than hurts your learning?",
       "oralModelAnswer": "Adults worry that relying on AI as a shortcut weakens critical thinking. Therefore, I only use AI to clarify concepts while solving every exercise on my own."
+    },
+    {
+      "id": "INT_20261212_01",
+      "stageId": "INT_S2",
+      "partGroup": "GRAMMAR",
+      "partBadge": "PREP • Logical Speaking",
+      "category": "Eliminating Double Conjunctions (Although...but)",
+      "prompt": "[S1 Interview — PREP & Fluency] When answering \"Should students have homework during long holidays?\", which sentence avoids Chinese-English grammar traps and follows PREP cleanly?",
+      "options": [
+        "Although holiday homework helps us review key skills, it should stay light so students still have time for reading and family rest.",
+        "Although holiday homework is useful, but it gives students too much pressure every day.",
+        "Because I like reading storybooks, so I think homework should be cancelled completely.",
+        "Holiday homework good or bad is depend on whether teachers give us many pages."
+      ],
+      "answer": 0,
+      "explanationZh": "面試高危病句攔截：英文嚴禁將 Although 與 but（或 Because 與 so）同時放喺同一句！選項 A 先讓步後立論，結構自然清晰。",
+      "explanationEn": "Never pair 'Although' with 'but' or 'Because' with 'so' in English. Option A states a balanced point concisely.",
+      "oralModelAnswer": "In my view, although light holiday homework helps us keep our skills fresh, it should stay manageable so students have time to read widely and rest with family."
+    },
+    {
+      "id": "INT_20261212_02",
+      "stageId": "INT_S6",
+      "partGroup": "READING",
+      "partBadge": "Group • Facilitation",
+      "category": "Inviting Quiet Teammates & Building Consensus",
+      "prompt": "[Group Discussion] Your group has 2 minutes left. One classmate has not spoken yet while two others keep repeating the same point. What is the best way to step in?",
+      "options": [
+        "Thank you both for highlighting the cost. Before we vote, Leo hasn’t shared yet—Leo, what do you think about the safety angle?",
+        "Stop talking now! Everyone must listen to Leo because you already talked too much.",
+        "Never mind, let me quickly finish my own four-point speech before the bell rings.",
+        "I agree with both of you completely, so let us just sit quietly until time is up."
+      ],
+      "answer": 0,
+      "explanationZh": "小組討論拿「領導與協作高分」關鍵：先禮貌總結前面組員的焦點（highlighting the cost），再自然用問題邀請安靜組員加入（invite quiet teammates），展現團隊照顧力與時間意識。",
+      "explanationEn": "Strong facilitators briefly acknowledge prior points, keep an eye on the clock, and warmly invite quieter members with a specific prompt.",
+      "oralModelAnswer": "Thank you both for highlighting the budget side. Since we have two minutes left, I would love to hear Leo’s thoughts—Leo, how do you view the safety aspect?"
+    },
+    {
+      "id": "INT_20261212_03",
+      "stageId": "INT_S7",
+      "partGroup": "LISTENING",
+      "partBadge": "Examiner • Probe 5",
+      "category": "Follow-Up: Responsible AI & Independent Thinking",
+      "prompt": "[Listen to the Examiner] Choose the most mature PREP response to the examiner’s follow-up question:",
+      "options": [
+        "I treat AI as a cognitive copilot: I use it to test my essay structure or quiz myself on weak grammar rules, yet I always write and verify every answer myself.",
+        "I let AI write my whole composition first because its grammar is always better than mine.",
+        "I never touch computers or AI tools because technology has zero benefits for students.",
+        "AI can think for us, so memorizing vocabulary or checking spelling is outdated."
+      ],
+      "answer": 0,
+      "explanationZh": "面對考官追問 AI 學習態度，展現「自主把關＋善用工具」最得體：將 AI 定位為認知副駕駛（cognitive copilot）作測試與練習，並堅持親筆完成與核對。",
+      "explanationEn": "Framing AI as a cognitive copilot for self-quizzing while insisting on writing and verifying your own work shows maturity and academic integrity.",
+      "listeningScript": "Examiner: Many students now use AI apps when studying English at home. How do you make sure you stay the driver of your own learning instead of becoming lazy?",
+      "oralModelAnswer": "I treat AI as a cognitive copilot rather than a shortcut. For instance, I ask it to quiz me on tricky grammar rules, yet I always draft and proofread every sentence myself."
     }
   ],
   "oralDialogues": [
