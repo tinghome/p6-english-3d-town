@@ -173,7 +173,7 @@ export function createDefaultState() {
       outfitIndex: 0,
       currentTool: 'net',
       lightingMode: 'day',
-      activePackId: 'p6-sspa-sprint-2026',
+      activePackId: 's1-interview-mastery',
       furniture: buildDefaultFurnitureState(),
       gardenStages: [3, 2, 1, 1, 0, 0, 1, 1, 2, 1, 2, 3, 2, 1, 2, 2, 3, 3],
       crittersCaught: { monarch: 1 },
@@ -358,14 +358,17 @@ export class GameStore {
         attempts: 0,
         correct: 0,
         oralSessions: 0,
+        oralBonusIds: [],
         completedStages: [],
         stamp: ''
       };
     }
-    return this.state.journal.days[dateKey];
+    const day = this.state.journal.days[dateKey];
+    if (!Array.isArray(day.oralBonusIds)) day.oralBonusIds = [];
+    return day;
   }
 
-  recordQuizAttempt({ pack, stage, question, chosenText, isCorrect }) {
+  recordQuizAttempt({ pack, stage, question, chosenText, isCorrect, spellCorrect = false }) {
     const today = getHKTDateString();
     const nowTime = getHKTTimeString();
     const day = this.#ensureDayEntry(today);
@@ -375,18 +378,17 @@ export class GameStore {
     if (isCorrect) day.correct += 1;
 
     const existingMistake = prog.mistakeLog.find((m) => m.questionId === question.id);
-    const clearedMistake = Boolean(isCorrect && existingMistake && existingMistake.status === 'pending');
+    const wasPending = Boolean(existingMistake && existingMistake.status === 'pending');
 
     let unlockedFurniture = null;
     let earnedBells = 0;
     let earnedStars = 0;
     let multiplierLabel = '1.0x';
     let brokenCombo = 0;
+    let clearedMistake = false;
+    let recoveryProgress = null;
 
     if (isCorrect) {
-      if (!prog.masteredIds.includes(question.id)) {
-        prog.masteredIds.push(question.id);
-      }
       this.state.town.comboStreak += 1;
       const streak = this.state.town.comboStreak;
       this.state.town.maxCombo = Math.max(this.state.town.maxCombo, streak);
@@ -406,9 +408,35 @@ export class GameStore {
         multiplierLabel = '1.0x';
       }
 
-      if (clearedMistake) {
+      if (spellCorrect) {
         earnedStars += 1;
-        this.state.town.petTreats += 1;
+      }
+
+      if (wasPending) {
+        const nextStreak = (existingMistake.recoveryStreak || 0) + 1;
+        existingMistake.recoveryStreak = nextStreak;
+        if (nextStreak >= 2) {
+          existingMistake.status = 'mastered';
+          existingMistake.masteredAt = `${today} ${nowTime}`;
+          clearedMistake = true;
+          recoveryProgress = '2/2';
+          earnedStars += 1;
+          this.state.town.petTreats += 1;
+          if (!prog.masteredIds.includes(question.id)) {
+            prog.masteredIds.push(question.id);
+          }
+        } else {
+          recoveryProgress = `${nextStreak}/2`;
+        }
+      } else {
+        if (!prog.masteredIds.includes(question.id)) {
+          prog.masteredIds.push(question.id);
+        }
+        if (existingMistake) {
+          existingMistake.status = 'mastered';
+          existingMistake.recoveryStreak = Math.max(2, existingMistake.recoveryStreak || 2);
+          existingMistake.masteredAt = existingMistake.masteredAt || `${today} ${nowTime}`;
+        }
       }
 
       this.state.town.bells += earnedBells;
@@ -423,11 +451,6 @@ export class GameStore {
         this.state.town.furniture[nextFurn.id].unlocked = true;
         this.state.town.furniture[nextFurn.id].placed = true;
         unlockedFurniture = nextFurn;
-      }
-
-      if (existingMistake) {
-        existingMistake.status = 'mastered';
-        existingMistake.masteredAt = `${today} ${nowTime}`;
       }
 
       if (stage) {
@@ -450,9 +473,11 @@ export class GameStore {
     } else {
       brokenCombo = this.state.town.comboStreak;
       this.state.town.comboStreak = 0;
+      prog.masteredIds = prog.masteredIds.filter((id) => id !== question.id);
 
       if (existingMistake) {
         existingMistake.wrongCount = (existingMistake.wrongCount || 1) + 1;
+        existingMistake.recoveryStreak = 0;
         existingMistake.chosenText = chosenText;
         existingMistake.lastWrongAt = `${today} ${nowTime}`;
         existingMistake.status = 'pending';
@@ -468,6 +493,7 @@ export class GameStore {
           explanationZh: question.explanationZh,
           explanationEn: question.explanationEn,
           wrongCount: 1,
+          recoveryStreak: 0,
           lastWrongAt: `${today} ${nowTime}`,
           status: 'pending'
         });
@@ -482,8 +508,63 @@ export class GameStore {
       earnedBells,
       earnedStars,
       clearedMistake,
+      recoveryProgress,
+      spellCorrect,
       brokenCombo
     };
+  }
+
+  claimOralCoachBonus(questionId) {
+    if (!questionId) return { granted: false, earnedStars: 0, earnedBells: 0 };
+    const today = getHKTDateString();
+    const day = this.#ensureDayEntry(today);
+    if (day.oralBonusIds.includes(questionId)) {
+      return { granted: false, earnedStars: 0, earnedBells: 0 };
+    }
+    day.oralBonusIds.push(questionId);
+    day.oralSessions += 1;
+    this.state.town.starTokens += 2;
+    this.state.town.bells += 80;
+    this.save();
+    return { granted: true, earnedStars: 2, earnedBells: 80 };
+  }
+
+  buildAnonymousWeaknessReport(pack) {
+    const today = getHKTDateString();
+    const days = this.state.journal.days || {};
+    const todayData = days[today] || { attempts: 0, correct: 0, oralSessions: 0 };
+    const acc = todayData.attempts > 0 ? Math.round((todayData.correct / todayData.attempts) * 100) : 0;
+
+    const packId = pack?.id || this.state.town.activePackId;
+    const prog = this.getPackProgress(packId);
+    const totalQs = Array.isArray(pack?.questions) ? pack.questions.length : 0;
+    const masteredCount = (prog.masteredIds || []).length;
+    const pending = this.getPendingMistakes(packId);
+
+    const lines = [
+      `📘 P6 English 3D Town 學習與弱點週報（${today} HKT｜匿名版）`,
+      `單元：${pack?.title || packId}（已掌握 ${masteredCount}/${totalQs} 題）`,
+      `今日戰績：作答 ${todayData.attempts} 題（答對率 ${acc}%）｜口試錄音／對練 ${todayData.oralSessions || 0} 次｜最高連擊 x${this.state.town.maxCombo || 0}`,
+      ''
+    ];
+
+    if (pending.length === 0) {
+      lines.push('✅ 目前本單元待清零錯題：0 題！可專注挑戰新題庫或 45 秒口試錄音。');
+    } else {
+      lines.push(`⚠️ 待清零錯題（共 ${pending.length} 題，需連對 2 次清零）：`);
+      pending.slice(0, 8).forEach((m, idx) => {
+        const streak = m.recoveryStreak || 0;
+        lines.push(`${idx + 1}. [${m.stageTitle || m.stageId}] ${m.category || ''}（康復 ${streak}/2｜錯 ${m.wrongCount || 1} 次）`);
+        lines.push(`   正解：${m.correctText}`);
+      });
+      if (pending.length > 8) {
+        lines.push(`...其餘 ${pending.length - 8} 題請於遊戲內「📓 學習日記 ➔ 錯題時間軸」重溫。`);
+      }
+    }
+
+    lines.push('');
+    lines.push('🎯 建議下一步：先打開「🔥 一鍵特訓待溫習錯題」完成 2/2 康復清零，再針對 🆕 新題練習 45 秒口試錄音！');
+    return lines.join('\n');
   }
 
   recordOralPractice(rewardBells = 120) {

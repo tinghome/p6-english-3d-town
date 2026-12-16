@@ -25,11 +25,13 @@ const POOL_HEADERS = [
   'Explanation_En',
   'Context_Passage',
   'Listening_Script',
-  'Oral_Model_Answer'
+  'Oral_Model_Answer',
+  'Question_Mode'
 ];
 
 const VALID_PART_GROUPS = ['LISTENING', 'GRAMMAR', 'WRITING', 'READING'];
 const VALID_ANSWERS = ['A', 'B', 'C', 'D'];
+const VALID_QUESTION_MODES = ['MC', 'SPELL', 'ORAL_READ'];
 
 const POOL_CONFIGS = [
   {
@@ -188,7 +190,8 @@ function pullExistingPacksFromGitHub() {
         escapeSheetText_(q.explanationEn || ''),
         escapeSheetText_(q.contextPassage || ''),
         escapeSheetText_(q.listeningScript || ''),
-        escapeSheetText_(q.oralModelAnswer || '')
+        escapeSheetText_(q.oralModelAnswer || ''),
+        normalizeQuestionMode_(q.questionMode)
       ]);
     });
 
@@ -250,7 +253,8 @@ function migrateLegacyQuestionsTab() {
       escapeSheetText_(enRule),
       '',
       '',
-      ''
+      '',
+      'MC'
     ]);
   }
 
@@ -300,11 +304,14 @@ function pushAllPoolsToGitHub() {
       } catch (e) {
         throw new Error('解析 GitHub 題庫 JSON 失敗 (' + poolCfg.filePath + '): ' + e.message);
       }
+      const balanceWarning = analyzePoolBalance_(nextQuestions, poolCfg.sheetName);
+
       const prevQuestionsJson = JSON.stringify(packObj.questions || []);
       const nextQuestionsJson = JSON.stringify(nextQuestions);
 
       if (prevQuestionsJson === nextQuestionsJson) {
         logs.push(poolCfg.sheetName + '：題庫與線上版本一致，無需重複 Commit（共 ' + nextQuestions.length + ' 題）');
+        if (balanceWarning) logs.push(balanceWarning);
         return;
       }
 
@@ -313,6 +320,7 @@ function pushAllPoolsToGitHub() {
       const commitMsg = 'chore(packs): sync ' + poolCfg.sheetName + ' (' + nextQuestions.length + ' questions)';
       putGitHubFile_(cfg, poolCfg.filePath, updatedText, remote.sha, commitMsg);
       logs.push(poolCfg.sheetName + '：已成功推送 ' + nextQuestions.length + ' 題並觸發 GitHub Pages 更新！');
+      if (balanceWarning) logs.push(balanceWarning);
     });
 
     notifyUser_('GitHub 題庫同步報告', logs.join('\n'));
@@ -389,11 +397,13 @@ function applySheetValidations_(sheet, poolCfg) {
   const stageRule = SpreadsheetApp.newDataValidation().requireValueInList(poolCfg.validStages, true).build();
   const partRule = SpreadsheetApp.newDataValidation().requireValueInList(VALID_PART_GROUPS, true).build();
   const ansRule = SpreadsheetApp.newDataValidation().requireValueInList(VALID_ANSWERS, true).build();
+  const modeRule = SpreadsheetApp.newDataValidation().requireValueInList(VALID_QUESTION_MODES, true).build();
 
   sheet.getRange(2, 1, numRows, 1).setDataValidation(checkboxRule);
   sheet.getRange(2, 3, numRows, 1).setDataValidation(stageRule);
   sheet.getRange(2, 4, numRows, 1).setDataValidation(partRule);
   sheet.getRange(2, 12, numRows, 1).setDataValidation(ansRule);
+  sheet.getRange(2, 18, numRows, 1).setDataValidation(modeRule);
 }
 
 function getExistingQuestionIdSet_(sheet) {
@@ -476,6 +486,7 @@ function buildQuestionsFromSheet_(sheet, poolCfg, blocklist) {
     const contextPassage = String(row[14] || '').trim();
     const listeningScript = String(row[15] || '').trim();
     const oralModelAnswer = String(row[16] || '').trim();
+    const questionMode = normalizeQuestionMode_(row[17]);
 
     if (!explanationZh) {
       throw new Error(poolCfg.sheetName + ' 第 ' + rowNum + ' 行缺少 Explanation_Zh 中文解析！');
@@ -502,6 +513,7 @@ function buildQuestionsFromSheet_(sheet, poolCfg, blocklist) {
       partGroup: partGroup,
       partBadge: partBadge,
       category: category,
+      questionMode: questionMode,
       prompt: prompt,
       options: options,
       answer: answer,
@@ -516,6 +528,33 @@ function buildQuestionsFromSheet_(sheet, poolCfg, blocklist) {
   }
 
   return questions;
+}
+
+function normalizeQuestionMode_(rawVal) {
+  const mode = String(rawVal === undefined || rawVal === null ? '' : rawVal).trim().toUpperCase();
+  return VALID_QUESTION_MODES.indexOf(mode) !== -1 ? mode : 'MC';
+}
+
+function analyzePoolBalance_(questions, sheetName) {
+  if (!Array.isArray(questions) || questions.length === 0) return '';
+  const counts = [0, 0, 0, 0];
+  let strictLongest = 0;
+  questions.forEach((q) => {
+    counts[q.answer] = (counts[q.answer] || 0) + 1;
+    const clen = String(q.options[q.answer] || '').length;
+    const maxOther = Math.max.apply(null, q.options.filter((_, idx) => idx !== q.answer).map((o) => String(o || '').length));
+    if (clen > maxOther) strictLongest += 1;
+  });
+  const pctLongest = Math.round((strictLongest / questions.length) * 100);
+  const skew = Math.max.apply(null, counts) - Math.min.apply(null, counts);
+  const warnings = [];
+  if (pctLongest > 35) {
+    warnings.push('正解最長比例偏高 (' + pctLongest + '%，建議 <= 30%)');
+  }
+  if (skew > Math.max(4, Math.ceil(questions.length * 0.25))) {
+    warnings.push('A/B/C/D 分布不均 [' + counts.join('/') + ']');
+  }
+  return warnings.length > 0 ? '⚠️ ' + sheetName + ' 命題平衡提醒：' + warnings.join('；') : '';
 }
 
 function escapeSheetText_(val) {

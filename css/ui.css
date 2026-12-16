@@ -1150,3 +1150,76 @@ button:focus-visible, input:focus-visible {
     min-height: 44px;
   }
 }
+
+/* v1.2 Badges, Spelling Input & 45s Oral Coach */
+.tag-pill--new {
+  background: #ffefe2;
+  border-color: #ff9f43;
+  color: #b44700;
+}
+
+.spelling-box {
+  background: #f9fcff;
+  border: 2px solid #9bd1f2;
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spelling-box__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.spelling-input {
+  flex: 1;
+  min-width: 210px;
+  min-height: 46px;
+  border: 2px solid var(--ac-border-strong);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ac-text);
+  background: #ffffff;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.spelling-input:focus {
+  outline: none;
+  border-color: var(--ac-blue);
+  box-shadow: 0 0 0 3px rgba(62, 166, 236, 0.2);
+}
+
+.oral-coach-box {
+  background: linear-gradient(135deg, #fffdf4, #f4fbf6);
+  border: 2px solid #80c99d;
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oral-coach-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.oral-check-btn {
+  min-height: 44px;
+  font-size: 13px;
+}
+
+.oral-check-btn.is-active {
+  background: var(--ac-green);
+  border-color: var(--ac-green-shadow);
+  color: #ffffff;
+}

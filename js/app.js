@@ -111,7 +111,8 @@ async function bootstrap() {
       const opened = quizModal.openFiltered(activePack, 'MISTAKES', `${activePack.shortLabel}・錯題清零特訓`);
       if (opened) syncEnginePause();
     },
-    onClose: () => syncEnginePause()
+    onClose: () => syncEnginePause(),
+    onToast: (icon, msg) => hud.showToast(icon, msg)
   });
 
   townModals = new TownModals({

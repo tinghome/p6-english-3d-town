@@ -1,11 +1,12 @@
 import { DAILY_STAMPS, getHKTDateString } from './GameStore.js';
 
 export class JournalModal {
-  constructor({ store, audio, onStartMistakesDrill, onClose }) {
+  constructor({ store, audio, onStartMistakesDrill, onClose, onToast }) {
     this.store = store;
     this.audio = audio;
     this.onStartMistakesDrill = onStartMistakesDrill;
     this.onClose = onClose;
+    this.onToast = onToast;
 
     this.activeTab = 'daily'; // 'daily' | 'mistakes' | 'cards'
     this.mistakeFilter = 'pending'; // 'pending' | 'mastered' | 'all'
@@ -194,6 +195,19 @@ export class JournalModal {
     });
     topBar.appendChild(filterBar);
 
+    const rightBtns = document.createElement('div');
+    rightBtns.className = 'hud-group';
+
+    if (this.activePack) {
+      const shareBtn = document.createElement('button');
+      shareBtn.id = 'btn-share-weakness';
+      shareBtn.type = 'button';
+      shareBtn.className = 'valley-pill';
+      shareBtn.textContent = '📤 匯出本週錯題報告';
+      shareBtn.addEventListener('click', () => this.#exportWeaknessReport(container));
+      rightBtns.appendChild(shareBtn);
+    }
+
     if (pendingCount > 0 && this.activePack) {
       const drillBtn = document.createElement('button');
       drillBtn.type = 'button';
@@ -203,8 +217,9 @@ export class JournalModal {
         this.close();
         this.onStartMistakesDrill?.();
       });
-      topBar.appendChild(drillBtn);
+      rightBtns.appendChild(drillBtn);
     }
+    topBar.appendChild(rightBtns);
     container.appendChild(topBar);
 
     const visibleList = allMistakes.filter((m) => {
@@ -238,7 +253,7 @@ export class JournalModal {
       statusMeta.className = `tag-pill ${m.status === 'mastered' ? 'tag-pill--ok' : 'tag-pill--warn'}`;
       statusMeta.textContent = m.status === 'mastered'
         ? `✅ 已清零 (${m.masteredAt || ''})`
-        : `⚠️ 待溫習（累計錯 ${m.wrongCount || 1} 次）`;
+        : `⚠️ 待溫習（康復 ${m.recoveryStreak || 0}/2｜錯 ${m.wrongCount || 1} 次）`;
       meta.append(leftMeta, statusMeta);
 
       const promptEl = document.createElement('div');
@@ -331,5 +346,56 @@ export class JournalModal {
     });
 
     container.appendChild(grid);
+  }
+
+  async #exportWeaknessReport(container) {
+    const report = this.store.buildAnonymousWeaknessReport(this.activePack);
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'P6 English 3D Town 學習與錯題週報（匿名版）',
+          text: report
+        });
+        this.onToast?.('📤', '已開啟系統分享匿名弱點報告！');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(report);
+        this.onToast?.('📋', '已複製本週匿名學習報告至剪貼簿！');
+        this.#renderFallbackReportBox(container, report, '✅ 已自動複製至剪貼簿，亦可直接於下方檢視：');
+        return;
+      } catch (e) {}
+    }
+
+    this.#renderFallbackReportBox(container, report, '📋 請全選複製下方匿名學習與弱點週報：');
+    this.onToast?.('📋', '已產生匿名弱點報告，請全選複製！');
+  }
+
+  #renderFallbackReportBox(container, report, headingText) {
+    let box = container.querySelector('#weakness-report-preview');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'weakness-report-preview';
+      box.className = 'notes-banner selectable-text';
+      container.insertBefore(box, container.children[1] || null);
+    }
+    box.innerHTML = '';
+    const title = document.createElement('div');
+    title.className = 'note-item__title';
+    title.textContent = headingText;
+    const area = document.createElement('textarea');
+    area.readOnly = true;
+    area.rows = 7;
+    area.className = 'spelling-input';
+    area.style.width = '100%';
+    area.style.marginTop = '8px';
+    area.style.fontSize = '13px';
+    area.value = report;
+    box.append(title, area);
   }
 }

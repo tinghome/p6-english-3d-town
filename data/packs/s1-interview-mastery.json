@@ -76,6 +76,12 @@
           "title": "口試連接詞與零雙連詞鐵律",
           "body": "用 For instance, Moreover, On the other hand, To conclude 串連思路；嚴禁講出 'Because ... so ...' 或 'Although ... but ...' 雙連詞病句！",
           "highlight": "講英文記得 'Because' 同 'so' 唔可以同時出現！"
+        },
+        {
+          "icon": "📖",
+          "title": "英語朗讀（Reading Aloud）// 停頓與字尾咬字",
+          "body": "見到意群停頓標記 // 先輕吸半口氣再自然連讀；特別注意眾數 -s（residents / sensors）與過去式 -ed（tested / shared）清脆收尾，切忌一字一頓像機械人。",
+          "highlight": "留意 // 分節斷句 ＋ 尾音 -s / -ed 咬字清晰！"
         }
       ]
     },
@@ -176,10 +182,10 @@
           "highlight": "一定要引用啱啱發言同學嘅「具體字眼」，證明你有專心聽！"
         },
         {
-          "icon": "🏗️",
-          "title": "動手協作任務（如棉花糖意粉塔）心法",
-          "body": "限時協作切忌各做各！開頭花 2 分鐘畫草圖分配角色（底座加固組／高度組），預留最後 2 分鐘做穩定度測試（10-second stability test）。",
-          "highlight": "先穩固底座（triangle base），再分工衝高度！"
+          "icon": "⚖️",
+          "title": "純口語小組討論：折衷共識與團隊調解",
+          "body": "面對二選一爭論（如「體育課 vs 10 分鐘靜觀呼吸」或組員互相指責），先肯定雙方核心好處，再提出「分時段／混合方案（hybrid schedule）」或以客觀測試（test cases）對事不對人。",
+          "highlight": "唔好非黑即白選邊站，用共同目標整合雙方優點！"
         }
       ]
     },
@@ -202,10 +208,10 @@
           "highlight": "聽完提問停一秒微笑回應，用第一句點題！"
         },
         {
-          "icon": "🗣️",
-          "title": "善用「跟讀示範句」磨耳朵",
-          "body": "每題答完都可以撳「跟讀滿分示範句」聽標準英式發音，大聲跟讀建立英語語感同自信！",
-          "highlight": "開口大聲讀出嚟，面試先會流利自然！"
+          "icon": "🎙️",
+          "title": "善用「45 秒口試錄音教練」與示範句",
+          "body": "題目完成後可即時開啟 45 秒錄音練習並重播自我檢視（眼神、// 停頓與 PREP 結構），亦可撳播放鍵聽標準示範句建立語感！",
+          "highlight": "親自開口講 45 秒＋重播聽聲，進步最快！"
         }
       ]
     }
@@ -217,14 +223,15 @@
       "partGroup": "GRAMMAR",
       "partBadge": "Self-Intro • Greeting",
       "category": "Opening Etiquette & Tone",
+      "questionMode": "MC",
       "prompt": "When you enter the interview room and sit down, which opening sounds most polite, natural, and confident?",
       "options": [
-        "Good morning, teachers. I am pleased to be here today, and it is my honour to introduce myself.",
-        "Hello! My name is student number twelve and I want to get into your school very much.",
-        "Good morning. Please ask me questions now because I memorized my speech.",
-        "Hi teachers, I am super nervous, so please forgive me if I forget everything."
+        "Good morning, teachers. I have practiced this exact speech twenty times at home so I will not miss any single word.",
+        "Good morning, teachers. I am truly pleased to be here today, and it is my honour to introduce myself to you.",
+        "Hello teachers, my candidate number is twelve and I really hope your secondary school accepts my application today.",
+        "Good morning, teachers. I feel extremely nervous sitting inside this room, so please excuse me if my voice shakes."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanationZh": "開頭微笑道早安並禮貌致謝，能迅速建立大方得體的第一印象；避免提及背稿或過度強調緊張。",
       "explanationEn": "A warm greeting expressing pleasure and honour sets a poised, confident first impression without sounding rehearsed.",
       "oralModelAnswer": "Good morning, teachers. I am very pleased to be here today, and it is my honour to introduce myself."
@@ -235,14 +242,15 @@
       "partGroup": "GRAMMAR",
       "partBadge": "Self-Intro • Strengths",
       "category": "Articulating Strengths with Evidence",
+      "questionMode": "MC",
       "prompt": "Which sentence best describes an academic strength using concrete evidence rather than empty adjectives?",
       "options": [
-        "My greatest strength is intellectual curiosity; when solving robotics or math puzzles, I enjoy testing hypotheses until I uncover the core mechanism.",
-        "My greatest strength is that I am smart, hardworking, kind, helpful, brave, and perfect at every subject.",
-        "I have no weaknesses at all because I always get one hundred marks.",
-        "I like studying because my parents tell me studying is good."
+        "My biggest strength is having zero flaws at school because my parents arrange private tutors to double-check every single exercise.",
+        "I am always confident during lessons because I prefer memorizing every textbook definition word for word before each class quiz starts.",
+        "My greatest strength is being smart, kind, diligent, cheerful, brave, and getting full marks in nearly every single primary school test.",
+        "My strength is intellectual curiosity; when testing robotics sensors, I enjoy refining ideas until the core mechanism works smoothly."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "考官希望聽到具體詞彙（intellectual curiosity, testing hypotheses）配合真實例子，切忌堆砌空泛形容詞或誇張自稱完美。",
       "explanationEn": "Strong answers pair specific traits ('intellectual curiosity') with real problem-solving evidence instead of listing generic adjectives."
     },
@@ -252,12 +260,13 @@
       "partGroup": "GRAMMAR",
       "partBadge": "Self-Intro • Weakness",
       "category": "Reframing Areas for Improvement",
+      "questionMode": "MC",
       "prompt": "When asked 'What is your biggest area for improvement?', which response turns a flaw into mature growth?",
       "options": [
-        "My challenge has been perfectionism, so I now use a structured time-blocking strategy to balance high quality with efficiency.",
-        "My biggest weakness is that I am always late for school and forget to do homework.",
-        "Actually, I think I work too hard and care too much, so I have no real weakness.",
-        "I am shy and I hate talking to anyone in class."
+        "My challenge has been perfectionism, so I now apply a structured time-blocking plan to balance careful work with healthy efficiency.",
+        "I sometimes get impatient waiting for slower classmates during group tasks, so I usually prefer finishing the whole worksheet by myself.",
+        "My biggest weakness is being quite forgetful in the morning, so my family still packs my schoolbag and reminds me about homework.",
+        "Honestly, I care too much about getting top grades in every quiz, so teachers say I actually do not have any real weakness to fix."
       ],
       "answer": 0,
       "explanationZh": "回答弱項的黃金法則：承認一個無傷誠信品格的改進點（如 perfectionism），並立即交代自己已採用的具體改善行動（time-blocking）。",
@@ -270,14 +279,15 @@
       "partGroup": "GRAMMAR",
       "partBadge": "Self-Intro • Adaptation",
       "category": "Secondary School Transition",
+      "questionMode": "MC",
       "prompt": "How will you manage heavier workloads and more activities when entering Secondary 1?",
       "options": [
-        "I will use an urgent-important priority matrix, break tasks into time blocks, and maintain regular sleep and exercise.",
-        "I will stay up until midnight every night so I can finish everything.",
-        "I will drop all hobbies and extracurricular clubs completely.",
-        "I will ask my parents to organize my schoolbag and plan every hour for me."
+        "I plan to stay awake past midnight almost every school night so I can recopy every single class note neatly into extra notebooks.",
+        "I will immediately quit all sports, music clubs, and reading hobbies during Secondary One so I can spend every hour doing past papers.",
+        "I will organize tasks with an urgent-important matrix, study in focused time blocks, and protect regular sleep and exercise habits.",
+        "I will ask my parents to plan my daily timetable every evening and remind me hour by hour whenever a new assignment becomes due."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanationZh": "展現自主規劃能力：提及「四象限優先級矩陣（priority matrix）」、「時間塊（time-blocking）」及作息平衡，最受中學老師青睞。",
       "explanationEn": "Mentioning a priority matrix, time-blocking, and healthy rest demonstrates independent self-management."
     },
@@ -287,14 +297,15 @@
       "partGroup": "GRAMMAR",
       "partBadge": "PREP • Structure",
       "category": "PREP Framework Order",
+      "questionMode": "MC",
       "prompt": "In structured interview speaking, what does the acronym PREP stand for?",
       "options": [
+        "Problem → Reason → Emotion → Promise (Plan)",
+        "Preview → Repeat → Evaluate → Present (Pacing)",
         "Point → Reason → Example → Point (Summary)",
-        "Prepare → Read → Memorize → Perform",
-        "Problem → Result → Emotion → Promise",
-        "Pause → Repeat → Explain → Practice"
+        "Prepare → Recite → Explain → Pause (Practice)"
       ],
-      "answer": 0,
+      "answer": 2,
       "explanationZh": "PREP 代表：P（開門見山亮立場）➔ R（解釋理據）➔ E（舉出具體事例）➔ P（總結呼應立場），能令考官一聽即明。",
       "explanationEn": "PREP stands for Point, Reason, Example, and Point (restating your conclusion clearly)."
     },
@@ -304,12 +315,13 @@
       "partGroup": "GRAMMAR",
       "partBadge": "PREP • Grammar",
       "category": "Zero Double-Connective Trap",
+      "questionMode": "MC",
       "prompt": "Which oral sentence is 100% grammatically clean when giving a reason in your interview?",
       "options": [
-        "Because coding trains my logical thinking, I enjoy turning abstract ideas into real tools.",
-        "Because coding trains my logical thinking, so I enjoy turning ideas into tools.",
-        "Although the robotics challenge was hard, but I never gave up.",
-        "Since I love animals, therefore I want to be a vet."
+        "Because coding builds my logical thinking, I love turning creative ideas into helpful prototypes.",
+        "Since our science project needed extra care, therefore we stayed after school to check every detail.",
+        "Because coding trains my logical thinking, so I enjoy turning creative ideas into helpful prototypes.",
+        "Although the robotics sensor test was quite tricky, but our team kept refining our design patiently."
       ],
       "answer": 0,
       "explanationZh": "英語口試最常見扣分位係受中文「因為…所以… / 雖然…但是…」影響而寫／講出 double connectives！Because 與 so、Although 與 but 絕不可同時出現。",
@@ -321,14 +333,15 @@
       "partGroup": "GRAMMAR",
       "partBadge": "PREP • Linking",
       "category": "Smooth Oral Transitions",
+      "questionMode": "MC",
       "prompt": "You just stated your Reason ('R') and want to introduce your personal Example ('E'). Which transition sounds sharpest?",
       "options": [
-        "For instance, when our team debugged a sensor error last term...",
-        "Example number one is that I did something...",
-        "And then, and then, and then I also did...",
-        "Finish reason, now I tell a story..."
+        "And then, after that part finished, another thing that happened in our school science room last term was...",
+        "Example number one from my school notes is something I read in a storybook before our holiday test began...",
+        "Next, I want to stop talking about reasons now and quickly tell you a fun story about my favourite weekend...",
+        "For instance, when our team debugged a faulty water sensor last month, we tested three cables step by step..."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "善用 'For instance,' 或 'For example,' 自然過渡到實例，避免口頭禪 'and then' 重複。",
       "explanationEn": "'For instance,' or 'For example,' signals your concrete example smoothly and professionally."
     },
@@ -338,14 +351,15 @@
       "partGroup": "GRAMMAR",
       "partBadge": "PREP • Resilience",
       "category": "Learning from Failure (PREP)",
+      "questionMode": "MC",
       "prompt": "Which conclusion ('P') best wraps up a story about failing an early robotics trial and improving later?",
       "options": [
-        "This setback taught me resilience: true engineering respects real-world physics and careful debugging.",
-        "That failure made me feel terrible, and I never want to join competitions again.",
-        "I only lost because the track was slippery and unfair.",
-        "Anyway, that is my whole story, thank you."
+        "We only missed the prize because the classroom floor felt slippery and the judging countdown clock ran slightly too fast.",
+        "That early setback taught me resilience: real engineering requires careful testing and calm debugging under pressure.",
+        "Anyway, that embarrassing afternoon ruined our teamwork mood, and I honestly prefer forgetting everything about it.",
+        "That painful failure discouraged me completely, so I decided never to register for another science contest again."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanationZh": "談失敗經驗切忌埋怨外在環境！結尾要把焦點拉回「復原力（resilience）」、「反思改進」同「嚴謹態度」。",
       "explanationEn": "Avoid blaming external factors; conclude by highlighting resilience and the scientific lessons learned."
     },
@@ -355,12 +369,13 @@
       "partGroup": "WRITING",
       "partBadge": "STEAM • AI Ethics",
       "category": "AI: Friend or Foe?",
+      "questionMode": "MC",
       "prompt": "When asked 'Is Artificial Intelligence a friend or a foe to students?', which balanced stance scores highest?",
       "options": [
-        "AI is a powerful cognitive copilot for brainstorming and debugging, yet students must uphold intellectual integrity and avoid using it as a shortcut.",
-        "AI is completely evil and schools should ban all computers immediately.",
-        "AI is wonderful because it can write my whole English composition in three seconds.",
-        "I never think about AI because it only matters to scientists."
+        "AI works best as a cognitive copilot for brainstorming ideas, yet students must preserve integrity and never use it as a lazy shortcut.",
+        "I rarely pay attention to how AI tools affect study habits since modern technology only concerns university computer engineers today.",
+        "Schools should ban students from touching any digital tablet or AI app completely because every computer slowly weakens human memory skills.",
+        "AI is helpful mainly because it can draft an entire English essay in seconds, saving students from reading grammar rules carefully."
       ],
       "answer": 0,
       "explanationZh": "展示高階思維：正面肯定 AI 作為「認知副駕駛（cognitive copilot）」輔助腦力激盪，同時強調「學術誠信（intellectual integrity）」與獨立批判思考。",
@@ -373,14 +388,15 @@
       "partGroup": "WRITING",
       "partBadge": "STEAM • Invention",
       "category": "Designing Tech for Animal Welfare",
+      "questionMode": "MC",
       "prompt": "If asked how to power a smart health collar for shelter dogs safely without heavy batteries, what is the smartest answer?",
       "options": [
-        "Combine ultra-low-power microcontrollers with kinetic energy harvesting from the dog's natural walking movement.",
-        "Attach a heavy car battery onto the dog's back.",
-        "Keep the dog plugged into a wall socket twenty-four hours a day.",
-        "Power is not important in real engineering designs."
+        "Attach a heavy lead-acid backup battery pack across the dog's harness so the collar never needs low-power sleep mode.",
+        "Keep the puppy tethered beside an indoor wall charger outlet throughout the day so electricity stays steady all night.",
+        "Pair ultra-low-power microcontrollers with kinetic energy harvested gently from the dog's everyday walking steps.",
+        "Ignore battery weight during the first design stage because real engineers only calculate power limits after mass production."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanationZh": "結合常識科能量轉換概念：低功耗微控制器＋動能採集（kinetic energy harvesting），既輕便安全又實用！",
       "explanationEn": "Linking science knowledge ('kinetic energy harvesting' + low-power chips) makes an engineering pitch realistic and animal-friendly."
     },
@@ -390,14 +406,15 @@
       "partGroup": "WRITING",
       "partBadge": "Civic • Ecology",
       "category": "Disposable Plastic Regulation",
+      "questionMode": "MC",
       "prompt": "Some people complain that paper straws get soggy under Hong Kong's plastic-free policy. How would you respond?",
       "options": [
-        "Paper utensils bring brief inconvenience, yet the real goal is source reduction—encouraging everyone to carry reusable tableware to protect marine life.",
-        "Then we should go back to using unlimited single-use plastic spoons forever.",
-        "People should stop drinking beverages outside completely.",
-        "Paper straws are already stronger than stainless steel."
+        "Because soggy straws frustrate diners, shoppers should simply stop buying any cold takeaway beverages outside their own homes.",
+        "Paper utensils bring short inconvenience, yet the core aim is source reduction—encouraging reusable gear to cut single-use marine waste.",
+        "Current biodegradable paper straws already outlast stainless-steel utensils, so complaints mostly come from careless diners.",
+        "Since paper spoons soften in hot soup quickly, restaurants should return immediately to distributing unlimited plastic cutlery sets."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanationZh": "面對政策爭議考題，先同理市民不便（brief inconvenience），再點出核心目標是「源頭減廢（source reduction）」同自備餐具保護海洋生態。",
       "explanationEn": "Acknowledge the short-term inconvenience while reframing the goal around source reduction and reusable habits."
     },
@@ -407,14 +424,15 @@
       "partGroup": "WRITING",
       "partBadge": "Science • Daily Life",
       "category": "Connecting Science to Green Living",
+      "questionMode": "MC",
       "prompt": "How can you connect the science law of energy conversion to your daily green habits at home?",
       "options": [
-        "Since electrical energy often wastes as heat, I check Grade 1 energy labels, set air-con to 25.5°C with a fan, and switch off standby sockets.",
-        "Energy cannot be destroyed, so leaving all lights on wastes nothing.",
-        "I ask my family to buy ten air conditioners for every room.",
-        "Science laws only exist inside textbooks and cannot guide daily life."
+        "Thermodynamics laws exist mainly for multiple-choice science exams and rarely help families reduce household electricity bills.",
+        "Because physics states energy is never destroyed, leaving classroom lights and computers switched on overnight creates zero energy waste.",
+        "Whenever summer arrives, my family prefers running extra portable coolers in every room so everyone avoids opening any windows.",
+        "Since electrical energy leaks as heat, I check Grade 1 energy labels, set air-con to 25.5°C with a fan, and turn off standby power."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "用生活實例驗證科學原理：一級能源標籤、25.5 度配對流扇、關掉待機電源，將知識轉化為公民行動。",
       "explanationEn": "Connecting energy loss as heat to practical home conservation (Grade 1 labels, 25.5°C + fan, standby off) shows real-world application."
     },
@@ -424,14 +442,15 @@
       "partGroup": "WRITING",
       "partBadge": "Reading • Classics",
       "category": "Lessons from 'A Christmas Carol'",
+      "questionMode": "MC",
       "prompt": "What is the most insightful takeaway to share with an interviewer about Scrooge's transformation?",
       "options": [
-        "It proves no one is beyond redemption: true wealth is measured not by hoarded gold, but by empathy, generosity, and human connection.",
-        "Scrooge became rich because he worked every night without holidays.",
-        "Ghosts are scary, so everyone should sleep early on Christmas Eve.",
-        "Bob Cratchit should have quit his job and opened a bank."
+        "It mainly reminds business owners that working late every holiday guarantees financial security once winter storms arrive.",
+        "It suggests supernatural dreams are frightening enough that sensible citizens should avoid staying awake after nine at night.",
+        "It shows nobody is beyond redemption: true wealth lies not in hoarded gold, but in empathy, generosity, and human warmth.",
+        "It proves Bob Cratchit made a mistake staying loyal and should have demanded double wages on Christmas Eve morning."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanationZh": "談文學名著應提煉深層價值觀：救贖（redemption）、仁慈（benevolence）與同理心遠勝於聚斂金錢。",
       "explanationEn": "Highlight universal themes—redemption, empathy, and generosity—rather than just retelling surface plot points.",
       "oralModelAnswer": "Scrooge's transformation taught me that no one is beyond redemption, and true wealth is measured by kindness and human connection rather than hoarded gold."
@@ -442,14 +461,15 @@
       "partGroup": "WRITING",
       "partBadge": "Reading • Biography",
       "category": "Recommending a Non-Fiction Book",
+      "questionMode": "MC",
       "prompt": "When recommending a science biography (e.g. Marie Curie), which point adds genuine moral depth?",
       "options": [
-        "She refused to patent her radium discovery so doctors worldwide could treat patients freely—showing science must be guided by a noble heart.",
-        "The book has three hundred pages and a very shiny blue cover.",
-        "She won awards because she was naturally lucky from childhood.",
-        "I read the book only because my teacher forced me to write a report."
+        "Her discoveries succeeded primarily because she inherited rare laboratory luck rather than repeating careful experiments daily.",
+        "She refused to patent radium so hospitals could treat patients freely, showing science should serve humanity with a generous heart.",
+        "I selected this science book mainly because my class required a book report before the winter assessment deadline arrived.",
+        "This hardcover biography runs nearly three hundred pages and features glossy portrait photographs with very clear chapter maps."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanationZh": "點出居里夫人「放棄專利無私奉獻（scientific integrity & selflessness）」的事例，能讓科學興趣與品德情操相輝映。",
       "explanationEn": "Sharing a memorable ethical choice—like Marie Curie refusing a patent to help patients—connects scientific passion with character values."
     },
@@ -459,12 +479,13 @@
       "partGroup": "WRITING",
       "partBadge": "Reading • Comparison",
       "category": "Physical Books vs E-Books",
+      "questionMode": "MC",
       "prompt": "If an interviewer asks 'Do you prefer printed books or e-books?', which answer shows balanced critical thinking?",
       "options": [
-        "I prefer printed books for deep reflection and eye protection, while valuing e-books for instant dictionary lookup when reading challenging English texts.",
-        "Printed books are useless dinosaurs that nobody should touch.",
-        "E-books ruin your brain in five minutes, so I refuse to use tablets.",
-        "I do not like reading either format."
+        "I enjoy printed books for deep reflection and eye comfort, while valuing e-books for quick dictionary lookup with dense English passages.",
+        "I rarely spend quiet time reading either paper novels or digital articles when exciting video clips are available instead.",
+        "Printed volumes belong in history museums nowadays because paper pages feel heavy inside a Primary Six student's schoolbag.",
+        "Electronic readers harm concentration within five minutes, so serious readers should avoid opening digital chapters completely."
       ],
       "answer": 0,
       "explanationZh": "雙面比較題必用「視情境取捨」框架：深度閱讀與空間記憶選紙本書，查詞彙與便攜選電子書。",
@@ -476,14 +497,15 @@
       "partGroup": "WRITING",
       "partBadge": "Reading • Life Wisdom",
       "category": "Seizing Present Opportunities",
+      "questionMode": "MC",
       "prompt": "If a lesson story teaches us not to wait endlessly for 'the biggest ear of wheat', how does it apply to P6/S1 study?",
       "options": [
-        "It reminds us to seize every present learning opportunity wholeheartedly rather than postponing effort for an imaginary easy shortcut.",
-        "It teaches us to rush blindly without thinking about our goals.",
-        "It means we should regret every past choice forever.",
-        "It shows farming is easier than taking school exams."
+        "It advises ambitious students to finish projects at top speed without wasting precious minutes checking careful details.",
+        "It teaches that looking back constantly at tiny past mistakes prevents learners from feeling confident in future assessments.",
+        "It proves traditional outdoor farming develops calmer patience than preparing systematically for secondary school interviews.",
+        "It reminds us to cherish every learning step today rather than delaying steady effort for an imaginary effortless shortcut."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "將寓言哲理轉化為學習態度：「把握當下、腳踏實地做好眼前每一步，拒絕拖延」。",
       "explanationEn": "Connecting a fable's moral to daily study habits—seizing the present and avoiding procrastination—makes your reflection authentic."
     },
@@ -493,14 +515,15 @@
       "partGroup": "WRITING",
       "partBadge": "Values • Bullying",
       "category": "Active Bystander Intervention",
+      "questionMode": "MC",
       "prompt": "You notice a classmate being quietly excluded during recess. What is the most courageous and constructive response?",
       "options": [
-        "Sit beside them to offer warm companionship, invite them into our group, speak gently to the others, and alert a teacher if it persists.",
-        "Stay silent and pretend not to see so nobody targets me.",
-        "Shout angrily at everyone in the playground and start a fight.",
-        "Laugh along so I can stay popular with the bigger group."
+        "Walk over and shout angrily in front of the whole corridor so the other students feel too embarrassed to continue talking.",
+        "Sit beside them warmly, invite them into our group, speak gently to the others, and inform a teacher if exclusion continues.",
+        "Chuckle softly along with the crowd for a moment so I protect my own popularity before walking away to another classroom.",
+        "Stay quietly in my seat and pretend not to notice anything so the louder classmates will never turn their teasing toward me."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanationZh": "展示「道德勇氣（moral courage）」與「積極旁觀者（active bystander）」行動：先給予被排擠同學即時陪伴維護尊嚴，再溫和引導及向老師求助。",
       "explanationEn": "Offer immediate inclusion to protect dignity, address the exclusion respectfully, and involve trusted teachers if needed."
     },
@@ -510,12 +533,13 @@
       "partGroup": "WRITING",
       "partBadge": "Values • Teamwork",
       "category": "Resolving Project Disagreements",
+      "questionMode": "MC",
       "prompt": "Two teammates argue fiercely over two different project designs. How do you act as an empathetic mediator?",
       "options": [
-        "Press pause, let each person speak uninterrupted, then build a comparative matrix and test both prototypes against objective criteria.",
-        "Pick my best friend's idea immediately without listening to the other.",
-        "Tell the teacher to kick both teammates out of the group.",
-        "Do the whole project alone at home without telling them."
+        "Pause politely, let each student explain uninterrupted, compare both plans against shared criteria, and test key parts fairly.",
+        "Carry the project materials home silently and rebuild the entire presentation alone over the weekend without telling them.",
+        "Back my closer friend's design right away without asking more questions so the discussion ends several minutes before the bell.",
+        "Ask the teacher immediately to remove both arguing teammates from our table so quieter students can continue peacefully."
       ],
       "answer": 0,
       "explanationZh": "做調解者（empathetic mediator）：先冷靜聆聽（active listening），再用客觀標準與對比測試（comparative matrix）找出最佳方案。",
@@ -527,14 +551,15 @@
       "partGroup": "WRITING",
       "partBadge": "Values • Real Scenario",
       "category": "Public Dispute (MTR / Transit Scenario)",
+      "questionMode": "MC",
       "prompt": "A picture shows an angry passenger shouting at a student on the train. If you were the student (or transit staff), what is best?",
       "options": [
-        "Stay calm and polite without arguing back; move to a safe space or press the passenger alarm/seek station staff for impartial mediation.",
-        "Shout louder back at the passenger and film them to post online.",
-        "Push past everyone and pull the emergency brake immediately for no safety reason.",
-        "Cry loudly until the train stops."
+        "Raise my voice to defend my seat politely while recording a short video on my phone to prove who started shouting earlier.",
+        "Walk straight toward the carriage wall and pull the red emergency brake handle immediately even though the train is still moving.",
+        "Stay calm without arguing back, step to a safe carriage spot, and seek MTR station staff or emergency intercom help for fair mediation.",
+        "Cover my ears tightly and cry loudly beside the carriage doors until nearby commuters surround the shouting adult together."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanationZh": "真實模擬面試高頻情境題！考察情緒穩定度與危機處理：保持冷靜有禮、避免衝突升級，並適時尋求職員／車站人員協助調解。",
       "explanationEn": "De-escalate calmly without shouting back, ensure personal safety, and seek trained transit staff for fair assistance."
     },
@@ -544,14 +569,15 @@
       "partGroup": "WRITING",
       "partBadge": "Values • Integrity",
       "category": "Friend Breaking School Rules",
+      "questionMode": "MC",
       "prompt": "What if your close friend asks you to cover up a rule violation they committed at school?",
       "options": [
-        "I would not cover it up; I would privately encourage them to admit the mistake honestly and offer to accompany them to speak to the teacher.",
-        "I would lie to the teacher to protect our friendship.",
-        "I would broadcast their mistake across social media.",
-        "I would break the same rule so they do not feel lonely."
+        "Post an anonymous hint inside our class chat group so other classmates gradually guess who broke the art cupboard earlier.",
+        "Pretend I also accidentally bumped into the same shelf so neither of us faces an embarrassing conversation with our teacher.",
+        "Promise to stay silent during the teacher's inquiry because protecting a close friend's pride matters more than school rules.",
+        "Refuse to cover it up; encourage them privately to tell the truth and offer to walk beside them when speaking to the teacher."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "原則與情理兼備（誠信＋真友情）：不包庇姑息，同時以溫暖陪伴鼓勵朋友勇於承擔責任。",
       "explanationEn": "Uphold integrity by refusing to cover up wrongdoing while compassionately supporting your friend to take responsibility."
     },
@@ -561,12 +587,13 @@
       "partGroup": "READING",
       "partBadge": "Group • Icebreak",
       "category": "Breaking the Ice Politely",
+      "questionMode": "MC",
       "prompt": "At the start of a 4-student group discussion, nobody speaks for 5 seconds. Which opening phrase shows natural leadership?",
       "options": [
-        "Good morning everyone. Today we are discussing this topic—shall we first spend one minute clarifying our main goal together?",
-        "Why is everyone so quiet? Hurry up and talk!",
-        "Listen to me, I already decided the best answer for all of us.",
-        "Sit silently and wait for someone else until time runs out."
+        "Good morning everyone. Today's topic touches daily campus life—shall we spend one minute aligning on our key criteria first?",
+        "Let us wait quietly for thirty seconds until a braver speaker opens the conversation, and then I can nod along afterwards.",
+        "Why is everybody staring down at the notes? Somebody needs to start speaking immediately before our group loses precious marks!",
+        "Listen carefully to my outline first, because I already organized the cleanest three-point conclusion for all of us to repeat."
       ],
       "answer": 0,
       "explanationZh": "禮貌破冰並提出「先共識目標」，能瞬間帶動討論節奏又顯得尊重組員，係小組討論最高分開局。",
@@ -578,14 +605,15 @@
       "partGroup": "READING",
       "partBadge": "Group • Listening",
       "category": "Building on a Peer's Exact Words",
+      "questionMode": "MC",
       "prompt": "How do you prove to the examiners that you are genuinely listening rather than reciting memorized phrases?",
       "options": [
-        "Quote a peer's exact point: 'Building on what classmate B noted about space constraints, I would like to add a calm mindfulness corner...'",
-        "Ignore what classmate B just said and read out your prepared notes.",
-        "Interrupt classmate B mid-sentence to say 'I agree!'",
-        "Keep nodding silently for fifteen minutes without offering ideas."
+        "Thank you for sharing; now please listen to my prepared points on science clubs because my notebook cards cover more details.",
+        "Excuse me for interrupting mid-sentence—I totally agree with every single word, so let us move straight onto my next topic!",
+        "Building directly on what Classmate B noted about quiet spaces, could we add a brief ten-minute breathing corner before quizzes?",
+        "I will keep smiling and nodding silently throughout the discussion so teammates feel supported without needing my extra comments."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanationZh": "考官評估「積極傾聽（Active Listening）」嘅關鍵，就係睇你有無具體引述上一個同學講過嘅關鍵詞再延伸補充！",
       "explanationEn": "Referring to a teammate's specific keywords ('space constraints') proves active listening and collaborative thinking."
     },
@@ -595,34 +623,18 @@
       "partGroup": "READING",
       "partBadge": "Group • Reframing",
       "category": "Polite Disagreement & Inclusion",
+      "questionMode": "MC",
       "prompt": "You disagree with a teammate's expensive proposal, AND notice one quiet member hasn't spoken yet. What should you say?",
       "options": [
-        "That is a creative point; however, considering budget constraints, could we also look at another option? And we would love to hear your thoughts too!",
-        "Your idea is totally impractical and wastes too much money. Next!",
-        "Only talk to the loudest teammate and ignore the quiet one.",
-        "Say nothing because disagreeing is always rude."
+        "Let us ask only the two fastest speakers to polish our final summary so quiet members do not feel awkward under time pressure.",
+        "That idea sounds creative; looking from a budget angle, could we test a smaller pilot first? Alex, what is your view on this?",
+        "Never mind about any flaws in that plan—challenging a classmate in public seems impolite, so I should simply stay quiet.",
+        "Honestly, that proposal sounds far too expensive and impractical for our school budget, so let us skip it and pick mine instead."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanationZh": "「先肯定優點 ➔ 委婉提出考量角度 ➔ 邀請沉默組員發言」，一舉展現情商、思辨力同團隊照顧意識！",
       "explanationEn": "Validate the peer's idea first, politely reframe around constraints, and warmly invite the quiet member to share.",
       "oralModelAnswer": "That is definitely a valid point. However, looking at it from a budget perspective, could we explore a simpler option? We would also love to hear your thoughts!"
-    },
-    {
-      "id": "INT_S6_04",
-      "stageId": "INT_S6",
-      "partGroup": "READING",
-      "partBadge": "Group • STEM Task",
-      "category": "Hands-On Group Challenge (Tower Task)",
-      "prompt": "Your group of 4 has 15 minutes to build a freestanding spaghetti-and-marshmallow tower that holds for 10 seconds. What is best?",
-      "options": [
-        "Spend 2 minutes aligning on a triangular base plan, divide roles (base support vs top spire), and leave 2 minutes to test stability.",
-        "Each of the 4 students builds a separate tiny tower without talking.",
-        "Stack raw spaghetti straight up without reinforcing the base.",
-        "Spend 14 minutes debating and start building in the final minute."
-      ],
-      "answer": 0,
-      "explanationZh": "模擬實戰真題技巧（意粉棉花糖塔）：迅速定案＋三角結構穩固底座＋明確分工＋預留時間測試修正，正是工程協作核心！",
-      "explanationEn": "Quick alignment, a stable triangular base, clear division of roles, and reserved testing time are key to timed STEM tasks."
     },
     {
       "id": "INT_S7_01",
@@ -630,14 +642,15 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 1",
       "category": "Follow-Up: Multiple Deadlines",
+      "questionMode": "MC",
       "prompt": "[Listen to the Examiner] Choose the calmest, most structured response to this follow-up question:",
       "options": [
-        "I immediately create a priority matrix by urgency and importance, tackle the top task step by step, and take a brief walk to refresh my mind.",
-        "I panic and ask my teachers to cancel all deadlines for our class.",
-        "I skip sleep for three days straight so I can finish everything.",
-        "I pick the easiest task and ignore the harder ones."
+        "Message every subject teacher immediately to request a collective deadline extension because three overlapping weeks feel unfair.",
+        "Stay awake past two in the morning every night this week so I finish every worksheet early without skipping any extra drill.",
+        "Pick the quickest twenty-minute arts worksheet first and postpone tougher revision exercises until Sunday evening arrives.",
+        "Rank deadlines using an urgent-important matrix, complete top steps calmly in blocks, and preserve short breaks to stay sharp."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "考官追問抗壓能力時，展現「拆解優先級＋保持冷靜＋健康減壓」的具體習慣最能說服老師。",
       "explanationEn": "Demonstrating a clear priority matrix combined with healthy stress relief proves composure under pressure.",
       "listeningScript": "Examiner: Thank you for sharing your strength in curiosity. Here is my follow-up question: How do you handle stress when multiple school deadlines and competitions arrive in the same week?",
@@ -649,14 +662,15 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 2",
       "category": "Follow-Up: Free-Riding Teammate",
+      "questionMode": "MC",
       "prompt": "[Listen to the Examiner] Choose the fairest and most mature response:",
       "options": [
-        "I would check in privately first to see if they lack confidence, assign a clear subtask suited to their strength, and consult the teacher transparently if it persists.",
-        "I would write their name off the cover page secretly without telling anyone.",
-        "I would refuse to do my own part as revenge.",
-        "I would do all their work silently every single time."
+        "Pause my own slide section right away as well because carrying an unfair teammate only encourages laziness in future projects.",
+        "Stay up completing their research slides myself without mentioning the gap so our group presentation still looks polished.",
+        "Check in privately to spot if they feel stuck, match a clear subtask to their strength, and update the teacher honestly if needed.",
+        "Quietly delete their name from the slide cover page before submission so the teacher automatically sees who skipped real work."
       ],
-      "answer": 0,
+      "answer": 2,
       "explanationZh": "處理「搭便車組員（free-riding）」要兼顧同理與界線：先私下關心原因、分配清晰合適的小任務，若仍無改善再透明向老師反映。",
       "explanationEn": "Check in privately first, assign a clear strength-matched subtask, and involve the teacher transparently if non-cooperation persists.",
       "listeningScript": "Examiner: You mentioned acting as a mediator in group projects. What if one teammate completely refuses to contribute and expects others to do all the work?"
@@ -667,14 +681,15 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 3",
       "category": "Follow-Up: Disappointing Exam Result",
+      "questionMode": "MC",
       "prompt": "[Listen to the Examiner] Choose the response that shows a true Growth Mindset:",
       "options": [
-        "I would treat it as a useful learning check-up, analyze each mistake calmly to spot knowledge gaps or pacing issues, and seek advice from my teacher.",
-        "I would decide I am no longer smart enough for secondary school.",
-        "I would hide the test paper so nobody ever finds out.",
-        "I would blame the test paper for having tricky questions."
+        "Explain calmly to my parents that the paper contained unfair trick wording that rarely matches what we studied in class.",
+        "Accept quietly that secondary-level English may simply exceed my current ability and lower my target for next term's exam.",
+        "Tuck the test paper deep inside my drawer at home and promise myself to work harder secretly without worrying my parents.",
+        "Treat it as a diagnostic check-up, inspect whether errors stemmed from concepts or pacing, and ask my teacher for targeted feedback."
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "展現「成長型思維（Growth Mindset）」：將低分視為「學情體檢」，冷靜歸因錯題並主動求教老師調整策略。",
       "explanationEn": "Reframing a setback as a diagnostic check-up and proactively seeking teacher feedback shows a genuine Growth Mindset.",
       "listeningScript": "Examiner: Imagine after your first secondary school test, your score is much lower than expected. How would you respond?",
@@ -686,12 +701,13 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 4",
       "category": "Follow-Up: Reading Aloud & AI Era",
+      "questionMode": "MC",
       "prompt": "[Listen to the Examiner] Choose the clearest PREP-style response:",
       "options": [
-        "Adults worry AI can weaken independent thinking if used as a lazy shortcut; therefore, I only use it to test ideas and explain concepts while solving every question myself.",
-        "Adults worry because they do not know how to use smartphones properly.",
-        "AI never makes mistakes, so humans no longer need to learn grammar or math.",
-        "I think AI should replace all human teachers in the future."
+        "Adults worry AI replaces independent thought; therefore, I only use it to quiz concepts while drafting and checking every line myself.",
+        "Many adults feel uneasy simply because smartphones evolved rapidly and they did not practice educational apps in primary school.",
+        "Modern AI rarely makes basic grammar slips, so memorizing irregular verb forms or spelling rules matters far less nowadays.",
+        "In the coming decade, automated tutoring software will likely replace human classroom teachers for almost every school subject."
       ],
       "answer": 0,
       "explanationZh": "先同理成年人擔憂（怕懶惰依賴削弱獨立思考），再用具體個人守則（只用於腦力激盪與概念解釋、堅持親自做題）漂亮收結！",
@@ -705,14 +721,15 @@
       "partGroup": "GRAMMAR",
       "partBadge": "PREP • Logical Speaking",
       "category": "Eliminating Double Conjunctions (Although...but)",
+      "questionMode": "MC",
       "prompt": "[S1 Interview — PREP & Fluency] When answering \"Should students have homework during long holidays?\", which sentence avoids Chinese-English grammar traps and follows PREP cleanly?",
       "options": [
-        "Although holiday homework helps us review key skills, it should stay light so students still have time for reading and family rest.",
-        "Although holiday homework is useful, but it gives students too much pressure every day.",
-        "Because I like reading storybooks, so I think homework should be cancelled completely.",
-        "Holiday homework good or bad is depend on whether teachers give us many pages."
+        "Because independent storybook reading builds genuine curiosity, so all holiday grammar worksheets should be cancelled.",
+        "Although holiday homework reinforces core skills, keeping it light protects time for family reading and restful sleep.",
+        "Whether holiday homework helps or harms primary students is depend strictly on how many extra pages teachers assign.",
+        "Although holiday homework reinforces core skills, but heavy daily assignments still reduce restful family time."
       ],
-      "answer": 0,
+      "answer": 1,
       "explanationZh": "面試高危病句攔截：英文嚴禁將 Although 與 but（或 Because 與 so）同時放喺同一句！選項 A 先讓步後立論，結構自然清晰。",
       "explanationEn": "Never pair 'Although' with 'but' or 'Because' with 'so' in English. Option A states a balanced point concisely.",
       "oralModelAnswer": "In my view, although light holiday homework helps us keep our skills fresh, it should stay manageable so students have time to read widely and rest with family."
@@ -723,14 +740,15 @@
       "partGroup": "READING",
       "partBadge": "Group • Facilitation",
       "category": "Inviting Quiet Teammates & Building Consensus",
+      "questionMode": "MC",
       "prompt": "[Group Discussion] Your group has 2 minutes left. One classmate has not spoken yet while two others keep repeating the same point. What is the best way to step in?",
       "options": [
-        "Thank you both for highlighting the cost. Before we vote, Leo hasn’t shared yet—Leo, what do you think about the safety angle?",
-        "Stop talking now! Everyone must listen to Leo because you already talked too much.",
-        "Never mind, let me quickly finish my own four-point speech before the bell rings.",
-        "I agree with both of you completely, so let us just sit quietly until time is up."
+        "Since both of you raised thoughtful points already, let us conclude immediately and stay quiet for the final minute.",
+        "Hold on everyone, stop speaking for a second! Leo has waited long enough, so everybody must stay quiet and listen to him.",
+        "Thank you for those ideas; let me quickly read all four remaining points on my card before the examiner's bell rings.",
+        "Thank you both for weighing the cost. Before voting, Leo hasn't spoken yet—Leo, how do you see the student safety angle?"
       ],
-      "answer": 0,
+      "answer": 3,
       "explanationZh": "小組討論拿「領導與協作高分」關鍵：先禮貌總結前面組員的焦點（highlighting the cost），再自然用問題邀請安靜組員加入（invite quiet teammates），展現團隊照顧力與時間意識。",
       "explanationEn": "Strong facilitators briefly acknowledge prior points, keep an eye on the clock, and warmly invite quieter members with a specific prompt.",
       "oralModelAnswer": "Thank you both for highlighting the budget side. Since we have two minutes left, I would love to hear Leo’s thoughts—Leo, how do you view the safety aspect?"
@@ -741,18 +759,155 @@
       "partGroup": "LISTENING",
       "partBadge": "Examiner • Probe 5",
       "category": "Follow-Up: Responsible AI & Independent Thinking",
+      "questionMode": "MC",
       "prompt": "[Listen to the Examiner] Choose the most mature PREP response to the examiner’s follow-up question:",
       "options": [
-        "I treat AI as a cognitive copilot: I use it to test my essay structure or quiz myself on weak grammar rules, yet I always write and verify every answer myself.",
-        "I let AI write my whole composition first because its grammar is always better than mine.",
-        "I never touch computers or AI tools because technology has zero benefits for students.",
-        "AI can think for us, so memorizing vocabulary or checking spelling is outdated."
+        "I treat AI as a cognitive copilot: I use it to quiz weak grammar or test essay logic, yet I write and verify every word myself.",
+        "I let AI generate a clean model essay first because reading flawless artificial paragraphs helps me finish school homework rapidly.",
+        "I prefer avoiding all digital study tools at home completely because computer screens offer zero benefits for English fluency.",
+        "Since smart AI assistants organize ideas effortlessly, memorizing grammar patterns or proofreading drafts feels outdated."
       ],
       "answer": 0,
       "explanationZh": "面對考官追問 AI 學習態度，展現「自主把關＋善用工具」最得體：將 AI 定位為認知副駕駛（cognitive copilot）作測試與練習，並堅持親筆完成與核對。",
       "explanationEn": "Framing AI as a cognitive copilot for self-quizzing while insisting on writing and verifying your own work shows maturity and academic integrity.",
       "listeningScript": "Examiner: Many students now use AI apps when studying English at home. How do you make sure you stay the driver of your own learning instead of becoming lazy?",
       "oralModelAnswer": "I treat AI as a cognitive copilot rather than a shortcut. For instance, I ask it to quiz me on tricky grammar rules, yet I always draft and proofread every sentence myself."
+    },
+    {
+      "id": "INT_20261216_01",
+      "stageId": "INT_S1",
+      "partGroup": "GRAMMAR",
+      "partBadge": "Self-Intro • Dual Passion",
+      "category": "Evidence-Backed Interests (STEAM + Animal Care)",
+      "questionMode": "MC",
+      "prompt": "Examiner asks: 'How do your interests in coding and caring for animals connect meaningfully?' Which reply avoids cliché?",
+      "options": [
+        "My parents encouraged me to attend robotics classes on Saturdays and read animal encyclopaedias every Sunday evening at home.",
+        "I enjoy both activities deeply because computers are very exciting and friendly animals always bring warm smiles to everyone around me.",
+        "Both build observant patience: I test logic in robotics projects and apply gentle observation when researching herbal pet care.",
+        "Coding helps me play computer games after finishing homework, while dogs keep me energetic during sunny weekend park walks."
+      ],
+      "answer": 2,
+      "explanationZh": "考官最想聽到兩個興趣之間點樣透過真實經歷互相連結（observant patience、logic + gentle care），避免只答 'because it is fun/cute' 呢類空泛原因！",
+      "explanationEn": "Strong replies connect seemingly different hobbies through shared character habits (observant patience, hypothesis testing) and real examples.",
+      "oralModelAnswer": "Both interests train my observant patience. In robotics, I test every sensor patiently; when researching herbal care for sick pets, I apply that same careful observation and empathy."
+    },
+    {
+      "id": "INT_20261216_02",
+      "stageId": "INT_S2",
+      "partGroup": "READING",
+      "partBadge": "Reading Aloud • Pause & Endings",
+      "category": "Reading Aloud: // Chunking & -s/-ed Clarity",
+      "questionMode": "ORAL_READ",
+      "prompt": "Read the passage aloud cleanly first! Which delivery habit scores highest for clarity and natural rhythm?",
+      "options": [
+        "Read every single word at identical mechanical speed without pausing at // so the examiner notices you never hesitate or stumble.",
+        "Pause briefly at each // marker, group meaningful phrases smoothly, and pronounce plural -s and past -ed endings crisp and clear.",
+        "Rush rapidly past quiet plural -s and past -ed word endings so your reading sounds effortlessly fast before the timer stops.",
+        "Pause after every two separate words regardless of grammar meaning and drop your voice sharply before the final comma."
+      ],
+      "answer": 1,
+      "explanationZh": "名校英語朗讀（Reading Aloud）核心評分點：按意群停頓標記 // 自然斷句（phrasing），加上尾音 -s（neighbours / residents / streets）同 -ed（shared）清脆咬字！答完記得即用下方 45s 錄音教練朗讀一次！",
+      "explanationEn": "Pause briefly at sense-group boundaries (//) and articulate plural '-s' and past '-ed' endings cleanly rather than rushing robotically.",
+      "contextPassage": "During winter mornings, // calm neighbours always check on elderly residents // and shared warm blankets across three quiet streets.",
+      "oralModelAnswer": "During winter mornings, calm neighbours always check on elderly residents, and shared warm blankets across three quiet streets."
+    },
+    {
+      "id": "INT_20261216_03",
+      "stageId": "INT_S2",
+      "partGroup": "GRAMMAR",
+      "partBadge": "Reading Aloud • Stress & Flow",
+      "category": "Reading Aloud: Content-Word Stress & -ed Endings",
+      "questionMode": "ORAL_READ",
+      "prompt": "Practice reading the STEAM note aloud! What makes your spoken English sound expressive rather than flat?",
+      "options": [
+        "Stress key action verbs and nouns like 'tested' and 'shared', soften small linkers, and keep every final consonant crisp.",
+        "Skip over quiet final consonants in words like 'sensors' and 'notes' so longer words blend softly together without breaks.",
+        "Read the entire sentence in one continuous breathless rush so the examiner thinks you memorized complex vocabulary earlier.",
+        "Place heavy equal loudness on tiny words like 'and' and 'with' so every single syllable receives identical dramatic emphasis."
+      ],
+      "answer": 0,
+      "explanationZh": "朗讀帶出感情同節奏感靠「實詞重讀（content words）」＋「介詞／連接詞輕讀（weak forms）」，同時確保 sensors / notes / tested / shared 尾音清晰到位！",
+      "explanationEn": "Emphasize meaningful content words ('tested', 'sensors', 'shared'), keep function words light, and finish every consonant ending clearly.",
+      "contextPassage": "Last Friday afternoon, // our robotics club tested five small sensors // and shared helpful notes with every teammate.",
+      "oralModelAnswer": "Last Friday afternoon, our robotics club tested five small sensors, and shared helpful notes with every teammate."
+    },
+    {
+      "id": "INT_20261216_04",
+      "stageId": "INT_S3",
+      "partGroup": "LISTENING",
+      "partBadge": "Two-Part Probe • AI",
+      "category": "Answering Both Parts of Linked Probes",
+      "questionMode": "MC",
+      "prompt": "[Listen to the examiner's 2-part question] Which response answers BOTH Part 1 (worry) and Part 2 (personal AI regulation) thoroughly?",
+      "options": [
+        "I think AI is a wonderful modern invention for students today, and everyone in my class feels excited about learning new apps.",
+        "Actually, I mainly use AI to check tricky spelling errors after writing, because smart tools explain English vocabulary very rapidly.",
+        "Many parents worry AI encourages laziness in schoolwork, which is why primary schools should explain digital citizenship rules every term.",
+        "First, unchecked AI risks weakening critical thinking; personally, I only ask AI for grammar quizzes while drafting every line myself."
+      ],
+      "answer": 3,
+      "explanationZh": "升中英文考官極常出「兩段式連環追問（Why do people worry... AND How do you personally...）」。只答個人做法或只講大方向都會失分！一定要先答 Part 1 社會憂慮，再用 personally 帶出 Part 2 個人原則。",
+      "explanationEn": "Linked two-part examiner prompts require addressing both the macro concern (critical thinking risk) and your own concrete habit.",
+      "listeningScript": "Examiner: First, why do educators worry that AI tools might harm young students' independent thinking? Second, how do you personally regulate your own AI use when learning English?",
+      "oralModelAnswer": "First, educators worry unchecked AI replaces active reasoning. Personally, I regulate my use by treating AI only as a quiz partner while drafting and verifying every sentence myself."
+    },
+    {
+      "id": "INT_20261216_05",
+      "stageId": "INT_S5",
+      "partGroup": "WRITING",
+      "partBadge": "Civic Dual-Perspective • MTR",
+      "category": "Student + Management Dual Perspective",
+      "questionMode": "MC",
+      "prompt": "Picture prompt: An angry passenger shouts at a tired student on the MTR. If asked what BOTH the student AND railway management should do, which answer shines?",
+      "options": [
+        "The student should offer an immediate polite bow and leave at the very next stop even when carrying a heavy schoolbag after sports.",
+        "The student should stay calm and seek station staff, while MTR management should display clear courtesy signage and train responsive helpers.",
+        "Other passengers should step forward immediately to record the argument clearly on their phones so everyone sees the exact facts online.",
+        "The student should explain loudly that priority seats are only guidelines while commuters politely wait until the train reaches the terminus."
+      ],
+      "answer": 1,
+      "explanationZh": "真題圖片情境常追問「除咗主角學生之外，管理方／職員（management / railway operator）可以點做？」！兼顧當事人冷靜應對（stay calm + seek staff）＋機構制度改善（clear signage + staff response training）先係高階雙重視角。",
+      "explanationEn": "Dual-perspective questions expect concrete action from both the individual (calmly seeking staff) and the operator (clear signage and trained staff response).",
+      "oralModelAnswer": "First, the student should remain calm, avoid arguing back, and alert station staff. Meanwhile, railway management should display clear courtesy signage and train platform ambassadors to mediate swiftly."
+    },
+    {
+      "id": "INT_20261216_06",
+      "stageId": "INT_S6",
+      "partGroup": "READING",
+      "partBadge": "Group • Verbal Compromise",
+      "category": "PE vs 10-Min Mindfulness Consensus",
+      "questionMode": "MC",
+      "prompt": "Verbal group discussion: Classmate A wants full 40-min active PE; Classmate B wants 10-min mindfulness before quizzes. Which bridge achieves win-win consensus?",
+      "options": [
+        "Classmate B's breathing idea sounds lovely, yet physical fitness clearly matters far more, so let us keep forty full minutes of running.",
+        "Let us finish forty full minutes of PE outdoors first and simply ask Classmate B to practice quiet breathing inside during recess later.",
+        "Since active movement boosts energy and breathing calms focus, could we run a 30-min PE circuit plus a 10-min cool-down mindfulness?",
+        "Both options take too much timetable space every week, so our group should simply vote silently and cancel whichever wins fewer hands."
+      ],
+      "answer": 2,
+      "explanationZh": "純口語小組討論考驗「折衷整合（win-win hybrid schedule）」！肯定體育課提升體能 + 靜觀幫助專注，提出「30 分鐘體能循環＋10 分鐘緩和靜觀呼吸」，兩方核心需求全部滿足。",
+      "explanationEn": "The strongest group consensus validates both classmates' underlying goals (fitness and calm focus) by blending a 30-minute active circuit with a 10-minute mindfulness cool-down.",
+      "oralModelAnswer": "Building on both points—movement energizes our bodies while mindfulness sharpens focus—could we schedule thirty minutes of active circuits followed by a ten-minute calming mindfulness cool-down?"
+    },
+    {
+      "id": "INT_20261216_07",
+      "stageId": "INT_S6",
+      "partGroup": "READING",
+      "partBadge": "Group • Team Mediation",
+      "category": "Mediating a Coding Bug Dispute Fairly",
+      "questionMode": "MC",
+      "prompt": "During a group STEAM debrief, Leo blames Maya for a sensor bug without checking logs. As group facilitator, how do you respond verbally?",
+      "options": [
+        "Since debugging takes too many precious minutes now, let us skip fixing that faulty sensor and highlight our colourful poster instead.",
+        "Let us focus on fixing the code together rather than pointing fingers—shall we check each test case step by step as one team?",
+        "Leo is right to notice delays early, so Maya should apologize quickly first while everyone moves straight onto preparing final slides.",
+        "Maya wrote the sensor block thoughtfully yesterday, so Leo really should not criticize any teammate right before our presentation starts."
+      ],
+      "answer": 1,
+      "explanationZh": "面對組員互相指責，小組領袖最忌站邊偏幫！用「對事不對人（focus on code, not blame）」＋「用客觀 test cases 共同排查」，能即時降溫並把焦點拉回合作解決問題。",
+      "explanationEn": "Avoid taking personal sides; redirect the team away from blame toward shared debugging with objective test cases.",
+      "oralModelAnswer": "Let us pause and focus on the code rather than blaming anyone. Since we share the same goal, shall we trace each test case together step by step?"
     }
   ],
   "oralDialogues": [

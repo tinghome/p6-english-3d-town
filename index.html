@@ -93,7 +93,7 @@
 
         <button id="btn-toggle-stages" type="button" class="valley-pill hud-pill--stages" aria-expanded="false" aria-label="展開或收起關卡抽屜">
           <span>🗺️</span>
-          <span id="total-mastered-pill" class="badge-count badge-count--green">0/36</span>
+          <span id="total-mastered-pill" class="badge-count badge-count--green">0/37</span>
           <span id="stages-chevron">▾</span>
         </button>
       </div>
@@ -102,7 +102,7 @@
     <!-- Collapsible Stage Drawer (Closed by Default) -->
     <div id="stage-drawer" class="valley-bar stage-drawer hidden" aria-label="單元與關卡選單">
       <div class="stage-drawer__top">
-        <span id="active-pack-label" class="tag-pill">📘 呈分試衝刺</span>
+        <span id="active-pack-label" class="tag-pill">🎙️ 升中面試</span>
         <div class="hud-group">
           <button id="btn-switch-pack" type="button" class="valley-pill hud-pill--pack" title="點擊切換學習單元資料片">
             <span>🔄</span>
@@ -244,11 +244,22 @@
           <div class="quiz-question-meta">
             <span id="npc-greeting" style="font-size:13px;font-weight:700;color:var(--ac-muted);"></span>
             <div class="hud-group">
+              <span id="q-new-badge" class="tag-pill tag-pill--new hidden">🆕 新題</span>
+              <span id="q-mode-badge" class="tag-pill hidden">⌨️ 拼寫挑戰</span>
               <span id="q-part-badge" class="quiz-part-badge">Part B</span>
               <span id="q-category-badge" style="font-size:12px;font-weight:700;color:var(--ac-muted);"></span>
             </div>
           </div>
           <p id="question-text" class="quiz-prompt">Loading...</p>
+        </div>
+
+        <div id="spelling-box" class="spelling-box hidden">
+          <div style="font-size:13px;font-weight:800;color:var(--ac-muted);">⌨️ 拼寫挑戰模式（Spelling Challenge）：直接輸入英文詞彙可額外獲 +1 🌟，或按提示轉回四選一！</div>
+          <div class="spelling-box__row">
+            <input id="spelling-input" type="text" class="spelling-input" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="輸入英文答案後按提交（支援大小寫自動寬容）" aria-label="拼寫輸入欄" />
+            <button id="btn-submit-spell" type="button" class="btn-3d btn-green">✅ 提交拼寫 (+1🌟)</button>
+            <button id="btn-fallback-mc" type="button" class="valley-pill">💡 轉用選項提示</button>
+          </div>
         </div>
 
         <div id="options-grid" class="options-grid"></div>
@@ -267,6 +278,27 @@
               <button id="btn-prev-question" type="button" class="valley-pill">◀ 上一題</button>
               <button id="btn-next-question" type="button" class="btn-3d btn-green">下一題 ▶</button>
             </div>
+          </div>
+        </div>
+
+        <div id="oral-coach-box" class="oral-coach-box hidden">
+          <div class="quiz-question-meta">
+            <div>
+              <div style="font-weight:800;font-size:14px;">🎙️ 45 秒英語口試錄音教練 (Oral Coach)</div>
+              <div id="oral-coach-status" style="font-size:13px;color:var(--ac-muted);">按下開始錄音並配合 // 停頓練習，重播自我檢視可獲 +2🌟 / +80💰</div>
+            </div>
+            <span id="oral-timer-label" class="tag-pill">⏱️ 45s</span>
+          </div>
+          <div class="hud-group" style="margin-top:8px;">
+            <button id="btn-oral-record" type="button" class="btn-3d btn-red">🎙️ 開始 45 秒錄音</button>
+            <button id="btn-oral-stop" type="button" class="valley-pill" disabled>⏹️ 完成練習</button>
+            <button id="btn-oral-playback" type="button" class="btn-3d btn-blue" disabled>🔊 重播自己把聲</button>
+            <button id="btn-oral-claim" type="button" class="btn-3d btn-amber" disabled>🌟 領取 +2🌟 / +80💰</button>
+          </div>
+          <div class="oral-coach-checks" aria-label="口試自我檢視項目">
+            <button type="button" data-oral-check="eye" class="valley-pill oral-check-btn">👁️ 眼神接觸與微笑</button>
+            <button type="button" data-oral-check="pause" class="valley-pill oral-check-btn">⏸️ // 停頓與尾音 -s/-ed</button>
+            <button type="button" data-oral-check="prep" class="valley-pill oral-check-btn">🧱 PREP 結構／雙面回應</button>
           </div>
         </div>
       </div>

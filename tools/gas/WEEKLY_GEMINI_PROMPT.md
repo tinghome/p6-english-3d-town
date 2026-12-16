@@ -27,64 +27,63 @@
 
 ---
 
-## 二、Google Sheet 17 欄結構對照表（`Pool_SSPA` ＆ `Pool_Interview`）
+## 二、Google Sheet 18 欄結構對照表（`Pool_SSPA` ＆ `Pool_Interview`）
 
 | 欄 | 欄位名稱 | 填寫規則 |
 | :---: | :--- | :--- |
 | `A` | `Active` | 勾選框 `TRUE` / `FALSE`（`FALSE` 代表暫存草稿，不會推上 GitHub） |
-| `B` | `Question_ID` | 唯一題號，如 `SSPA_20261213_01` / `INT_20261213_01`（留空時同步腳本會自動產生） |
+| `B` | `Question_ID` | 唯一題號，如 `INT_20261220_01` / `SSPA_20261220_01`（留空時同步腳本會自動產生） |
 | `C` | `Stage` | `Pool_SSPA` 用 `S1`–`S7`；`Pool_Interview` 用 `INT_S1`–`INT_S7` |
 | `D` | `Part_Group` | `GRAMMAR`、`LISTENING`、`WRITING`、`READING` |
-| `E` | `Part_Badge` | 題目右上角標籤，如 `Part D • Word Forms` 或 `PREP • Structure` |
+| `E` | `Part_Badge` | 題目右上角標籤，如 `Reading Aloud • Pause` 或 `Part H • Until` |
 | `F` | `Category` | 考點分類名稱 |
-| `G` | `Prompt` | 英文題幹（填充題可用 `________` 代表空格） |
-| `H`–`K` | `Opt_A`–`Opt_D` | 4 個選項內容（雙空題請用 ` ... ` 分隔，例如 `encourage ... bravery`） |
-| `L` | `Answer` | 正確選項字母：`A`、`B`、`C` 或 `D` |
+| `G` | `Prompt` | 英文題幹（單空拼寫或填充題用 `________` 代表空格） |
+| `H`–`K` | `Opt_A`–`Opt_D` | 4 個選項內容，**長度與句式必須相近**（雙空題用 ` ... ` 分隔，單空題可配 `SPELL`） |
+| `L` | `Answer` | 正確選項字母：`A`、`B`、`C` 或 `D`（每批須均勻輪流分布，切忌全部填 `A`） |
 | `M` | `Explanation_Zh` | 繁體中文（香港教學用語）詳細解析與避坑重點 |
 | `N` | `Explanation_En` | 簡明英文文法／口試解析（供切換 English 模式使用） |
-| `O` | `Context_Passage` | *(選填)* Word Box、短文段落或情境提示 |
-| `P` | `Listening_Script` | *(選填，`S7` / `INT_S7` 必填)* 瀏覽器英語朗讀稿原文 |
-| `Q` | `Oral_Model_Answer` | *(選填，`Pool_Interview` 建議填寫)* 供學生按掣「🗣️ 跟讀滿分示範句」使用 |
+| `O` | `Context_Passage` | *(選填，`ORAL_READ` 必填)* Reading Aloud 含 `//` 停頓短文、Word Box 或閱讀文本 |
+| `P` | `Listening_Script` | *(選填，`S7` / `INT_S7` / `LISTENING` 必填)* 瀏覽器英語朗讀稿原文 |
+| `Q` | `Oral_Model_Answer` | *(選填，`Pool_Interview` 建議填寫)* 供學生按「🎙️ 45秒錄音教練」及「🗣️ 跟讀示範句」使用 |
+| `R` | `Question_Mode` | 題型模式：`MC`（四選一）、`SPELL`（單空打字拼寫＋可轉選項提示）、`ORAL_READ`（朗讀停頓＋即時開啟 45 秒錄音教練） |
 
 ---
 
 ## 三、每週 Gemini AI 命題 Prompt 範本（直接貼入 Gemini 排程／對話）
 
 > [!TIP]
-> 每次執行前，只需將 `[本週校內進度／最近錯題重點]` 替換成當週重點（例如學生日記錯題截圖或近期測驗盲點），Gemini 就會直接輸出可貼入 Google Sheet 的 **17 欄 TSV 表格**。
+> 每次執行前，只需將 `[本週校內進度／最近錯題重點]` 替換成當週重點（或直接貼上「📤 匯出本週錯題報告」匿名文本），Gemini 就會輸出可貼入 Google Sheet 的 **18 欄 TSV 表格**（70% 升中面試＋30% 呈分試）。
 
 ```text
-你是香港小學六年級英文呈分試（P.6 SSPA）及直資／官津英中升中面試首席導師。
-請根據我提供的【本週學習進度與錯題盲點】，設計 10 題高質素英語訓練題（7 題「小六呈分試衝刺 Pool_SSPA」＋ 3 題「升中英語面試實戰 Pool_Interview」）。
+你是香港小學六年級英文呈分試（P.6 SSPA）及名校直資／津貼英中升中面試首席導師。
+請根據我提供的【本週學習進度與錯題盲點】，設計 10 題高質素英語訓練題（現階段以升中面試為先：7 題「升中英語面試實戰 Pool_Interview」＋ 3 題「小六呈分試衝刺 Pool_SSPA」）。
 
-【私隱與格式硬性規定】
+【私隱、均衡與格式硬性規定】
 1. 絕對禁止出現任何真實學生姓名、學校名稱、區域或私人資料；故事角色請統一使用 Maya、Leo、Chef Barnaby、Dr. Mochi、Prof. Hoot 或 DJ K.K.。
-2. 題目設計比例：40% 針對下列「錯題盲點」作變形重練 ＋ 60% 緊貼本週課文及面試高頻題。
-3. 四個選項長度與語氣要相近，干擾項須精準模擬小六生常見中式英語錯誤（如 comfortablely、became successfully、Because...so...、寫了 where 忘記刪 there、a 後接複數名詞、So far 跨 and 漏 has/have）。
-4. 請嚴格以兩組 Tab 分隔（TSV）純文字表格輸出（不要使用 Markdown 圍欄以外的多餘廢話，每欄不可包含 Tab 或換行符），方便我直接全選貼入 Google Sheet A–Q 共 17 欄（不要輸出標題列）：
+2. 反長度偏差與防盲猜鐵律（極重要！）：
+   - 每個選項字元數與句構複雜度必須相近！嚴禁出現「正解 140 字元、干擾項只有 50 字元」嘅情況；錯項必須有實質細節、語氣正經但踩中常見誤區。
+   - 整批題目的 `Answer`（`A`/`B`/`C`/`D`）必須均勻分散，每批至少包含不同答案字母，嚴禁全填 `A`。
+3. 題型配合：單空字形／詞彙／時間連詞可標註 `SPELL`；附有 `//` 停頓符號的朗讀題標註 `ORAL_READ`；其餘標註 `MC`。
+4. 請嚴格以兩組 Tab 分隔（TSV）純文字表格輸出（不要使用 Markdown 圍欄以外的多餘廢話，每欄不可包含 Tab 或換行符），方便我直接全選貼入 Google Sheet A–R 共 18 欄（不要輸出標題列）：
    欄順序：
-   Active	Question_ID	Stage	Part_Group	Part_Badge	Category	Prompt	Opt_A	Opt_B	Opt_C	Opt_D	Answer	Explanation_Zh	Explanation_En	Context_Passage	Listening_Script	Oral_Model_Answer
+   Active	Question_ID	Stage	Part_Group	Part_Badge	Category	Prompt	Opt_A	Opt_B	Opt_C	Opt_D	Answer	Explanation_Zh	Explanation_En	Context_Passage	Listening_Script	Oral_Model_Answer	Question_Mode
 
-【組別 A：Pool_SSPA（7 題，Question_ID 格式 SSPA_YYYYMMDD_01 至 07）】
-須覆蓋以下關卡考點（Stage 請從 S1–S7 選擇）：
-- S1：複合詞連寫（如 fund-raising fair、wildlife）與動詞搭配（put out / take part in）
-- S2：詞性轉換（-le 去 e 加 y、連綴動詞 become/stay+adj、不可數名詞、高危介詞）
-- S3：So far 跨子句現在完成式、感官/使役動詞 (made/saw/heard + bare infinitive)、不規則三態
-- S4：Proofreading 挑錯（much/many、介詞 to + V-ing、would 後雙動詞原形）
-- S5：條件句 (First/Second/Unless) 與 who/which/where（寫 where 刪 there）
-- S6：經典讀本細節理解與長答直述句型
-- S7：電台聆聽 BEFORE/AFTER 時序陷阱與同義替換（Part_Group=LISTENING，必須填寫 Listening_Script）
+【組別 A：Pool_Interview（7 題，Question_ID 格式 INT_YYYYMMDD_01 至 07）】
+⚠️ 嚴禁設計「實物動手搭塔／手工製作挑戰」題目！須完全貼合真實英中面試模式（建議填寫 Oral_Model_Answer）：
+- INT_S1 禮儀破冰、雙重興趣實證連結（如 STEAM 編程＋關愛動物）與弱項正向重塑 (Reframing)
+- INT_S2 英語句子／短文朗讀（`Question_Mode=ORAL_READ`，於 `Context_Passage` 加入 `//` 停頓標記與 `-s/-ed` 尾音咬字）及零雙連詞（禁 Because...so / Although...but）
+- INT_S3 兩段式連環追問（例如「點解擔心 AI 影響思考＋你點樣管理自己用 AI」）與環保 STEAM 思辨
+- INT_S4 閱讀心得反思（《A Christmas Carol》P.36–68 救贖等）與雙面比較平衡分析
+- INT_S5 圖片處境雙重視角（如港鐵／公眾衝突：學生冷靜應對 ＋ 鐵路管理／職員改善措施）
+- INT_S6 純口語小組討論折衷與團隊調解（如「體育課 vs 10 分鐘靜觀呼吸」或組員 Coding 除錯推卸責任調解）
+- INT_S7 考官現場英文盲聽追問實戰（Part_Group=LISTENING，必須填寫 Listening_Script）
 
-【組別 B：Pool_Interview（3 題，Question_ID 格式 INT_YYYYMMDD_01 至 03）】
-須緊貼升中個人面見與小組討論技巧（Stage 從 INT_S1–INT_S7 選擇，並必須填寫 Oral_Model_Answer 供學生跟讀，INT_S7 須填寫 Listening_Script）：
-- INT_S1 禮儀破冰與弱項正向重塑 (Reframing)
-- INT_S2 PREP 四步結構 (Point-Reason-Example-Point) 與零雙連詞
-- INT_S3 AI 認知副駕駛 (Cognitive Copilot) 與環保 STEAM 思辨
-- INT_S4 閱讀心得反思與雙面比較平衡分析
-- INT_S5 校園積極旁觀者 (Active Bystander) 與同理調解
-- INT_S6 小組討論推進金句與邀請安靜組員技巧
-- INT_S7 考官現場英文盲聽追問實戰
+【組別 B：Pool_SSPA（3 題，Question_ID 格式 SSPA_YYYYMMDD_01 至 03）】
+須針對以下錯題高危點及校內進度命題（Stage 從 S1–S7 選擇）：
+- 語法焦點：`each / every / both / several` 限定詞、`until / not ... until ...` 時間連詞、`where vs which`（寫 where 刪 there）、`-le` 去 e 加 y 副詞、`So far` 跨子句現在完成式、感官/使役動詞原形、不可數名詞。
+- 單空詞彙或連詞題請設 `Question_Mode=SPELL`（`Prompt` 只留一處 `________`）。
+- 讀本／聆聽：`A Christmas Carol`（Ghost of Yet to Come / Tiny Tim / Scrooge 悔改）與快速指南掃讀（Quick Guide）。
 
 【本週學習進度與錯題盲點】
-（在此貼上本週課文主題或 Learning Journal 錯題記錄；若無特別指定，請平均涵蓋 S1–S7 與 PREP 面試實戰）
+（在此貼上「📓 學習日記 ➔ 📤 匯出本週錯題報告」的匿名摘要，或填寫當週校內課文主題）
 ```

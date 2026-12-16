@@ -1,3 +1,5 @@
+import { getHKTDateString } from './GameStore.js';
+
 export class QuizModal {
   constructor({ store, audio, onClose, onStageUpdated, onToast }) {
     this.store = store;
@@ -13,6 +15,17 @@ export class QuizModal {
     this.currentIndex = 0;
     this.answeredCurrent = false;
     this.displayedOptions = [];
+    this.oralState = {
+      mediaRecorder: null,
+      mediaStream: null,
+      chunks: [],
+      audioUrl: null,
+      audioEl: null,
+      timerId: null,
+      remainingSec: 45,
+      isRecording: false,
+      hasCompletedPractice: false
+    };
 
     this.panelEl = document.getElementById('quiz-panel');
     this.#bindEvents();
@@ -79,6 +92,26 @@ export class QuizModal {
       this.#renderQuestion();
     });
 
+    document.getElementById('btn-submit-spell')?.addEventListener('click', () => this.#submitSpelling());
+    document.getElementById('btn-fallback-mc')?.addEventListener('click', () => {
+      document.getElementById('spelling-box')?.classList.add('hidden');
+      document.getElementById('options-grid')?.classList.remove('hidden');
+      const modeBadge = document.getElementById('q-mode-badge');
+      if (modeBadge) modeBadge.textContent = '💡 選項提示';
+    });
+
+    document.getElementById('btn-oral-record')?.addEventListener('click', () => this.#startOralRecording());
+    document.getElementById('btn-oral-stop')?.addEventListener('click', () => this.#stopOralRecording(true));
+    document.getElementById('btn-oral-playback')?.addEventListener('click', () => this.#playbackOralRecording());
+    document.getElementById('btn-oral-claim')?.addEventListener('click', () => this.#claimOralBonus());
+
+    document.querySelectorAll('[data-oral-check]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('is-active');
+        this.audio.playPop();
+      });
+    });
+
     this.panelEl?.addEventListener('click', (e) => {
       if (e.target === this.panelEl) this.close();
     });
@@ -89,13 +122,23 @@ export class QuizModal {
         this.close();
         return;
       }
-      if (!this.answeredCurrent) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      const isTyping = tag === 'input' || tag === 'textarea' || Boolean(e.target?.isContentEditable);
+      if (isTyping) {
+        if (e.key === 'Enter' && e.target?.id === 'spelling-input' && !this.answeredCurrent) {
+          e.preventDefault();
+          this.#submitSpelling();
+        }
+        return;
+      }
+      const optionsHidden = document.getElementById('options-grid')?.classList.contains('hidden');
+      if (!this.answeredCurrent && !optionsHidden) {
         const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
         const idx = keyMap[e.key.toLowerCase()];
         if (typeof idx === 'number' && this.displayedOptions[idx]) {
           this.#handleSelect(this.displayedOptions[idx].origIdx);
         }
-      } else if (e.key === 'Enter') {
+      } else if (this.answeredCurrent && e.key === 'Enter') {
         document.getElementById('btn-next-question')?.click();
       }
     });
@@ -114,24 +157,40 @@ export class QuizModal {
     return copy;
   }
 
+  #isRecentQuestion(q, todayStr = getHKTDateString()) {
+    const match = typeof q?.id === 'string' ? q.id.match(/_(20\d{6})_/) : null;
+    if (!match) return false;
+    const raw = match[1];
+    const qDate = new Date(`${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}T00:00:00Z`);
+    const refDate = new Date(`${todayStr}T00:00:00Z`);
+    if (Number.isNaN(qDate.getTime()) || Number.isNaN(refDate.getTime())) return false;
+    const diffDays = (refDate.getTime() - qDate.getTime()) / (1000 * 60 * 60 * 24);
+    return diffDays >= 0 && diffDays <= 14;
+  }
+
   #sampleStageQuestions(pack, stageId, maxCount = 6) {
+    const todayStr = getHKTDateString();
     const stageQs = pack.questions.filter((q) => q.stageId === stageId);
     const prog = this.store.getPackProgress(pack.id);
     const pendingIds = new Set(this.store.getPendingMistakes(pack.id).map((m) => m.questionId));
     const masteredSet = new Set(prog.masteredIds || []);
 
+    const recentUnmasteredBucket = [];
     const pendingBucket = [];
-    const unmasteredBucket = [];
+    const otherUnmasteredBucket = [];
     const masteredBucket = [];
     stageQs.forEach((q) => {
-      if (pendingIds.has(q.id)) pendingBucket.push(q);
-      else if (!masteredSet.has(q.id)) unmasteredBucket.push(q);
+      const isMastered = masteredSet.has(q.id);
+      if (!isMastered && this.#isRecentQuestion(q, todayStr)) recentUnmasteredBucket.push(q);
+      else if (pendingIds.has(q.id)) pendingBucket.push(q);
+      else if (!isMastered) otherUnmasteredBucket.push(q);
       else masteredBucket.push(q);
     });
 
     const sampled = [
+      ...this.#shuffleArray(recentUnmasteredBucket),
       ...this.#shuffleArray(pendingBucket),
-      ...this.#shuffleArray(unmasteredBucket),
+      ...this.#shuffleArray(otherUnmasteredBucket),
       ...this.#shuffleArray(masteredBucket)
     ];
     return sampled.slice(0, maxCount);
@@ -191,6 +250,7 @@ export class QuizModal {
   }
 
   close() {
+    this.#cleanupOralCoach();
     this.audio.stopSpeech();
     this.panelEl?.classList.add('hidden');
     this.onClose?.(this.activeStage);
@@ -268,6 +328,7 @@ export class QuizModal {
   }
 
   #renderQuestion() {
+    this.#cleanupOralCoach();
     this.audio.stopSpeech();
     this.answeredCurrent = false;
     this.#syncComboBadge();
@@ -281,6 +342,25 @@ export class QuizModal {
         icon: this.mode === 'MISTAKES' ? '📋' : stage.icon,
         stageTitle: this.mode === 'MISTAKES' ? `錯題清零｜${stage.shopName}` : `${this.pack.shortLabel}｜${stage.shopName}`
       }, false);
+    }
+
+    const newBadge = document.getElementById('q-new-badge');
+    if (newBadge) {
+      newBadge.classList.toggle('hidden', !this.#isRecentQuestion(q));
+    }
+
+    const modeBadge = document.getElementById('q-mode-badge');
+    const qMode = (q.questionMode || 'MC').toUpperCase();
+    if (modeBadge) {
+      if (qMode === 'SPELL') {
+        modeBadge.textContent = '⌨️ 拼寫挑戰';
+        modeBadge.classList.remove('hidden');
+      } else if (qMode === 'ORAL_READ') {
+        modeBadge.textContent = '🎙️ 朗讀教練';
+        modeBadge.classList.remove('hidden');
+      } else {
+        modeBadge.classList.add('hidden');
+      }
     }
 
     document.getElementById('q-part-badge').textContent = `▲ ${q.partBadge || q.partGroup}`;
@@ -333,6 +413,69 @@ export class QuizModal {
       btn.addEventListener('click', () => this.#handleSelect(optObj.origIdx));
       grid.appendChild(btn);
     });
+
+    // Spelling mode visibility
+    const spellBox = document.getElementById('spelling-box');
+    const spellInput = document.getElementById('spelling-input');
+    const submitSpellBtn = document.getElementById('btn-submit-spell');
+    const fallbackBtn = document.getElementById('btn-fallback-mc');
+    if (spellBox && spellInput) {
+      if (qMode === 'SPELL') {
+        spellBox.classList.remove('hidden');
+        grid.classList.add('hidden');
+        spellInput.value = '';
+        spellInput.disabled = false;
+        if (submitSpellBtn) submitSpellBtn.disabled = false;
+        if (fallbackBtn) fallbackBtn.disabled = false;
+      } else {
+        spellBox.classList.add('hidden');
+        grid.classList.remove('hidden');
+      }
+    }
+
+    // Immediate Oral Coach display for ORAL_READ prompts
+    const oralCoachBox = document.getElementById('oral-coach-box');
+    if (oralCoachBox) {
+      if (qMode === 'ORAL_READ') {
+        this.#prepareOralCoach(q);
+        oralCoachBox.classList.remove('hidden');
+      } else {
+        oralCoachBox.classList.add('hidden');
+      }
+    }
+  }
+
+  #normalizeSpell(text) {
+    return (text || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  #submitSpelling() {
+    if (this.answeredCurrent) return;
+    const q = this.#currentQuestion();
+    const spellInput = document.getElementById('spelling-input');
+    if (!q || !spellInput) return;
+
+    const raw = spellInput.value.trim();
+    if (!raw) {
+      this.onToast('⌨️', '請先輸入英文詞彙或短語再提交！');
+      spellInput.focus();
+      return;
+    }
+
+    const expected = q.options[q.answer];
+    const isCorrect = this.#normalizeSpell(raw) === this.#normalizeSpell(expected);
+    spellInput.disabled = true;
+    const submitSpellBtn = document.getElementById('btn-submit-spell');
+    const fallbackBtn = document.getElementById('btn-fallback-mc');
+    if (submitSpellBtn) submitSpellBtn.disabled = true;
+    if (fallbackBtn) fallbackBtn.disabled = true;
+
+    this.#finalizeAnswer({
+      isCorrect,
+      selectedOrigIdx: isCorrect ? q.answer : -1,
+      chosenText: raw,
+      spellCorrect: isCorrect
+    });
   }
 
   #fillBlanks(prompt, answerText) {
@@ -348,14 +491,25 @@ export class QuizModal {
 
   #handleSelect(selectedOrigIdx) {
     if (this.answeredCurrent) return;
+    const q = this.#currentQuestion();
+    if (!q) return;
+    const isCorrect = selectedOrigIdx === q.answer;
+    const chosenText = q.options[selectedOrigIdx] || '';
+    this.#finalizeAnswer({
+      isCorrect,
+      selectedOrigIdx,
+      chosenText,
+      spellCorrect: false
+    });
+  }
+
+  #finalizeAnswer({ isCorrect, selectedOrigIdx, chosenText, spellCorrect }) {
+    if (this.answeredCurrent) return;
     this.answeredCurrent = true;
     const q = this.#currentQuestion();
     if (!q) return;
 
-    const isCorrect = selectedOrigIdx === q.answer;
     const correctText = q.options[q.answer];
-    const chosenText = q.options[selectedOrigIdx] || '';
-
     document.getElementById('question-text').textContent = this.#fillBlanks(q.prompt, correctText);
 
     const buttons = document.getElementById('options-grid').querySelectorAll('button');
@@ -379,13 +533,15 @@ export class QuizModal {
       earnedBells,
       earnedStars,
       clearedMistake,
+      recoveryProgress,
       brokenCombo
     } = this.store.recordQuizAttempt({
       pack: this.pack,
       stage,
       question: q,
       chosenText,
-      isCorrect
+      isCorrect,
+      spellCorrect
     });
 
     this.#syncComboBadge();
@@ -402,8 +558,13 @@ export class QuizModal {
       : (q.explanationEn || q.explanationZh);
 
     const oralBtn = document.getElementById('btn-play-oral-model');
+    const oralCoachBox = document.getElementById('oral-coach-box');
     if (q.oralModelAnswer) {
       oralBtn.classList.remove('hidden');
+      if (oralCoachBox && oralCoachBox.classList.contains('hidden')) {
+        this.#prepareOralCoach(q);
+        oralCoachBox.classList.remove('hidden');
+      }
     } else {
       oralBtn.classList.add('hidden');
     }
@@ -414,8 +575,12 @@ export class QuizModal {
       feedbackIcon.textContent = comboStreak >= 5 ? '⚡' : (comboStreak >= 3 ? '🔥' : '🎉');
       feedbackTitle.className = 'feedback-box__title feedback-box__title--ok';
       const prefix = comboStreak >= 3 ? `🔥 ${comboStreak} 連擊 (${multiplierLabel})！` : '答啱啦！';
-      const clearMsg = clearedMistake ? '（✨ 錯題清零額外送 +1 🍖寵物零食！）' : '';
-      feedbackTitle.textContent = `${prefix}獲得 +${earnedBells} 💰、+${earnedStars} 🌟星幣 及工具補給！${clearMsg}`;
+      const spellNote = spellCorrect ? '（⌨️ 拼寫挑戰額外 +1🌟！）' : '';
+      let recoveryNote = '';
+      if (clearedMistake) recoveryNote = '（✨ 連續答對 2/2 錯題清零，額外送 +1 🍖零食！）';
+      else if (recoveryProgress) recoveryNote = `（🔁 錯題康復 ${recoveryProgress}：下次再答對即完全清零！）`;
+
+      feedbackTitle.textContent = `${prefix}獲得 +${earnedBells} 💰、+${earnedStars} 🌟星幣 及工具補給！${spellNote}${recoveryNote}`;
       if (unlockedFurniture) {
         this.onToast(unlockedFurniture.icon, `解鎖新 3D 家具【${unlockedFurniture.name}】！可返屋企擺設！`);
       }
@@ -424,9 +589,220 @@ export class QuizModal {
       feedbackIcon.textContent = '💡';
       feedbackTitle.className = 'feedback-box__title feedback-box__title--err';
       const breakNote = brokenCombo >= 2 ? `（🔥 ${brokenCombo} 連擊中斷，唔緊要，睇清解析再衝過！）` : '';
-      feedbackTitle.textContent = `已記錄至「📓 學習日記・錯題時間軸」${breakNote}｜正解為 "${correctText}"：`;
+      feedbackTitle.textContent = `已記錄至「📓 學習日記・錯題時間軸（須連對 2 次清零）」${breakNote}｜正解為 "${correctText}"：`;
     }
 
     this.onStageUpdated?.({ isCorrect, unlockedFurniture, comboStreak });
+  }
+
+  #cleanupOralCoach() {
+    if (this.oralState.timerId) {
+      clearInterval(this.oralState.timerId);
+      this.oralState.timerId = null;
+    }
+    if (this.oralState.mediaRecorder && this.oralState.mediaRecorder.state !== 'inactive') {
+      try {
+        this.oralState.mediaRecorder.stop();
+      } catch (e) {}
+    }
+    if (this.oralState.mediaStream) {
+      this.oralState.mediaStream.getTracks().forEach((t) => t.stop());
+      this.oralState.mediaStream = null;
+    }
+    if (this.oralState.audioEl) {
+      try {
+        this.oralState.audioEl.pause();
+      } catch (e) {}
+      this.oralState.audioEl = null;
+    }
+    if (this.oralState.audioUrl) {
+      URL.revokeObjectURL(this.oralState.audioUrl);
+      this.oralState.audioUrl = null;
+    }
+    this.oralState.mediaRecorder = null;
+    this.oralState.chunks = [];
+    this.oralState.isRecording = false;
+    this.oralState.hasCompletedPractice = false;
+    this.oralState.remainingSec = 45;
+  }
+
+  #prepareOralCoach(q) {
+    this.#cleanupOralCoach();
+    const timerEl = document.getElementById('oral-timer-label');
+    const statusEl = document.getElementById('oral-coach-status');
+    const recBtn = document.getElementById('btn-oral-record');
+    const stopBtn = document.getElementById('btn-oral-stop');
+    const playBtn = document.getElementById('btn-oral-playback');
+    const claimBtn = document.getElementById('btn-oral-claim');
+
+    const todayStr = getHKTDateString();
+    const todayData = this.store.state.journal?.days?.[todayStr];
+    const alreadyClaimed = Boolean(todayData && Array.isArray(todayData.oralBonusIds) && todayData.oralBonusIds.includes(q.id));
+
+    if (timerEl) timerEl.textContent = '⏱️ 45s';
+    if (statusEl) {
+      statusEl.textContent = q.questionMode === 'ORAL_READ'
+        ? '請先按「開始 45 秒錄音」配合 // 停頓朗讀上方英文段落，或先完成選項！'
+        : '按下開始 45 秒口試錄音，重播自評完成後可領取獎勵！';
+    }
+    if (recBtn) {
+      recBtn.disabled = false;
+      recBtn.textContent = '🎙️ 開始 45 秒錄音';
+    }
+    if (stopBtn) stopBtn.disabled = true;
+    if (playBtn) playBtn.disabled = true;
+    if (claimBtn) {
+      claimBtn.disabled = alreadyClaimed || !this.oralState.hasCompletedPractice;
+      claimBtn.textContent = alreadyClaimed ? '✅ 今日已領獎勵' : '🌟 領取 +2🌟 / +80💰';
+    }
+    document.querySelectorAll('[data-oral-check]').forEach((b) => b.classList.remove('is-active'));
+  }
+
+  async #startOralRecording() {
+    if (this.oralState.isRecording) return;
+    const q = this.#currentQuestion();
+    if (!q) return;
+
+    this.audio.stopSpeech();
+    if (this.oralState.audioEl) {
+      try { this.oralState.audioEl.pause(); } catch (e) {}
+      this.oralState.audioEl = null;
+    }
+    if (this.oralState.audioUrl) {
+      URL.revokeObjectURL(this.oralState.audioUrl);
+      this.oralState.audioUrl = null;
+    }
+
+    this.oralState.isRecording = true;
+    this.oralState.chunks = [];
+    this.oralState.remainingSec = 45;
+
+    const timerEl = document.getElementById('oral-timer-label');
+    const statusEl = document.getElementById('oral-coach-status');
+    const recBtn = document.getElementById('btn-oral-record');
+    const stopBtn = document.getElementById('btn-oral-stop');
+    const playBtn = document.getElementById('btn-oral-playback');
+    if (recBtn) recBtn.disabled = true;
+    if (stopBtn) stopBtn.disabled = false;
+    if (playBtn) playBtn.disabled = true;
+    if (timerEl) timerEl.textContent = '🔴 45s';
+
+    this.oralState.timerId = setInterval(() => {
+      this.oralState.remainingSec -= 1;
+      if (timerEl) timerEl.textContent = `🔴 ${Math.max(0, this.oralState.remainingSec)}s`;
+      if (this.oralState.remainingSec <= 0) {
+        this.#stopOralRecording(true);
+      }
+    }, 1000);
+
+    try {
+      if (navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined') {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!this.oralState.isRecording) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        this.oralState.mediaStream = stream;
+        const preferredTypes = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+        const mimeType = preferredTypes.find((t) => typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(t));
+        const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        this.oralState.mediaRecorder = recorder;
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) this.oralState.chunks.push(ev.data);
+        };
+        recorder.onstop = () => {
+          if (this.oralState.chunks.length > 0) {
+            const blob = new Blob(this.oralState.chunks, { type: recorder.mimeType || 'audio/webm' });
+            this.oralState.audioUrl = URL.createObjectURL(blob);
+            this.oralState.audioEl = new Audio(this.oralState.audioUrl);
+            if (playBtn) playBtn.disabled = false;
+          }
+        };
+        recorder.start();
+        if (statusEl) statusEl.textContent = '🔴 錄音進行中… 留意語速、// 停頓同清晰尾音！';
+      } else if (statusEl) {
+        statusEl.textContent = '⏱️ 計時練習模式（瀏覽器無錄音權限）：請大聲朗讀！完成後可領獎勵。';
+      }
+    } catch (e) {
+      if (statusEl) {
+        statusEl.textContent = '⏱️ 無咪高峰／計時練習模式：請配合 // 停頓大聲朗讀 45 秒，完成後按「完成練習」！';
+      }
+    }
+  }
+
+  #stopOralRecording(completed = true) {
+    if (this.oralState.timerId) {
+      clearInterval(this.oralState.timerId);
+      this.oralState.timerId = null;
+    }
+    this.oralState.isRecording = false;
+    if (this.oralState.mediaRecorder && this.oralState.mediaRecorder.state !== 'inactive') {
+      try { this.oralState.mediaRecorder.stop(); } catch (e) {}
+    }
+    if (this.oralState.mediaStream) {
+      this.oralState.mediaStream.getTracks().forEach((t) => t.stop());
+      this.oralState.mediaStream = null;
+    }
+
+    const q = this.#currentQuestion();
+    const timerEl = document.getElementById('oral-timer-label');
+    const statusEl = document.getElementById('oral-coach-status');
+    const recBtn = document.getElementById('btn-oral-record');
+    const stopBtn = document.getElementById('btn-oral-stop');
+    const claimBtn = document.getElementById('btn-oral-claim');
+
+    if (completed) {
+      this.oralState.hasCompletedPractice = true;
+    }
+    if (timerEl) timerEl.textContent = '✅ 已完成';
+    if (statusEl) {
+      statusEl.textContent = this.oralState.audioUrl || this.oralState.chunks.length > 0
+        ? '✅ 錄音完成！可撳「重播自己把聲」自我檢視並領取獎勵！'
+        : '✅ 計時練習完成！勾選下方自評項目並領取獎勵！';
+    }
+    if (recBtn) {
+      recBtn.disabled = false;
+      recBtn.textContent = '🔄 重新練習 45 秒';
+    }
+    if (stopBtn) stopBtn.disabled = true;
+
+    const todayStr = getHKTDateString();
+    const todayData = this.store.state.journal?.days?.[todayStr];
+    const alreadyClaimed = Boolean(q && todayData && Array.isArray(todayData.oralBonusIds) && todayData.oralBonusIds.includes(q.id));
+    if (claimBtn) {
+      claimBtn.disabled = !completed || alreadyClaimed;
+      claimBtn.textContent = alreadyClaimed ? '✅ 今日已領獎勵' : '🌟 領取 +2🌟 / +80💰';
+    }
+  }
+
+  #playbackOralRecording() {
+    if (!this.oralState.audioEl) return;
+    this.audio.stopSpeech();
+    this.oralState.audioEl.currentTime = 0;
+    this.oralState.audioEl.play().catch(() => {
+      this.onToast('🔇', '瀏覽器暫時無法重播該音訊檔');
+    });
+  }
+
+  #claimOralBonus() {
+    const q = this.#currentQuestion();
+    if (!q || !this.oralState.hasCompletedPractice) return;
+    const res = this.store.claimOralCoachBonus(q.id);
+    const claimBtn = document.getElementById('btn-oral-claim');
+    if (res.granted) {
+      this.audio.playCombo(3);
+      if (claimBtn) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = '✅ 今日已領獎勵';
+      }
+      this.onToast('🎙️', `完成 45 秒英語口試練習！獲得 +${res.earnedStars} 🌟星幣、+${res.earnedBells} 💰`);
+      this.onStageUpdated?.({ isCorrect: true, oralBonus: true, comboStreak: this.store.getTown().comboStreak });
+    } else {
+      if (claimBtn) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = '✅ 今日已領獎勵';
+      }
+      this.onToast('ℹ️', '此題今日已領取過口試獎勵，明日可再練習領賞！');
+    }
   }
 }

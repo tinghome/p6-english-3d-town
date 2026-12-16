@@ -1,5 +1,5 @@
-const MANIFEST_CACHE_KEY = 'p6_eng_town_manifest_v1';
-const PACK_CACHE_PREFIX = 'p6_eng_town_pack_v1_';
+const MANIFEST_CACHE_KEY = 'p6_eng_town_manifest_v1_2';
+const PACK_CACHE_PREFIX = 'p6_eng_town_pack_v1_2_';
 
 export class PackLoader {
   constructor(manifestUrl = './data/packs/manifest.json') {
@@ -84,6 +84,8 @@ export class PackLoader {
       if (typeof q.answer !== 'number' || q.answer < 0 || q.answer >= 4) {
         throw new Error(`題目 ${q.id} answer 索引無效`);
       }
+      const mode = typeof q.questionMode === 'string' ? q.questionMode.trim().toUpperCase() : 'MC';
+      q.questionMode = ['MC', 'SPELL', 'ORAL_READ'].includes(mode) ? mode : 'MC';
     }
   }
 
