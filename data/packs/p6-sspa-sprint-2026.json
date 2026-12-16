@@ -5,11 +5,26 @@
   "badge": "P.6 SSPA",
   "description": "緊貼小六呈分試高頻考點與錯題盲點清零：複合詞、詞性轉換、WB 介詞、So far 跨子句、感官／使役動詞、where vs which 及《A Christmas Carol》P.4–35。",
   "partFilters": [
-    { "id": "ALL", "label": "📚 全卷特訓" },
-    { "id": "LISTENING", "label": "🎧 Part A 聆聽電台" },
-    { "id": "GRAMMAR", "label": "✏️ Part B–E 詞彙與文法" },
-    { "id": "WRITING", "label": "🔍 Part F–I 改錯與句型" },
-    { "id": "READING", "label": "📖 Part J–L 讀本與長答" }
+    {
+      "id": "ALL",
+      "label": "📚 全卷特訓"
+    },
+    {
+      "id": "LISTENING",
+      "label": "🎧 Part A 聆聽電台"
+    },
+    {
+      "id": "GRAMMAR",
+      "label": "✏️ Part B–E 詞彙與文法"
+    },
+    {
+      "id": "WRITING",
+      "label": "🔍 Part F–I 改錯與句型"
+    },
+    {
+      "id": "READING",
+      "label": "📖 Part J–L 讀本與長答"
+    }
   ],
   "stages": [
     {
@@ -244,12 +259,17 @@
       "partGroup": "GRAMMAR",
       "partBadge": "Part B • Compound",
       "category": "Compound Nouns (複合名詞)",
-      "contextPassage": "📦 Word Box: [ fund-raising fair | temporary shelters | ingredients | wildlife | window screens ]",
       "prompt": "Our school is organizing a charity ________ next Saturday to collect money for stray animals.",
-      "options": ["fund-raising fair", "fund fair", "funding fair", "fairly fund-raising"],
+      "options": [
+        "fund-raising fair",
+        "fund fair",
+        "funding fair",
+        "fairly fund-raising"
+      ],
       "answer": 0,
       "explanationZh": "「籌款義賣會」的完整標準複合名詞是 fund-raising fair，不可省略中間的 -raising 寫成 fund fair。",
-      "explanationEn": "The standard compound noun for a charity bazaar is 'fund-raising fair'; omitting '-raising' makes it incomplete."
+      "explanationEn": "The standard compound noun for a charity bazaar is 'fund-raising fair'; omitting '-raising' makes it incomplete.",
+      "contextPassage": "📦 Word Box: [ fund-raising fair | temporary shelters | ingredients | wildlife | window screens ]"
     },
     {
       "id": "SSPA_S1_02",
@@ -257,12 +277,17 @@
       "partGroup": "GRAMMAR",
       "partBadge": "Part B • Compound",
       "category": "Single-Word Compound & Article 'a'",
-      "contextPassage": "📰 Diary Note: Last month, Maya visited a nature reserve in Australia.",
       "prompt": "She loved the famous ________ park and even took a photo with a cute ________.",
-      "options": ["wildlife ... koala", "wild life ... koalas", "wildlife ... koalas", "wild-life ... koala"],
+      "options": [
+        "wildlife ... koala",
+        "wild life ... koalas",
+        "wildlife ... koalas",
+        "wild-life ... koala"
+      ],
       "answer": 0,
       "explanationZh": "wildlife（野生動物）必須連寫成單一複合詞（不可拆成 wild life）；第二格前面有不定冠詞 a，即使前文曾提複數動物，此處仍必須填單數 koala。",
-      "explanationEn": "'Wildlife' is a single closed compound word. Because the second blank is preceded by 'a', it requires the singular noun 'koala'."
+      "explanationEn": "Wildlife' is a single closed compound word. Because the second blank is preceded by 'a', it requires the singular noun 'koala'.",
+      "contextPassage": "📰 Diary Note: Last month, Maya visited a nature reserve in Australia."
     },
     {
       "id": "SSPA_S1_03",
@@ -271,10 +296,15 @@
       "partBadge": "Part B • Noun Slot",
       "category": "Noun Modifiers (名詞槽位)",
       "prompt": "To prevent mosquitoes from entering the cabin at night, volunteers installed mosquito nets and window ________.",
-      "options": ["screens", "quickly", "screened", "screening"],
+      "options": [
+        "screens",
+        "quickly",
+        "screened",
+        "screening"
+      ],
       "answer": 0,
       "explanationZh": "名詞 window（窗）在此修飾後面的名詞並與 mosquito nets 並列，必須填複數名詞 screens（窗紗），切勿誤填副詞或動詞。",
-      "explanationEn": "'Window' acts as a noun adjunct here, parallel to 'mosquito nets', so a plural noun ('screens') is required."
+      "explanationEn": "Window' acts as a noun adjunct here, parallel to 'mosquito nets', so a plural noun ('screens') is required."
     },
     {
       "id": "SSPA_S1_04",
@@ -283,10 +313,15 @@
       "partBadge": "Part G • Open Cloze",
       "category": "Phrasal Verbs (動賓搭配)",
       "prompt": "Thick smoke poured out of the bakery kitchen, so the brave firemen rushed in to put ________ the fire at once.",
-      "options": ["out", "off", "away", "up"],
+      "options": [
+        "out",
+        "off",
+        "away",
+        "up"
+      ],
       "answer": 0,
       "explanationZh": "put out = 撲滅（火警）；put off = 推遲／延期；put away = 收拾放好；put up = 張貼／搭建。",
-      "explanationEn": "'Put out' means to extinguish a fire. 'Put off' means to postpone, and 'put away' means to tidy up."
+      "explanationEn": "Put out' means to extinguish a fire. 'Put off' means to postpone, and 'put away' means to tidy up."
     },
     {
       "id": "SSPA_S1_05",
@@ -294,12 +329,17 @@
       "partGroup": "GRAMMAR",
       "partBadge": "Part B • Vocab",
       "category": "Unit 1–4 Core Vocabulary",
-      "contextPassage": "📦 Word Box: [ panic | evacuated | ingredients | nutritious | stretcher ]",
       "prompt": "Before baking the herbal biscuits, Chef Barnaby measured all the fresh ________; meanwhile, the calm rescuers told the residents not to ________.",
-      "options": ["ingredients ... panic", "nutritious ... stretcher", "ingredients ... evacuated", "stretcher ... panic"],
+      "options": [
+        "ingredients ... panic",
+        "nutritious ... stretcher",
+        "ingredients ... evacuated",
+        "stretcher ... panic"
+      ],
       "answer": 0,
       "explanationZh": "fresh 後接複數名詞 ingredients（食材）；not to 後接原形動詞 panic（驚慌失措）。",
-      "explanationEn": "'Fresh' modifies the plural noun 'ingredients', and 'not to' takes the bare infinitive verb 'panic'."
+      "explanationEn": "Fresh' modifies the plural noun 'ingredients', and 'not to' takes the bare infinitive verb 'panic'.",
+      "contextPassage": "📦 Word Box: [ panic | evacuated | ingredients | nutritious | stretcher ]"
     },
     {
       "id": "SSPA_S2_01",
@@ -308,7 +348,12 @@
       "partBadge": "Part D • Word Forms",
       "category": "Adverb Spelling (-le → -ly)",
       "prompt": "[Word Formation: comfort] After the rescue, the tired puppy sat ________ on the warm cushion in the clinic.",
-      "options": ["comfortably", "comfortablely", "comfortable", "comforting"],
+      "options": [
+        "comfortably",
+        "comfortablely",
+        "comfortable",
+        "comforting"
+      ],
       "answer": 0,
       "explanationZh": "動詞 sat 後須用副詞修飾；comfortable 屬 -le 結尾形容詞，變副詞必須去 e 加 y 變成 comfortably，不可保留 e 寫成 comfortablely！",
       "explanationEn": "Adjectives ending in '-le' drop the 'e' and add '-y' to form adverbs: comfortable -> comfortably."
@@ -320,7 +365,12 @@
       "partBadge": "Part D • Word Forms",
       "category": "Linking Verbs + Adjective",
       "prompt": "[Word Formation: success] After months of hard work, the community charity shop finally became ________ and stayed ________.",
-      "options": ["successful ... cheerful", "successed ... cheerfully", "success ... cheerful", "successfully ... cheer"],
+      "options": [
+        "successful ... cheerful",
+        "successed ... cheerfully",
+        "success ... cheerful",
+        "successfully ... cheer"
+      ],
       "answer": 0,
       "explanationZh": "連綴動詞 become / became、stay、look、feel 後面必須接形容詞！故 became 後接 successful（不可自創 successed），stayed 後接 cheerful（不可填副詞 cheerfully）。",
       "explanationEn": "Linking verbs such as 'become' and 'stay' must be followed by adjectives ('successful', 'cheerful'), not adverbs or invented verbs."
@@ -332,7 +382,12 @@
       "partBadge": "Part D • Word Forms",
       "category": "Abstract Noun & Subject Agreement",
       "prompt": "[Word Formation: brave / encourage] Our teachers always ________ us and praise the students' extraordinary ________.",
-      "options": ["encourage ... bravery", "encourages ... bravy", "courage ... bravery", "encourage ... braver"],
+      "options": [
+        "encourage ... bravery",
+        "encourages ... bravy",
+        "courage ... bravery",
+        "encourage ... braver"
+      ],
       "answer": 0,
       "explanationZh": "主語 Our teachers 為複數，動詞用原形 encourage（不可受習慣影響多加 -s）；形容詞 extraordinary 後接名詞 bravery（注意拼寫有 er，不可漏拼寫成 bravy）。",
       "explanationEn": "Plural subject 'Our teachers' takes the base verb 'encourage'. After 'extraordinary', the noun 'bravery' (with 'er') is needed."
@@ -344,10 +399,15 @@
       "partBadge": "Part D • Word Forms",
       "category": "Uncountable Noun Trap",
       "prompt": "[Word Formation: inform] Prof. Hoot collected a great deal of useful ________ about migratory birds.",
-      "options": ["information", "informations", "informative", "informing"],
+      "options": [
+        "information",
+        "informations",
+        "informative",
+        "informing"
+      ],
       "answer": 0,
       "explanationZh": "information、advice、furniture、damage、rubbish 均為不可數名詞，即使前面有 a great deal of / a lot of 亦絕對不可加 -s。",
-      "explanationEn": "'Information' is an uncountable noun and never takes a plural '-s', even after 'a great deal of'."
+      "explanationEn": "Information' is an uncountable noun and never takes a plural '-s', even after 'a great deal of'."
     },
     {
       "id": "SSPA_S2_05",
@@ -356,7 +416,12 @@
       "partBadge": "Part E • Prepositions",
       "category": "WB High-Risk Prepositions",
       "prompt": "The seaside carnival is very popular ________ families, and all the children are excited ________ the harbour cruise.",
-      "options": ["with ... about", "for ... with", "to ... of", "with ... in"],
+      "options": [
+        "with ... about",
+        "for ... with",
+        "to ... of",
+        "with ... in"
+      ],
       "answer": 0,
       "explanationZh": "固定搭配：be popular with...（受……歡迎，不用 for）；be excited about...（對……感到興奮，不用 with）。",
       "explanationEn": "Fixed collocations: 'popular with' (liked by) and 'excited about' (eager for)."
@@ -368,7 +433,12 @@
       "partBadge": "Part E • Prepositions",
       "category": "Means, Purpose & Collocations",
       "prompt": "Leo carved the wooden lantern ________ a small knife, and his sister painted every flower ________ hand—not ________ purpose!",
-      "options": ["with ... by ... on", "by ... with ... in", "with ... in ... on", "use ... by ... for"],
+      "options": [
+        "with ... by ... on",
+        "by ... with ... in",
+        "with ... in ... on",
+        "use ... by ... for"
+      ],
       "answer": 0,
       "explanationZh": "實體工具用 with（with a small knife）；純手工固定片語用 by hand；「故意」必用 on purpose（不可直譯為 in purpose）。",
       "explanationEn": "Use 'with' for physical tools ('with a knife'), 'by hand' for handmade work, and 'on purpose' for intentional actions."
@@ -378,12 +448,17 @@
       "stageId": "S3",
       "partGroup": "GRAMMAR",
       "partBadge": "Part C • Tenses",
-      "category": "'So far' Umbrella Across 'and'",
+      "category": "So far' Umbrella Across 'and'",
       "prompt": "So far, Mr Lee has repaired twenty antique clocks, and his tiny workshop ________ famous across the whole town.",
-      "options": ["has become", "became", "becomes", "is becoming"],
+      "options": [
+        "has become",
+        "became",
+        "becomes",
+        "is becoming"
+      ],
       "answer": 0,
       "explanationZh": "句首的 So far 像一把大傘遮住 and 前後兩個子句，所以 and 後面一樣要用現在完成式；加上 become – became – become 頭尾同形，故必填 has become，切勿退回過去式 became！",
-      "explanationEn": "'So far' governs both clauses linked by 'and', requiring Present Perfect ('has become', since become-became-become)."
+      "explanationEn": "So far' governs both clauses linked by 'and', requiring Present Perfect ('has become', since become-became-become)."
     },
     {
       "id": "SSPA_S3_02",
@@ -392,7 +467,12 @@
       "partBadge": "Part C • Bare Inf.",
       "category": "Causative Verb 'make'",
       "prompt": "The strict chef made all his apprentices ________ clean aprons and his jokes made every child ________ loudly.",
-      "options": ["wear ... laugh", "to wear ... laughed", "wearing ... laugh", "wear ... to laugh"],
+      "options": [
+        "wear ... laugh",
+        "to wear ... laughed",
+        "wearing ... laugh",
+        "wear ... to laugh"
+      ],
       "answer": 0,
       "explanationZh": "使役動詞 made / let + 受詞（人）後面必須接原形動詞（bare infinitive）！即使前面是過去式 made，後面也不可加 to 或加 -ed。",
       "explanationEn": "Causative 'make + object' always takes the bare infinitive without 'to' or '-ed': 'made ... wear' and 'made ... laugh'."
@@ -404,7 +484,12 @@
       "partBadge": "Part C • Perception",
       "category": "Verbs of Perception (感官動詞)",
       "prompt": "While cleaning the clock, Mr Lee saw a tiny screw ________ onto the wooden floor and heard a bird ________ outside.",
-      "options": ["drop ... sing", "dropped ... sang", "to drop ... singing", "dropped ... to sing"],
+      "options": [
+        "drop ... sing",
+        "dropped ... sang",
+        "to drop ... singing",
+        "dropped ... to sing"
+      ],
       "answer": 0,
       "explanationZh": "感官動詞 see / hear / watch + 受詞後描述完整動作，考綱標準答案必須用原形動詞 drop 與 sing（嚴禁受前面 saw/heard 影響而加上 -ed 或 to）。",
       "explanationEn": "Perception verbs ('see', 'hear') followed by an object take the bare infinitive ('drop', 'sing') for a complete action."
@@ -414,12 +499,17 @@
       "stageId": "S3",
       "partGroup": "GRAMMAR",
       "partBadge": "Part C • Verb Patterns",
-      "category": "'try hard to' & 'enjoy + V-ing'",
+      "category": "try hard to' & 'enjoy + V-ing'",
       "prompt": "The young inventor tried hard ________ a solar lantern because she enjoyed ________ science workshops.",
-      "options": ["to build ... attending", "building ... attended", "to build ... to attend", "build ... attending"],
+      "options": [
+        "to build ... attending",
+        "building ... attended",
+        "to build ... to attend",
+        "build ... attending"
+      ],
       "answer": 0,
       "explanationZh": "try hard 後固定接不定詞 to build；而 enjoy 後面永遠只可接動名詞 V-ing（attending），不可接過去式或 to-infinitive。",
-      "explanationEn": "'Try hard' takes a to-infinitive ('to build'), whereas 'enjoy' must be followed by a gerund ('attending')."
+      "explanationEn": "Try hard' takes a to-infinitive ('to build'), whereas 'enjoy' must be followed by a gerund ('attending')."
     },
     {
       "id": "SSPA_S3_05",
@@ -428,7 +518,12 @@
       "partBadge": "Part C • Irregular Verbs",
       "category": "lie–lay–lain & shake–shook–shaken",
       "prompt": "Yesterday morning, the earth ________ suddenly, and the frightened puppy ________ down quietly under the bench.",
-      "options": ["shook ... lay", "shaked ... lied", "shoke ... lain", "shook ... laid"],
+      "options": [
+        "shook ... lay",
+        "shaked ... lied",
+        "shoke ... lain",
+        "shook ... laid"
+      ],
       "answer": 0,
       "explanationZh": "shake 的過去式是 shook（不是 shaked 或 shoke）；「躺下」三態是 lie – lay – lain，昨日過去式必用 lay（說謊才是 lied，放置物件才是 laid）。",
       "explanationEn": "The past simple of 'shake' is 'shook', and the past simple of 'lie' (recline) is 'lay' (lie-lay-lain)."
@@ -440,7 +535,12 @@
       "partBadge": "Part C • Suffix Check",
       "category": "Verb Endings (-ed / -ing)",
       "prompt": "Look! The rescue team has ________ a safe bridge and they are still ________ for the missing hikers.",
-      "options": ["created ... searching", "create ... search", "creating ... searched", "created ... search"],
+      "options": [
+        "created ... searching",
+        "create ... search",
+        "creating ... searched",
+        "created ... search"
+      ],
       "answer": 0,
       "explanationZh": "「有頭必有尾」檢查法：見到 has 必查動詞字尾有無過去分詞（created）；見到 are 必查字尾有無現在分詞（searching）。",
       "explanationEn": "Present Perfect 'has' requires the past participle 'created', and Present Continuous 'are' requires 'searching'."
@@ -451,12 +551,17 @@
       "partGroup": "WRITING",
       "partBadge": "Part F • Proofreading",
       "category": "Uncountable Nouns",
-      "contextPassage": "🔍 Line 1: The severe typhoon caused so many damage to the wooden pier last night.",
       "prompt": "[Proofreading] Identify the ONE wrong word in Line 1 and choose the correct fix:",
-      "options": ["many ➔ much", "damage ➔ damages", "caused ➔ causes", "to ➔ for"],
+      "options": [
+        "many ➔ much",
+        "damage ➔ damages",
+        "caused ➔ causes",
+        "to ➔ for"
+      ],
       "answer": 0,
       "explanationZh": "damage 是不可數名詞，必須將 so many 改為 so much，且 damage 絕不可加 -s。",
-      "explanationEn": "'Damage' is uncountable, so 'many' must be corrected to 'much'."
+      "explanationEn": "Damage' is uncountable, so 'many' must be corrected to 'much'.",
+      "contextPassage": "🔍 Line 1: The severe typhoon caused so many damage to the wooden pier last night."
     },
     {
       "id": "SSPA_S4_02",
@@ -464,12 +569,17 @@
       "partGroup": "WRITING",
       "partBadge": "Part F • Proofreading",
       "category": "Preposition 'to' + Gerund",
-      "contextPassage": "🔍 Line 4: All the pupils are looking forward to join the Eco-Garden Day next Friday.",
       "prompt": "[Proofreading] Identify the ONE wrong word in Line 4 and choose the correct fix:",
-      "options": ["join ➔ joining", "to ➔ for", "are ➔ were", "looking ➔ look"],
+      "options": [
+        "join ➔ joining",
+        "to ➔ for",
+        "are ➔ were",
+        "looking ➔ look"
+      ],
       "answer": 0,
       "explanationZh": "look forward to 的 to 是介詞，後面動詞必須改為動名詞 joining。",
-      "explanationEn": "In 'look forward to', 'to' is a preposition, so the verb must be a gerund ('joining')."
+      "explanationEn": "In 'look forward to', 'to' is a preposition, so the verb must be a gerund ('joining').",
+      "contextPassage": "🔍 Line 4: All the pupils are looking forward to join the Eco-Garden Day next Friday."
     },
     {
       "id": "SSPA_S4_03",
@@ -477,12 +587,17 @@
       "partGroup": "WRITING",
       "partBadge": "Part F • Proofreading",
       "category": "Modal 'would' + Parallel Base Verbs",
-      "contextPassage": "🔍 Line 6: If I were the park ranger, I would follow the rules and not to leave any rubbish behind.",
       "prompt": "[Proofreading] Identify the ONE error in Line 6 and choose the correct fix:",
-      "options": ["delete 'to' (not leave)", "follow ➔ followed", "were ➔ am", "rubbish ➔ rubbishes"],
+      "options": [
+        "delete 'to' (not leave)",
+        "follow ➔ followed",
+        "were ➔ am",
+        "rubbish ➔ rubbishes"
+      ],
       "answer": 0,
       "explanationZh": "情態助動詞 would 後面兩個並列動詞（follow ... and not leave）一律用原形，中間絕對不可加 to（not to leave 錯，須刪去 to）。",
-      "explanationEn": "Parallel verbs governed by the modal 'would' must stay in base form; 'to' before 'leave' must be deleted."
+      "explanationEn": "Parallel verbs governed by the modal 'would' must stay in base form; 'to' before 'leave' must be deleted.",
+      "contextPassage": "🔍 Line 6: If I were the park ranger, I would follow the rules and not to leave any rubbish behind."
     },
     {
       "id": "SSPA_S4_04",
@@ -490,12 +605,17 @@
       "partGroup": "WRITING",
       "partBadge": "Part F • Proofreading",
       "category": "Object Pronoun After Preposition",
-      "contextPassage": "🔍 Line 8: My parents bought a lovely first-aid kit for my brother and I.",
       "prompt": "[Proofreading] Identify the ONE wrong word in Line 8 and choose the correct fix:",
-      "options": ["I ➔ me", "for ➔ to", "bought ➔ buy", "my ➔ mine"],
+      "options": [
+        "I ➔ me",
+        "for ➔ to",
+        "bought ➔ buy",
+        "my ➔ mine"
+      ],
       "answer": 0,
       "explanationZh": "介詞 for 後面必須使用受格代名詞 me（for my brother and me），切勿用主格 I。",
-      "explanationEn": "After the preposition 'for', use the object pronoun 'me' instead of subject pronoun 'I'."
+      "explanationEn": "After the preposition 'for', use the object pronoun 'me' instead of subject pronoun 'I'.",
+      "contextPassage": "🔍 Line 8: My parents bought a lovely first-aid kit for my brother and I."
     },
     {
       "id": "SSPA_S4_05",
@@ -503,7 +623,6 @@
       "partGroup": "WRITING",
       "partBadge": "Part F • Questions",
       "category": "Question Formation (Who vs Which)",
-      "contextPassage": "💬 Answer: The lady with long dark hair is my class teacher.",
       "prompt": "Write the correct question for the underlined identity description (The lady with long dark hair):",
       "options": [
         "Who is your class teacher?",
@@ -513,7 +632,8 @@
       ],
       "answer": 0,
       "explanationZh": "當答案是用來介紹人物身份（is my class teacher），提問人物身份的標準疑問詞必須用 Who（Who is your class teacher?），不可用 Which lady。",
-      "explanationEn": "When asking for a person's identity, use 'Who is your class teacher?' rather than 'Which lady'."
+      "explanationEn": "When asking for a person's identity, use 'Who is your class teacher?' rather than 'Which lady'.",
+      "contextPassage": "💬 Answer: The lady with long dark hair is my class teacher."
     },
     {
       "id": "SSPA_S5_01",
@@ -521,7 +641,6 @@
       "partGroup": "WRITING",
       "partBadge": "Part I • Relative Clause",
       "category": "Place Antecedent: 'which' vs 'where'",
-      "contextPassage": "✏️ Combine: Taronga Zoo is an amazing wildlife park. It is home to over four thousand animals.",
       "prompt": "Choose the grammatically correct sentence combining the two clauses:",
       "options": [
         "Taronga Zoo is an amazing wildlife park which is home to over four thousand animals.",
@@ -531,7 +650,8 @@
       ],
       "answer": 0,
       "explanationZh": "地點先行詞（wildlife park）後緊接著直接出現動詞 is（原句第二句主語為 It），代表該地點在子句作主語，必須用 which（並刪去 It），絕不可寫 where is 或 where it！",
-      "explanationEn": "Because the relative pronoun is immediately followed by the verb 'is' (replacing subject 'It'), you must use 'which', never 'where' or 'where it'."
+      "explanationEn": "Because the relative pronoun is immediately followed by the verb 'is' (replacing subject 'It'), you must use 'which', never 'where' or 'where it'.",
+      "contextPassage": "✏️ Combine: Taronga Zoo is an amazing wildlife park. It is home to over four thousand animals."
     },
     {
       "id": "SSPA_S5_02",
@@ -539,7 +659,6 @@
       "partGroup": "WRITING",
       "partBadge": "Part I • Relative Clause",
       "category": "Delete Trailing 'there' After 'where'",
-      "contextPassage": "✏️ Combine: This is the cheerful animal sanctuary. Visitors can feed baby kangaroos there.",
       "prompt": "Combine the two sentences using 'where':",
       "options": [
         "This is the cheerful animal sanctuary where visitors can feed baby kangaroos.",
@@ -549,15 +668,15 @@
       ],
       "answer": 0,
       "explanationZh": "where 本身已經包含「在那裡」的意思！寫了 where 之後，句尾原本的 there 必須 100% 刪去，不可出現 where ... there 的重複副詞錯誤。",
-      "explanationEn": "'Where' already means 'at/in that place', so the trailing adverb 'there' must be deleted when combining."
+      "explanationEn": "Where' already means 'at/in that place', so the trailing adverb 'there' must be deleted when combining.",
+      "contextPassage": "✏️ Combine: This is the cheerful animal sanctuary. Visitors can feed baby kangaroos there."
     },
     {
       "id": "SSPA_S5_03",
       "stageId": "S5",
       "partGroup": "WRITING",
       "partBadge": "Part I • Relative Clause",
-      "category": "'who' Subject-Verb Agreement",
-      "contextPassage": "✏️ Combine: Kelly is my cousin. She always goes on charity walkathons.",
+      "category": "who' Subject-Verb Agreement",
       "prompt": "Combine the two sentences using 'who':",
       "options": [
         "Kelly is my cousin who always goes on charity walkathons.",
@@ -567,7 +686,8 @@
       ],
       "answer": 0,
       "explanationZh": "先行詞 my cousin 為第三人稱單數，故 who 後面動詞必須用單數 goes，且必須刪去重覆代名詞 She。",
-      "explanationEn": "The antecedent 'my cousin' is singular, so the verb after 'who' must be 'goes', and duplicate 'She' is removed."
+      "explanationEn": "The antecedent 'my cousin' is singular, so the verb after 'who' must be 'goes', and duplicate 'She' is removed.",
+      "contextPassage": "✏️ Combine: Kelly is my cousin. She always goes on charity walkathons."
     },
     {
       "id": "SSPA_S5_04",
@@ -592,7 +712,6 @@
       "partGroup": "WRITING",
       "partBadge": "Part H • Unless",
       "category": "Unless + 3rd-Person -s Trap",
-      "contextPassage": "✏️ Rewrite: (the stray kitten / not take the herbal medicine) ➔ (it / not recover soon)",
       "prompt": "Choose the grammatically accurate sentence using 'Unless':",
       "options": [
         "Unless the stray kitten takes the herbal medicine, it will not recover soon.",
@@ -602,7 +721,8 @@
       ],
       "answer": 0,
       "explanationZh": "Unless 已包含「如果……不」的否定意義，後面須接肯定現在式動詞；主語 the stray kitten 為單數，故動詞必須加 -s（takes）。",
-      "explanationEn": "'Unless' already means 'if not', so use an affirmative present simple verb with singular '-s' ('takes')."
+      "explanationEn": "Unless' already means 'if not', so use an affirmative present simple verb with singular '-s' ('takes').",
+      "contextPassage": "✏️ Rewrite: (the stray kitten / not take the herbal medicine) ➔ (it / not recover soon)"
     },
     {
       "id": "SSPA_S6_01",
@@ -610,7 +730,6 @@
       "partGroup": "READING",
       "partBadge": "Part J • Reader",
       "category": "Reader P.20–27: Ghost of Past",
-      "contextPassage": "📖 Reader Word Box: [ long grey hair | fountain | grotesquely | extinguisher cap | grasping | fiddle ]",
       "prompt": "In *A Christmas Carol* (P.20–27), the Ghost of Christmas Past had ________ and a bright ________ of light on its head; at the end, Scrooge pressed the ________ down on it.",
       "options": [
         "long grey hair ... fountain ... extinguisher cap",
@@ -620,7 +739,8 @@
       ],
       "answer": 0,
       "explanationZh": "原著 P.20 寫明過去之靈有長灰髮（long grey hair，切忌寫 white hair！）、頭頂噴出光柱（fountain），最後 Scrooge 按下熄滅帽（extinguisher cap）把光熄滅（extinguished）。",
-      "explanationEn": "In the Real Reads edition (P.20-27), the first spirit has 'long grey hair' (not white), a 'fountain' of light, and is dimmed by the 'extinguisher cap'."
+      "explanationEn": "In the Real Reads edition (P.20-27), the first spirit has 'long grey hair' (not white), a 'fountain' of light, and is dimmed by the 'extinguisher cap'.",
+      "contextPassage": "📖 Reader Word Box: [ long grey hair | fountain | grotesquely | extinguisher cap | grasping | fiddle ]"
     },
     {
       "id": "SSPA_S6_02",
@@ -628,7 +748,6 @@
       "partGroup": "READING",
       "partBadge": "Part J • Reader",
       "category": "Reader P.28–35: Ghost of Present",
-      "contextPassage": "📖 Reader Spelling Focus: [ magnificent | enthusiastically | generous | grotesquely | torch | fur ]",
       "prompt": "The joyful giant wore a ________ green robe trimmed with white ________, held a glowing ________, and guests at Fred's party praised Christmas ________.",
       "options": [
         "magnificent ... fur ... torch ... enthusiastically",
@@ -638,7 +757,8 @@
       ],
       "answer": 0,
       "explanationZh": "現在之靈（P.28–35）穿華麗（magnificent）鑲毛皮（fur）的綠袍並舉起火炬（torch）；大家熱情地（enthusiastically，留意 en-thu 與 -ically）讚美慷慨（generous）的聖誕精神。",
-      "explanationEn": "The Ghost of Christmas Present wears a 'magnificent' fur-trimmed green robe, carries a glowing 'torch', and Fred's guests speak 'enthusiastically'."
+      "explanationEn": "The Ghost of Christmas Present wears a 'magnificent' fur-trimmed green robe, carries a glowing 'torch', and Fred's guests speak 'enthusiastically'.",
+      "contextPassage": "📖 Reader Spelling Focus: [ magnificent | enthusiastically | generous | grotesquely | torch | fur ]"
     },
     {
       "id": "SSPA_S6_03",
@@ -646,7 +766,6 @@
       "partGroup": "READING",
       "partBadge": "Part K • Dictionary",
       "category": "Polysemy & Idioms (over the moon)",
-      "contextPassage": "📰 Line 5: 'Leo was over the moon when he carefully helped Dr. Mochi dress the kitten's wound.'\n📖 Dictionary for 'dress': 1. (n.) girls' clothing | 2. (v.) put on clothes | 3. (v.) clean and bandage a wound | 4. (v.) add sauce to salad",
       "prompt": "Which dictionary meaning matches 'dress' in Line 5, and what does 'over the moon' mean?",
       "options": [
         "Meaning 3 (v.) clean and bandage a wound • extremely happy",
@@ -656,7 +775,8 @@
       ],
       "answer": 0,
       "explanationZh": "to dress the kitten's wound 為動詞（v.）包紮傷口（解釋 3）；成語 over the moon 表示極度開心興奮（delighted / extremely happy）。",
-      "explanationEn": "Here 'dress' is a verb meaning to clean and bandage a wound (entry 3), and 'over the moon' means extremely happy."
+      "explanationEn": "Here 'dress' is a verb meaning to clean and bandage a wound (entry 3), and 'over the moon' means extremely happy.",
+      "contextPassage": "📰 Line 5: 'Leo was over the moon when he carefully helped Dr. Mochi dress the kitten's wound.'\n📖 Dictionary for 'dress': 1. (n.) girls' clothing | 2. (v.) put on clothes | 3. (v.) clean and bandage a wound | 4. (v.) add sauce to salad"
     },
     {
       "id": "SSPA_S6_04",
@@ -664,7 +784,6 @@
       "partGroup": "READING",
       "partBadge": "Part L • Long Q",
       "category": "Complete Sentence: No Extra Tail!",
-      "contextPassage": "📖 Reading Passage: Before skiing, hikers and skiers should check the forecast and bring safety gear. Because of heavy fog, the rescue team could not use the helicopter.",
       "prompt": "[Complete Sentence] What advice does this article give skiers?",
       "options": [
         "Skiers should always check the weather forecast and carry safety gear.",
@@ -674,7 +793,8 @@
       ],
       "answer": 0,
       "explanationZh": "長答直述鐵律：用完整主謂句直接回答（Skiers should always...）並以句號收尾，嚴禁在句尾畫蛇添足加上 '...is the advice which this article gives skiers' 變成病句！",
-      "explanationEn": "Answer directly with a clean declarative sentence ('Skiers should always...') and do not tack on redundant relative tails."
+      "explanationEn": "Answer directly with a clean declarative sentence ('Skiers should always...') and do not tack on redundant relative tails.",
+      "contextPassage": "📖 Reading Passage: Before skiing, hikers and skiers should check the forecast and bring safety gear. Because of heavy fog, the rescue team could not use the helicopter."
     },
     {
       "id": "SSPA_S6_05",
@@ -682,7 +802,6 @@
       "partGroup": "READING",
       "partBadge": "Part L • Long Q",
       "category": "Double-Negative & Cause Traps",
-      "contextPassage": "📖 Story: On Sunday, the cable car stopped due to strong wind, so the visitors could not reach Mount Buller.",
       "prompt": "[Complete Sentence] If you were one of the visitors, why would you feel disappointed?",
       "options": [
         "If I were one of the visitors, I would feel disappointed because we could not go to Mount Buller due to the chairlift closure.",
@@ -692,7 +811,8 @@
       ],
       "answer": 0,
       "explanationZh": "虛擬條件句用 would feel，原因子句時態須與故事一致用過去式 could not；切勿寫成 'can not ... without the closure' 造成雙重否定反轉語意！",
-      "explanationEn": "Use past 'could not' to match the narrative and 'due to the chairlift closure'—avoiding 'not ... without' double-negative reversal."
+      "explanationEn": "Use past 'could not' to match the narrative and 'due to the chairlift closure'—avoiding 'not ... without' double-negative reversal.",
+      "contextPassage": "📖 Story: On Sunday, the cable car stopped due to strong wind, so the visitors could not reach Mount Buller."
     },
     {
       "id": "SSPA_S7_01",
@@ -700,7 +820,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Part A • Listening",
       "category": "Listening: BEFORE / AFTER Sequence",
-      "listeningScript": "Host: Chef Barnaby, how do we make crispy potato pancakes? Barnaby: Listen carefully! Right before grating the potatoes into strips, you must wash and peel them thoroughly. Next, squeeze out the extra water, and finally fry them in warm olive oil.",
       "prompt": "[Listen to the broadcast] What must you do FIRST according to Chef Barnaby?",
       "options": [
         "Wash and peel the potatoes thoroughly.",
@@ -710,7 +829,8 @@
       ],
       "answer": 0,
       "explanationZh": "聽到 'Right before grating the potatoes, you must wash and peel them' 時，因為 before 後面是第二步動作，實際第一步必為先清洗與削皮（wash and peel）！",
-      "explanationEn": "'Right before [Action B], you must [Action A]' means Action A (washing and peeling) happens first."
+      "explanationEn": "Right before [Action B], you must [Action A]' means Action A (washing and peeling) happens first.",
+      "listeningScript": "Host: Chef Barnaby, how do we make crispy potato pancakes? Barnaby: Listen carefully! Right before grating the potatoes into strips, you must wash and peel them thoroughly. Next, squeeze out the extra water, and finally fry them in warm olive oil."
     },
     {
       "id": "SSPA_S7_02",
@@ -718,7 +838,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Part A • Listening",
       "category": "Listening: Similes & Synonyms",
-      "listeningScript": "Reporter: How did the campers react when the heavy rainstorm hit the valley? Ranger: The volunteers quickly evacuated all the campers to the town hall for safety. Inside, after drinking warm soup, everyone felt as free as a bird and stopped worrying.",
       "prompt": "[Listen to the broadcast] Which statement correctly explains what happened?",
       "options": [
         "The campers moved to a safe shelter and felt carefree afterwards.",
@@ -728,7 +847,8 @@
       ],
       "answer": 0,
       "explanationZh": "同義替換考點：evacuated = 撤離到安全地方；明喻 as free as a bird = carefree / relaxed（無拘無束、安心放鬆），絕非按字面理解為像雀鳥飛走。",
-      "explanationEn": "'Evacuated' means moved to safety, and the simile 'as free as a bird' means carefree and relaxed—not literally flying."
+      "explanationEn": "Evacuated' means moved to safety, and the simile 'as free as a bird' means carefree and relaxed—not literally flying.",
+      "listeningScript": "Reporter: How did the campers react when the heavy rainstorm hit the valley? Ranger: The volunteers quickly evacuated all the campers to the town hall for safety. Inside, after drinking warm soup, everyone felt as free as a bird and stopped worrying."
     },
     {
       "id": "SSPA_S7_03",
@@ -736,7 +856,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Part A • Listening",
       "category": "Listening: NOT True & Schedule Details",
-      "listeningScript": "Host: Welcome to the Cooking Workshop schedule update! Students will start baking cookies at 10:00 a.m. At 11:30 a.m., everyone must tidy up and clean the kitchen. Finally, parents will arrive at 12:30 p.m. to taste the cookies.",
       "prompt": "[Listen to the broadcast] Which of the following is NOT true about the workshop?",
       "options": [
         "Parents will arrive at 11:30 a.m. to taste the cookies.",
@@ -746,7 +865,8 @@
       ],
       "answer": 0,
       "explanationZh": "審題留意 NOT true 與錄音末段細節：11:30 a.m. 是收拾清潔廚房，家長到場試食是 12:30 p.m.，切勿將兩個時間張冠李戴！",
-      "explanationEn": "Cleanup happens at 11:30 a.m., while parents arrive at 12:30 p.m. for tasting, so saying parents arrive at 11:30 a.m. is NOT true."
+      "explanationEn": "Cleanup happens at 11:30 a.m., while parents arrive at 12:30 p.m. for tasting, so saying parents arrive at 11:30 a.m. is NOT true.",
+      "listeningScript": "Host: Welcome to the Cooking Workshop schedule update! Students will start baking cookies at 10:00 a.m. At 11:30 a.m., everyone must tidy up and clean the kitchen. Finally, parents will arrive at 12:30 p.m. to taste the cookies."
     },
     {
       "id": "SSPA_S7_04",
@@ -754,7 +874,6 @@
       "partGroup": "LISTENING",
       "partBadge": "Part A • Listening",
       "category": "Listening: Year Distractors & Attitude",
-      "listeningScript": "Host: Prof. Hoot, when did you open the Island Nature Museum? Hoot: Well, I arrived on this island in 2021, and I opened the museum two years later in 2023. Yesterday, after searching in the rain for hours, I finally spotted the rare Golden Stag! What a relief! I could not believe my eyes!",
       "prompt": "[Listen to the broadcast] When did the museum open, and how did Prof. Hoot feel yesterday?",
       "options": [
         "In 2023 • thrilled and relieved",
@@ -764,7 +883,130 @@
       ],
       "answer": 0,
       "explanationZh": "先講 2021 搬來，再講 two years later in 2023 開館（避開首個年份干擾項）；從 'What a relief!' 與 'could not believe my eyes' 推斷感到興奮且鬆一口氣。",
-      "explanationEn": "2021 is a distractor (arrival year); the museum opened in 2023. 'What a relief!' and 'could not believe my eyes!' show he felt thrilled and relieved."
+      "explanationEn": "2021 is a distractor (arrival year); the museum opened in 2023. 'What a relief!' and 'could not believe my eyes!' show he felt thrilled and relieved.",
+      "listeningScript": "Host: Prof. Hoot, when did you open the Island Nature Museum? Hoot: Well, I arrived on this island in 2021, and I opened the museum two years later in 2023. Yesterday, after searching in the rain for hours, I finally spotted the rare Golden Stag! What a relief! I could not believe my eyes!"
+    },
+    {
+      "id": "SSPA_20261212_01",
+      "stageId": "S1",
+      "partGroup": "GRAMMAR",
+      "partBadge": "Part B • Compounds & Collocations",
+      "category": "Compound Nouns & Charity Vocabulary",
+      "prompt": "Last Saturday, Maya helped Chef Barnaby set up a ________ at the town plaza to raise money for stray animals, and the fire brigade showed how to ________ a campfire safely.",
+      "options": [
+        "fund-raising fair ... put out",
+        "fund fair ... put off",
+        "fund-raising fair ... put off",
+        "fund fair ... put out"
+      ],
+      "answer": 0,
+      "explanationZh": "「義賣籌款會」必寫完整複合詞 fund-raising fair（不可漏寫 -raising）；「撲滅火源」用 put out，而 put off 則解作「推遲／延期」。",
+      "explanationEn": "Fund-raising fair' is the full compound noun, and 'put out' means to extinguish a fire (whereas 'put off' means to postpone)."
+    },
+    {
+      "id": "SSPA_20261212_02",
+      "stageId": "S2",
+      "partGroup": "GRAMMAR",
+      "partBadge": "Part D • Word Forms",
+      "category": "Adverbs (-le), Uncountable Nouns & Linking Verbs",
+      "prompt": "Even after a busy morning, Leo stayed ________ and answered every tourist question ________, giving them useful ________ about the wildlife park.",
+      "options": [
+        "cheerful ... comfortably ... information",
+        "cheerfully ... comfortablely ... informations",
+        "cheerful ... comfortablely ... information",
+        "cheerfully ... comfortably ... informations"
+      ],
+      "answer": 0,
+      "explanationZh": "連綴動詞 stay 後面必接形容詞 cheerful；-le 結尾形容詞 comfortable 變副詞須去 e 加 y 寫成 comfortably（切忌 comfortablely）；information 為不可數名詞，絕不可加 -s。",
+      "explanationEn": "Linking verb 'stay' takes adjective 'cheerful'; 'comfortable' drops '-e' and adds '-y' to form 'comfortably'; 'information' is uncountable (never 'informations')."
+    },
+    {
+      "id": "SSPA_20261212_03",
+      "stageId": "S3",
+      "partGroup": "GRAMMAR",
+      "partBadge": "Part E • Tenses & Verbs",
+      "category": "So Far Across Clauses & Bare Infinitive",
+      "prompt": "So far, Dr. Mochi has planted twelve herbs in the garden, and her shop ________ famous; yesterday she even heard DJ K.K. ________ a cheerful song outside.",
+      "options": [
+        "has become ... sing",
+        "became ... to sing",
+        "has become ... sang",
+        "became ... singing"
+      ],
+      "answer": 0,
+      "explanationZh": "句首有 So far 時，and 後第二個動作同樣受現在完成式保護，become–became–become 故填 has become；感官動詞 heard + 賓語 DJ K.K. 後接原形動詞 sing（不加 to 或改過去式）。",
+      "explanationEn": "So far' governs both clauses across 'and' ('has become'), and perception verb 'heard' + object takes the bare infinitive ('sing')."
+    },
+    {
+      "id": "SSPA_20261212_04",
+      "stageId": "S4",
+      "partGroup": "WRITING",
+      "partBadge": "Part G • Proofreading",
+      "category": "Preposition \"to + V-ing\" & Proofreading",
+      "prompt": "[Proofreading] Spot the mistake in this sentence: \"Maya looks forward to hear from her pen friend soon, so she has written a long letter.\"",
+      "options": [
+        "hear -> hearing (because \"to\" in \"look forward to\" is a preposition)",
+        "looks -> look (because Maya is singular)",
+        "soon -> fastly (adverb form needed)",
+        "has written -> wrote (because \"soon\" is at the end)"
+      ],
+      "answer": 0,
+      "explanationZh": "「期待做某事」look forward to 中的 to 是介詞而非不定詞符號，後面動詞必須用動名詞 V-ing，故應將 hear 改為 hearing。",
+      "explanationEn": "In 'look forward to', 'to' is a preposition, so it must be followed by a gerund ('hearing', not 'hear').",
+      "contextPassage": "Sentence to check:\n\"Maya looks forward to hear from her pen friend soon, so she has written a long letter.\""
+    },
+    {
+      "id": "SSPA_20261212_05",
+      "stageId": "S5",
+      "partGroup": "WRITING",
+      "partBadge": "Part H • Relatives & Conditionals",
+      "category": "Relative Pronouns (where vs which) & Deleting \"there\"",
+      "prompt": "Choose the grammatically correct sentence combining: \"This is the quiet greenhouse. Prof. Hoot studies rare ferns there.\"",
+      "options": [
+        "This is the quiet greenhouse where Prof. Hoot studies rare ferns.",
+        "This is the quiet greenhouse where Prof. Hoot studies rare ferns there.",
+        "This is the quiet greenhouse which Prof. Hoot studies rare ferns.",
+        "This is the quiet greenhouse which Prof. Hoot studies rare ferns there."
+      ],
+      "answer": 0,
+      "explanationZh": "名詞 greenhouse 後有主語 Prof. Hoot 接動詞 studies，故用關係副詞 where；寫了 where 之後必須刪除原句句尾的 there，不可重複保留！",
+      "explanationEn": "Because a subject ('Prof. Hoot') follows, use 'where'—and always delete the redundant 'there' at the end."
+    },
+    {
+      "id": "SSPA_20261212_06",
+      "stageId": "S6",
+      "partGroup": "READING",
+      "partBadge": "Part J • Reader (A Christmas Carol)",
+      "category": "Character Growth & Detail Comprehension",
+      "prompt": "[A Christmas Carol] Why did Bob Cratchit still offer a toast to Mr Scrooge on Christmas Day even though Scrooge paid him poorly?",
+      "options": [
+        "Bob remained kind-hearted and grateful for his family, refusing to let bitterness ruin their joyful Christmas.",
+        "Bob expected Scrooge to double his salary the very next morning.",
+        "Bob wanted to boast about his expensive turkey to his neighbours.",
+        "Bob was afraid that Scrooge was hiding outside the window listening."
+      ],
+      "answer": 0,
+      "explanationZh": "《A Christmas Carol》情節核心：Bob Cratchit 家境清貧卻心懷感恩與仁慈，不願怨恨破壞家人團聚的溫暖，與 Scrooge 早期的冷漠貪婪形成強烈對比。",
+      "explanationEn": "Bob Cratchit remained generous and thankful for his family, refusing to let resentment spoil their Christmas spirit.",
+      "contextPassage": "Context: During the Ghost of Christmas Present visit, Scrooge watches the Cratchit family share a modest Christmas meal full of warmth, and hears Bob toast to \"Mr Scrooge, the Founder of the Feast!\""
+    },
+    {
+      "id": "SSPA_20261212_07",
+      "stageId": "S7",
+      "partGroup": "LISTENING",
+      "partBadge": "Part A • Listening",
+      "category": "Listening: BEFORE / AFTER Sequence Trap",
+      "prompt": "[Listen to the broadcast] What must students do RIGHT BEFORE entering the Town Hall reading corner?",
+      "options": [
+        "Leave their damp umbrellas in the green rack outside.",
+        "Collect a golden bookmark from Prof. Hoot.",
+        "Scan their library pass at the main desk.",
+        "Sign up for Chef Barnaby’s afternoon baking demo."
+      ],
+      "answer": 0,
+      "explanationZh": "聆聽時序陷阱：廣播提到「After scanning your library pass, and right BEFORE stepping into the reading corner, please leave any damp umbrellas in the green rack outside.」入閱讀角前最後一步（right BEFORE）是放好雨傘。",
+      "explanationEn": "Listen for 'right before stepping into the reading corner': students must leave damp umbrellas in the green rack first (after scanning their pass at the entrance).",
+      "listeningScript": "DJ K.K.: Good morning, explorers! Welcome to Town Hall Book Day. First, remember that you can sign up for Chef Barnaby’s afternoon baking demo after 2 p.m. When you arrive at the main desk, please scan your library pass. Right before stepping into the Town Hall reading corner, please leave any damp umbrellas in the green rack outside so the wooden floor stays dry. Inside the corner, Prof. Hoot will hand each reader a golden bookmark."
     }
   ],
   "oralDialogues": [
