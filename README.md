@@ -1,50 +1,39 @@
-# P6 English 3D Town
+# S1 EMI Interview 3D Town（升中英語及粵語面試實戰小鎮）
 
-小六英文呈分試與升中面試互動 3D 城鎮學習遊戲（支援 iPad Safari 與桌面瀏覽器，100% 離線資源、零外部 CDN）。
+專為小六升中自行分配學位（DP）面試而設的互動 3D 城鎮教練（支援 iPad Safari 與桌面瀏覽器，100% 本地離線資源、零外部 CDN、零個人私隱）。與筆試文法系統嚴格分流，本鎮 100% 聚焦 **Part i 英語個人朗讀與追問**、**Part ii 粵語三人小組協作討論** 及 **面試進退場禮儀與時事表達**。
 
 ## 核心特色
-- **三層獨立架構**：3D 引擎（`js/engine/`）、互動 UI 與狀態層（`js/ui/`）、純 JSON 學習資料片（`data/packs/`）完全解耦。
-- **極簡動森四季體驗 HUD**：四角懸浮極簡膠囊＋可摺合關卡／工具抽屜＋NookPhone 手機選單，釋放約 90% 視野欣賞 3D 城鎮與室內木屋。
-- **知識經濟閉環 ＋ 🔥 Combo 連擊**：答對題目累積連擊倍率（1.5x／2.0x FEVER）賺取鈴錢、🌟 扭蛋星幣與釣魚／捉蟲／澆花補給，徹底移除無條件作弊按鈕；每次入店採用「待清零錯題 ➔ 未掌握新題 ➔ 已掌握舊題」智能加權隨機抽題。
-- **廣場 3D 寵物扭蛋機 ＆ 跟班系統**：使用星幣扭蛋解鎖 6 款稀有度（R / SR / SSR）Q 版 3D 小寵物，於戶外小鎮及室內木屋平滑跟隨探索，清零錯題更可獲贈零食升級解鎖金色星冠。
-- **離線與校園網絡友善（真 PWA 離線快取）**：本地內置 Three.js r128（`vendor/three.min.js`）、原生 CSS Design Tokens（`css/tokens.css`、`css/ui.css`）、`manifest.webmanifest` 本地 App 圖示及 Network-First Service Worker（`sw.js`＋`PackLoader` `localStorage` 備援），有網即拎最新題庫、斷網或 iPad Safari「加入主畫面」亦可全螢幕離線暢玩。
-- **雙資料片即時切換**：內置 `p6-sspa-sprint-2026`（小六呈分試衝刺）與 `s1-interview-mastery`（升中英語面試與小組討論 PREP 實戰），切換後 3D 商店招牌、題庫與筆記即時更新。
-- **學習日記與錯題時間軸**：自動記錄每日答對率、最高連擊、通關紀錄、1-Tap 反思蓋章、待溫習錯題累積次數與跟讀示範句。
+- **三層解耦架構（3D 引擎零改動）**：純 Three.js r128 3D 城鎮（`js/engine/`）、啟導模式互動與語音層（`js/ui/`）、每週 JSON 訓練包（`data/weeks/`）。
+- **每週完成率儀表板 ＆ 100% 達標證書閉環**：頂部常駐每週進度條（`0/7 -> 100%`）與三大分項徽章（🇬🇧 英文個人 3 項、🇭🇰 粵語小組 3 項、🎀 禮儀 1 項），完成 100% 即自動解鎖週冠軍證書與屋內 3D 榮耀金星盃。
+- **啟導模式 UX（Teach *How* to Answer）**：
+  - 任務前先看 **30 秒啟導錦囊**（拆解考官考察重點與結構）。
+  - **Part i 英語個人面見**：130–180 字實戰朗讀短文（支援一鍵開關 `//` 斷句輔助、`en-GB` Web Speech API 語音辨識＋`MediaRecorder` 錄音重播降級方案、`-ed / -s / th` 難字點讀）＋ 3 題個人追問（預設隱藏、可展開之 3 步啟導提示卡：`立場 ➔ 真實實例 ➔ 方案得著`）。
+  - **Part ii 粵語小組討論**：互動三人圓桌（友善型 🐶、搶話型 🦁、安靜型 🐰 + `zh-HK` 粵語朗讀）針對評分關鍵痛點作 4 回合教練實訓——具體肯定、被打斷時保持微笑零嘆氣、主動邀請安靜組員（`+1 🌟`）及統合共識收尾。
+  - **任務後 3 項自評反思卡**：誠實自檢達標點後先頒發任務獎勵。
+- **家長週末對練摘要 ＆ 本機個人履歷提示**：一鍵檢視本週已練項目與週末模擬面試建議；所有個人暱稱、目標中學與風紀／機械人隊經歷提示僅儲存於本機 `LocalStorage`，永不上傳。
+- **每週日全自動 AI 更新**：透過 GitHub Actions 定時（星期日 07:00 HKT）呼叫 Gemini API 生成下一週訓練包並通過自動化字數／私隱／結構驗證後推送上線。
 
 ## 目錄結構
 
 ```text
-├── index.html                  # 主頁入口（ES Modules + PWA Meta + 本地資源）
-├── manifest.webmanifest        # iPad / 桌面加入主畫面設定（全螢幕獨立模式）
-├── sw.js                       # Network-First 離線快取 Service Worker
-├── assets/                     # 本地 PNG App 圖示（apple-touch-icon / PWA icons）
-├── vendor/three.min.js         # 本地化 Three.js r128
-├── css/
-│   ├── tokens.css              # 色系、字體與高對比語義變數
-│   └── ui.css                  # 100dvh 響應式佈局與極簡四角觸控 HUD
-├── data/packs/
-│   ├── manifest.json           # 學習資料片清單
-│   ├── p6-sspa-sprint-2026.json
-│   └── s1-interview-mastery.json
-├── tools/gas/                  # Google Sheet -> GitHub GitOps 每週題庫同步腳本與 AI Prompt
-└── js/
-    ├── app.js                  # 啟動與模組串接入口
-    ├── engine/                 # 第 1 層：純 Three.js 3D 城鎮、扭蛋機與 3D 小寵物跟班引擎
-    └── ui/                     # 第 2 層：狀態存檔、Combo、扭蛋、音效朗讀、答題卡與日記
+├── index.html                               # 主頁入口（Weekly Progress HUD + Guided Modals）
+├── sw.js                                    # Network-First 離線 PWA 快取
+├── css/                                     # 設計變數與響應式／觸控 44px+ UI
+├── vendor/three.min.js                      # 本地 Three.js r128
+├── data/weeks/
+│   ├── manifest.json                        # currentWeek 指標與週次清單
+│   └── week_01.json                         # 第 1 週完整面試訓練包
+├── js/
+│   ├── app.js                               # 模組串接入口
+│   ├── engine/                              # 3D 城鎮、室內木屋、跟班寵物與 NPC 引擎
+│   └── ui/                                  # GameStore / SpeechCoach / WeekPackLoader / InterviewMissionModal / ParentSummaryModal
+├── tools/
+│   ├── weekly_curriculum_plan.json          # 10 週進階課綱
+│   └── generate_weekly_pack.py              # 每週 AI 自動生成＋嚴格驗證腳本
+├── docs/WEEKLY_AUTOMATION_GUIDE.md          # 每週自動化 Workflow 與設定說明
+└── .github/workflows/weekly-interview-pack.yml  # 逢週日 07:00 HKT 全自動排程
 ```
 
-## 本機啟動與 GitHub Pages 部署
-
-由於瀏覽器不允許透過 `file://` 讀取 ES Modules 與 JSON 檔案，請透過 HTTP/HTTPS 伺服器開啟：
-
-```powershell
-# Windows PowerShell 啟動本機測試伺服器
-python -m http.server 8080
-```
-
-然後於瀏覽器開啟 `http://localhost:8080`。部署至 GitHub Pages 後，亦可在 iPad Safari 打開網站並使用「加入主畫面」作全螢幕練習。
-
-## 如何新增純 JSON 學習單元或接駁每週 AI 命題題池
-
-1. **自動化每週更新（推薦）**：參考 [tools/gas/WEEKLY_GEMINI_PROMPT.md](./tools/gas/WEEKLY_GEMINI_PROMPT.md) 將 [tools/gas/GitHubPoolPublisher.gs](./tools/gas/GitHubPoolPublisher.gs) 貼入私人 Google Sheet，即可由 Gemini AI 產題 ➔ Sheet 人工審題 ➔ 自動推送靜態 JSON 至本專案並更新 GitHub Pages。
-2. **手動新增資料片**：複製現有資料片（例如 `data/packs/p6-sspa-sprint-2026.json`）並命名為新檔案（如 `data/packs/p6-term2-review.json`），修改 `id`、`title`、`shortLabel`、`stages[]`、`questions[]`、`oralDialogues[]`、`bookshelfTips[]` 與 `pocketCards[]`，再於 `data/packs/manifest.json` 登記路徑即可。
+## 本機啟動與自動化設定
+1. 本機測試啟動（Windows PowerShell 5.1）：`python -m http.server 8080`，瀏覽 `http://localhost:8080/`。
+2. 啟用逢週日全自動 AI 更新：請查閱 [docs/WEEKLY_AUTOMATION_GUIDE.md](./docs/WEEKLY_AUTOMATION_GUIDE.md)。

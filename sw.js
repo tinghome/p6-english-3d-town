@@ -1,4 +1,4 @@
-const CACHE_NAME = 'p6-eng-town-v1.4';
+const CACHE_NAME = 'p6-eng-town-v2.0';
 
 const CORE_ASSETS = [
   './',
@@ -18,13 +18,13 @@ const CORE_ASSETS = [
   './js/ui/EventBus.js',
   './js/ui/GameStore.js',
   './js/ui/HudController.js',
-  './js/ui/JournalModal.js',
-  './js/ui/PackLoader.js',
-  './js/ui/QuizModal.js',
+  './js/ui/InterviewMissionModal.js',
+  './js/ui/ParentSummaryModal.js',
+  './js/ui/SpeechCoach.js',
   './js/ui/TownModals.js',
-  './data/packs/manifest.json',
-  './data/packs/p6-sspa-sprint-2026.json',
-  './data/packs/s1-interview-mastery.json',
+  './js/ui/WeekPackLoader.js',
+  './data/weeks/manifest.json',
+  './data/weeks/week_01.json',
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',
   './assets/icon-512.png',

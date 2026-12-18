@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>P6 English 3D Town — 英語小鎮互動特訓與面試實戰</title>
+  <title>S1 EMI Interview 3D Town — 升中英語及粵語面試實戰小鎮</title>
   <meta name="theme-color" content="#52b788" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -61,10 +61,9 @@
           <span>手機</span>
         </button>
 
-        <button id="btn-open-journal" type="button" class="valley-pill hud-pill--journal" aria-label="打開學習日記與錯題">
-          <span>📓</span>
-          <span>日記</span>
-          <span id="journal-mistake-count" class="badge-count">0</span>
+        <button id="btn-open-journal" type="button" class="valley-pill hud-pill--journal" aria-label="打開家長面試摘要與證書">
+          <span>👨‍👩‍👧</span>
+          <span>摘要</span>
         </button>
 
         <button id="btn-open-gacha" type="button" class="valley-pill hud-pill--stars" title="前往或打開星光小寵物扭蛋" aria-label="星光小寵物扭蛋">
@@ -86,35 +85,56 @@
           <span id="bells-count">1,200</span>
         </div>
 
-        <button id="btn-auto-guide" type="button" class="btn-3d btn-amber hud-guide-btn" title="自動帶路前往下一關">
+        <button id="btn-auto-guide" type="button" class="btn-3d btn-amber hud-guide-btn" title="自動帶路前往下一項面試任務">
           <span>🧭</span>
-          <span id="guide-btn-text">第 1 關</span>
+          <span id="guide-btn-text">Day 1</span>
         </button>
 
-        <button id="btn-toggle-stages" type="button" class="valley-pill hud-pill--stages" aria-expanded="false" aria-label="展開或收起關卡抽屜">
+        <button id="btn-toggle-stages" type="button" class="valley-pill hud-pill--stages" aria-expanded="false" aria-label="展開或收起本週 7 天面試關卡">
           <span>🗺️</span>
-          <span id="total-mastered-pill" class="badge-count badge-count--green">0/37</span>
+          <span id="total-mastered-pill" class="badge-count badge-count--green">0/7</span>
           <span id="stages-chevron">▾</span>
         </button>
       </div>
     </div>
 
+    <!-- Always-Visible Weekly Completion Dashboard HUD -->
+    <div id="weekly-hud-bar" class="valley-bar weekly-hud-bar" aria-label="本週面試訓練完成進度">
+      <div class="weekly-hud-bar__main">
+        <button id="btn-week-selector" type="button" class="valley-pill weekly-hud-bar__week-btn" title="點擊切換訓練週次">🗓️ Week 1</button>
+        <div class="weekly-progress-wrap">
+          <div class="weekly-progress-top">
+            <span id="weekly-progress-text" class="weekly-progress-text">Week 1 進度：0 / 7 任務 (0%)</span>
+            <div class="weekly-sub-badges">
+              <span id="badge-part-eng" class="sub-badge sub-badge--en">🇬🇧 英文個人 0/3</span>
+              <span id="badge-part-can" class="sub-badge sub-badge--can">🇭🇰 粵語小組 0/3</span>
+              <span id="badge-part-eti" class="sub-badge sub-badge--eti">🎀 禮儀 0/1</span>
+            </div>
+          </div>
+          <div class="weekly-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="weekly-progress-fill" class="weekly-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button id="btn-open-parent-summary" type="button" class="btn-3d btn-amber weekly-summary-btn">🏆 證書／家長摘要</button>
+      </div>
+    </div>
+
     <!-- Collapsible Stage Drawer (Closed by Default) -->
-    <div id="stage-drawer" class="valley-bar stage-drawer hidden" aria-label="單元與關卡選單">
+    <div id="stage-drawer" class="valley-bar stage-drawer hidden" aria-label="週次與七天任務選單">
       <div class="stage-drawer__top">
-        <span id="active-pack-label" class="tag-pill">🎙️ 升中面試</span>
+        <span id="active-pack-label" class="tag-pill">🗓️ Week 1</span>
         <div class="hud-group">
-          <button id="btn-switch-pack" type="button" class="valley-pill hud-pill--pack" title="點擊切換學習單元資料片">
+          <button id="btn-switch-pack" type="button" class="valley-pill hud-pill--pack" title="點擊切換訓練週次">
             <span>🔄</span>
-            <span>切換單元</span>
+            <span>切換週次</span>
           </button>
-          <button id="btn-open-houses" type="button" class="valley-pill" aria-label="打開主題商店溫書筆記">
+          <button id="btn-open-houses" type="button" class="valley-pill" aria-label="打開本週七關面試攻略">
             <span>📘</span>
-            <span>溫書筆記</span>
+            <span>本週七關攻略</span>
           </button>
         </div>
       </div>
-      <nav id="stage-pills-bar" class="stage-pills-bar" aria-label="學習關卡列表"></nav>
+      <nav id="stage-pills-bar" class="stage-pills-bar" aria-label="本週面試任務列表"></nav>
     </div>
 
     <!-- Floating Toast -->
@@ -197,135 +217,48 @@
     </div>
   </div>
 
-  <!-- MODAL: QUIZ -->
-  <main id="quiz-panel" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="npc-name">
-    <div class="modal-card">
-      <div class="modal-card__header">
-        <div id="npc-badge" class="quiz-stage-badge">
-          <span id="npc-emoji">🍎</span>
-          <span id="npc-name">第 1 關</span>
-        </div>
-        <div class="hud-group">
-          <span id="quiz-combo-badge" class="tag-pill combo-pill hidden">🔥 Combo x2</span>
-          <span class="tag-pill">💛 <span id="q-progress">1 / 5</span></span>
-          <button id="btn-read-question" type="button" class="valley-pill">🔊 朗讀</button>
-          <button id="btn-toggle-note-detail" type="button" class="valley-pill">💡 提示</button>
-          <button id="btn-close-quiz-walk" type="button" class="valley-pill">✕ 收起</button>
-        </div>
-      </div>
-
-      <div class="modal-scroll-body">
-        <div id="house-note-banner" class="notes-banner hidden">
-          <div class="quiz-question-meta">
-            <strong id="current-house-title">📘 本關重溫重點</strong>
-            <span id="current-house-icon">💡</span>
-          </div>
-          <div id="house-note-content" style="display:flex;flex-direction:column;gap:8px;"></div>
-        </div>
-
-        <div id="listening-bar" class="listening-bar hidden">
-          <div class="listening-bar__row">
-            <div>
-              <div style="font-weight:800;font-size:14px;">📻 英語聆聽／考官追問廣播</div>
-              <div id="listening-status" style="font-size:13px;color:var(--ac-muted);">點擊右方播放英語錄音</div>
-            </div>
-            <div class="hud-group">
-              <button id="btn-play-audio" type="button" class="btn-3d btn-blue">▶️ 播放 (1.0x)</button>
-              <button id="btn-play-slow" type="button" class="valley-pill">🐢 慢速 (0.82x)</button>
-              <button id="btn-toggle-script" type="button" class="valley-pill">📜 錄音稿</button>
-            </div>
-          </div>
-          <div id="listening-script-box" class="listening-script-box selectable-text hidden"></div>
-        </div>
-
-        <div id="context-passage-box" class="quiz-context-box selectable-text hidden"></div>
-
-        <div class="quiz-question-box selectable-text">
-          <div class="quiz-question-meta">
-            <span id="npc-greeting" style="font-size:13px;font-weight:700;color:var(--ac-muted);"></span>
-            <div class="hud-group">
-              <span id="q-new-badge" class="tag-pill tag-pill--new hidden">🆕 新題</span>
-              <span id="q-mode-badge" class="tag-pill hidden">⌨️ 拼寫挑戰</span>
-              <span id="q-part-badge" class="quiz-part-badge">Part B</span>
-              <span id="q-category-badge" style="font-size:12px;font-weight:700;color:var(--ac-muted);"></span>
-            </div>
-          </div>
-          <p id="question-text" class="quiz-prompt">Loading...</p>
-        </div>
-
-        <div id="spelling-box" class="spelling-box hidden">
-          <div style="font-size:13px;font-weight:800;color:var(--ac-muted);">⌨️ 拼寫挑戰模式（Spelling Challenge）：直接輸入英文詞彙可額外獲 +1 🌟，或按提示轉回四選一！</div>
-          <div class="spelling-box__row">
-            <input id="spelling-input" type="text" class="spelling-input" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="輸入英文答案後按提交（支援大小寫自動寬容）" aria-label="拼寫輸入欄" />
-            <button id="btn-submit-spell" type="button" class="btn-3d btn-green">✅ 提交拼寫 (+1🌟)</button>
-            <button id="btn-fallback-mc" type="button" class="valley-pill">💡 轉用選項提示</button>
-          </div>
-        </div>
-
-        <div id="options-grid" class="options-grid"></div>
-
-        <div id="feedback-box" class="feedback-box hidden">
-          <div class="feedback-box__row">
-            <div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:220px;">
-              <span id="feedback-icon" style="font-size:22px;">🎉</span>
-              <div class="selectable-text">
-                <div id="feedback-title" class="feedback-box__title"></div>
-                <p id="feedback-explanation" class="feedback-box__exp" style="white-space:pre-line;"></p>
-              </div>
-            </div>
-            <div class="hud-group">
-              <button id="btn-play-oral-model" type="button" class="btn-3d btn-blue hidden">🗣️ 跟讀滿分示範句</button>
-              <button id="btn-prev-question" type="button" class="valley-pill">◀ 上一題</button>
-              <button id="btn-next-question" type="button" class="btn-3d btn-green">下一題 ▶</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="oral-coach-box" class="oral-coach-box hidden">
-          <div class="quiz-question-meta">
-            <div>
-              <div style="font-weight:800;font-size:14px;">🎙️ 45 秒英語口試錄音教練 (Oral Coach)</div>
-              <div id="oral-coach-status" style="font-size:13px;color:var(--ac-muted);">按下開始錄音並配合 // 停頓練習，重播自我檢視可獲 +2🌟 / +80💰</div>
-            </div>
-            <span id="oral-timer-label" class="tag-pill">⏱️ 45s</span>
-          </div>
-          <div class="hud-group" style="margin-top:8px;">
-            <button id="btn-oral-record" type="button" class="btn-3d btn-red">🎙️ 開始 45 秒錄音</button>
-            <button id="btn-oral-stop" type="button" class="valley-pill" disabled>⏹️ 完成練習</button>
-            <button id="btn-oral-playback" type="button" class="btn-3d btn-blue" disabled>🔊 重播自己把聲</button>
-            <button id="btn-oral-claim" type="button" class="btn-3d btn-amber" disabled>🌟 領取 +2🌟 / +80💰</button>
-          </div>
-          <div class="oral-coach-checks" aria-label="口試自我檢視項目">
-            <button type="button" data-oral-check="eye" class="valley-pill oral-check-btn">👁️ 眼神接觸與微笑</button>
-            <button type="button" data-oral-check="pause" class="valley-pill oral-check-btn">⏸️ // 停頓與尾音 -s/-ed</button>
-            <button type="button" data-oral-check="prep" class="valley-pill oral-check-btn">🧱 PREP 結構／雙面回應</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <!-- MODAL: LEARNING JOURNAL & MISTAKE TIMELINE -->
-  <div id="journal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="學習日記與錯題時間軸">
+  <!-- MODAL: GUIDED INTERVIEW MISSION ("啟導模式") -->
+  <main id="mission-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mission-header-title">
     <div class="modal-card modal-card--wide">
       <div class="modal-card__header">
         <div class="modal-card__title-wrap">
-          <span style="font-size:26px;">📓</span>
+          <span id="mission-header-icon" style="font-size:28px;">🎙️</span>
           <div>
-            <h2 class="modal-card__title">學習日記 ＆ 錯題時間軸</h2>
-            <p class="modal-card__sub">自動追蹤每日答對率、通關紀錄、待清零錯題與升中面試 PREP 錦囊</p>
+            <h2 id="mission-header-title" class="modal-card__title">升中面試實戰任務</h2>
+            <p id="mission-header-sub" class="modal-card__sub">10–15 分鐘每日面試訓練</p>
           </div>
         </div>
-        <button id="btn-close-journal" type="button" class="modal-close-btn" aria-label="關閉學習日記">✕</button>
+        <div class="hud-group">
+          <span id="mission-step-badge" class="tag-pill">Step 1/3：啟導錦囊</span>
+          <button id="btn-close-mission" type="button" class="valley-pill">✕ 收起</button>
+        </div>
+      </div>
+
+      <div id="mission-body" class="modal-scroll-body"></div>
+    </div>
+  </main>
+
+  <!-- MODAL: PARENT SUMMARY, WEEKLY CERTIFICATE & LOCAL PROFILE -->
+  <div id="parent-summary-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="家長模擬摘要與週冠軍證書">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-card__header">
+        <div class="modal-card__title-wrap">
+          <span style="font-size:26px;">👨‍👩‍👧</span>
+          <div>
+            <h2 class="modal-card__title">每週面試達成證書 ＆ 家長摘要</h2>
+            <p class="modal-card__sub">追蹤本週 100% 進度、週末家長真人對練重點與本機專屬履歷提示設定</p>
+          </div>
+        </div>
+        <button id="btn-close-parent-summary" type="button" class="modal-close-btn" aria-label="關閉家長摘要">✕</button>
       </div>
 
       <div class="tab-bar">
-        <button type="button" data-journal-tab="daily" class="tab-btn is-active">📅 每日學習日記</button>
-        <button type="button" data-journal-tab="mistakes" class="tab-btn">⏳ 錯題時間軸</button>
-        <button type="button" data-journal-tab="cards" class="tab-btn">🗣️ 面試與應試錦囊</button>
+        <button type="button" data-summary-tab="summary" class="tab-btn is-active">🏆 進度證書與摘要</button>
+        <button type="button" data-summary-tab="tips" class="tab-btn">🗣️ 本週黃金貼士庫</button>
+        <button type="button" data-summary-tab="profile" class="tab-btn">🎓 本機個人履歷設定</button>
       </div>
 
-      <div id="journal-body" class="modal-scroll-body"></div>
+      <div id="parent-summary-body" class="modal-scroll-body"></div>
     </div>
   </div>
 
@@ -365,7 +298,7 @@
 
       <div class="modal-scroll-body">
         <div class="phone-settings-row">
-          <button id="btn-phone-pack" type="button" class="valley-pill hud-pill--pack">🔄 切換學習單元</button>
+          <button id="btn-phone-pack" type="button" class="valley-pill hud-pill--pack">🔄 切換訓練週次</button>
           <button id="btn-sound" type="button" class="valley-pill hud-pill--sound" aria-label="切換音效及朗讀">
             <span id="sound-icon">🔊</span>
             <span id="sound-label">音效開</span>
@@ -392,14 +325,14 @@
             <div style="font-size:12px;color:var(--ac-muted);">儲 🌟 星幣抽可愛 3D 小跟班</div>
           </button>
           <button id="btn-phone-journal" type="button" class="info-card">
-            <div style="font-size:22px;">📓 <span id="phone-mistake-count">0</span> 待清</div>
-            <div style="font-weight:800;">學習日記 ＆ 錯題本</div>
-            <div style="font-size:12px;color:var(--ac-muted);">每日答對率與錯題時間軸</div>
+            <div style="font-size:22px;">👨‍👩‍👧 <span id="phone-mistake-count">0/7</span></div>
+            <div style="font-weight:800;">家長摘要 ＆ 證書</div>
+            <div style="font-size:12px;color:var(--ac-muted);">週進度、證書與本機履歷設定</div>
           </button>
           <button id="btn-phone-houses" type="button" class="info-card">
             <div style="font-size:22px;">📘</div>
-            <div style="font-weight:800;">七關溫書筆記</div>
-            <div style="font-size:12px;color:var(--ac-muted);">重點口訣與一鍵傳送</div>
+            <div style="font-weight:800;">本週七關面試攻略</div>
+            <div style="font-size:12px;color:var(--ac-muted);">預覽 7 天任務與一鍵傳送</div>
           </button>
           <button id="btn-open-miles" type="button" class="info-card">
             <div style="font-size:22px;">🏆</div>

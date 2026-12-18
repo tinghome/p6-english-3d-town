@@ -7,7 +7,7 @@ import {
   PET_CATALOG,
   GACHA_COST_STARS
 } from './GameStore.js';
-import { PackLoader } from './PackLoader.js';
+import { WeekPackLoader } from './WeekPackLoader.js';
 import { getActivePlotCount } from '../engine/OutdoorBuilder.js';
 
 const ALL_TOWN_MODAL_IDS = [
@@ -90,7 +90,7 @@ export class TownModals {
     });
     document.getElementById('btn-phone-journal')?.addEventListener('click', () => {
       this.closeModal('toolbox-modal');
-      this.onOpenJournal?.('daily');
+      this.onOpenJournal?.('summary');
     });
     document.getElementById('btn-phone-houses')?.addEventListener('click', () => {
       this.closeModal('toolbox-modal');
@@ -310,7 +310,8 @@ export class TownModals {
       if (el) el.textContent = String(val);
     };
     setTxt('phone-pet-count', `${ownedPets}/${PET_CATALOG.length}`);
-    setTxt('phone-mistake-count', this.store.getPendingMistakes().length);
+    const stats = this.activePack ? this.store.getWeekStats(this.activePack) : { completedCount: 0, totalCount: 7 };
+    setTxt('phone-mistake-count', `${stats.completedCount}/${stats.totalCount}`);
     setTxt('bait-count', town.fishBaits);
     setTxt('critter-count', `${critterCaught}/${CRITTER_CATALOG.length}`);
     setTxt('net-count', town.bugNets);
@@ -459,27 +460,36 @@ export class TownModals {
     if (!box || !this.activePack) return;
     box.innerHTML = '';
 
-    (this.activePack.partFilters || []).forEach((pf) => {
+    const missions = this.activePack.missions || [];
+    const doneSet = new Set(this.store.getWeekProgress(this.activePack.id).completedMissionIds || []);
+
+    [
+      { type: 'ENGLISH_INDIVIDUAL', label: '🇬🇧 Part i 英文個人面見' },
+      { type: 'CANTONESE_GROUP', label: '🇭🇰 Part ii 粵語小組討論' },
+      { type: 'ETIQUETTE_CHECK', label: '🎀 禮儀與時事總部' }
+    ].forEach((f) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'valley-pill';
-      btn.textContent = pf.label;
+      btn.textContent = f.label;
       btn.addEventListener('click', () => {
+        const list = missions.filter((m) => m.missionType === f.type);
+        const target = list.find((m) => !doneSet.has(m.id)) || list[0];
         this.closeModal('toolbox-modal');
-        this.onOpenFiltered?.(pf.id, `${this.activePack.shortLabel}・${pf.label}`);
+        if (target) this.engine.navigateToSlot(target.buildingSlot);
       });
       box.appendChild(btn);
     });
 
-    const journalBtn = document.createElement('button');
-    journalBtn.type = 'button';
-    journalBtn.className = 'valley-pill';
-    journalBtn.textContent = '📓 打開學習日記與錯題';
-    journalBtn.addEventListener('click', () => {
+    const summaryBtn = document.createElement('button');
+    summaryBtn.type = 'button';
+    summaryBtn.className = 'valley-pill';
+    summaryBtn.textContent = '👨‍👩‍👧 家長摘要／本機履歷';
+    summaryBtn.addEventListener('click', () => {
       this.closeModal('toolbox-modal');
-      this.onOpenJournal?.('daily');
+      this.onOpenJournal?.('summary');
     });
-    box.appendChild(journalBtn);
+    box.appendChild(summaryBtn);
   }
 
   openVillagerChat(villagerSlot) {
@@ -489,19 +499,19 @@ export class TownModals {
     if (list.length === 0) return;
 
     const dlg = list[Math.floor(Math.random() * list.length)];
-    const playerName = this.store.getProfile().playerName;
-    const bilingual = this.store.getProfile().bilingualMode !== false;
+    const profile = this.store.getProfile();
+    const lang = dlg.lang || (villagerSlot === 'squirrel' ? 'zh-HK' : 'en-GB');
 
     const isDeer = villagerSlot === 'deer';
     document.getElementById('chat-npc-icon').textContent = isDeer ? '🦌' : '🐿️';
     document.getElementById('chat-npc-name').textContent = isDeer ? '小鹿斑比 (Fauna)' : '松鼠潤潤 (Marshal)';
-    document.getElementById('chat-npc-role').textContent = `${this.activePack.shortLabel}・英語實戰對答夥伴`;
+    document.getElementById('chat-npc-role').textContent = isDeer ? '🇬🇧 英語面見熱身夥伴' : '🇭🇰 粵語小組熱身夥伴';
 
-    const speechText = PackLoader.interpolatePlayer(dlg.speech, playerName);
+    const speechText = WeekPackLoader.interpolateProfile(dlg.speech, profile);
     const speechEl = document.getElementById('chat-npc-speech');
     speechEl.textContent = speechText;
     this.audio.playBlip(460);
-    this.audio.speak(speechText.replace(/[☀️🐾🐿️✨💖🌟!]/g, ''), 0.96);
+    this.audio.speak(speechText.replace(/[☀️🐾🐿️✨💖🌟!]/g, ''), 0.96, { lang });
 
     const choicesBox = document.getElementById('chat-choices-box');
     choicesBox.innerHTML = '';
@@ -511,19 +521,16 @@ export class TownModals {
       btn.type = 'button';
       btn.className = `btn-3d ${idx === 0 ? 'btn-blue' : 'btn-amber'} option-btn`;
       btn.style.width = '100%';
-      btn.textContent = ch.text;
+      btn.textContent = WeekPackLoader.interpolateProfile(ch.text, profile);
 
       btn.addEventListener('click', () => {
-        const replyText = bilingual
-          ? `${ch.replyZh}\n🇬🇧 ${ch.replyEn || ''}`.trim()
-          : (ch.replyEn || ch.replyZh);
-        speechEl.textContent = replyText;
+        speechEl.textContent = ch.replyZh || '';
 
         if (ch.correct) {
           const { comboStreak } = this.store.recordOralPractice(120);
           this.audio.playCombo(Math.max(2, comboStreak));
           this.hud.refreshAll();
-          this.hud.showToast(isDeer ? '🦌' : '🐿️', `英語口試對答過關！+120 💰 & +1 🌟星幣（🔥 連擊 x${comboStreak}）`);
+          this.hud.showToast(isDeer ? '🦌' : '🐿️', `熱身對話過關！+120 💰 & +1 🌟星幣！`);
         } else {
           this.audio.playWrong();
         }
@@ -536,15 +543,15 @@ export class TownModals {
           const shadowBtn = document.createElement('button');
           shadowBtn.type = 'button';
           shadowBtn.className = 'btn-3d btn-blue';
-          shadowBtn.textContent = '🗣️ 聽標準示範跟讀';
-          shadowBtn.addEventListener('click', () => this.audio.speak(ch.modelSpeech, 0.92));
+          shadowBtn.textContent = '🗣️ 聽示範跟讀';
+          shadowBtn.addEventListener('click', () => this.audio.speak(ch.modelSpeech, 0.92, { lang }));
           actionRow.appendChild(shadowBtn);
         }
 
         const againBtn = document.createElement('button');
         againBtn.type = 'button';
         againBtn.className = 'btn-3d btn-green';
-        againBtn.textContent = '💬 再練一題';
+        againBtn.textContent = '💬 再練多一次';
         againBtn.addEventListener('click', () => this.openVillagerChat(villagerSlot));
 
         const giftBtn = document.createElement('button');
@@ -563,7 +570,7 @@ export class TownModals {
           this.store.save();
           this.audio.playSuccess();
           this.hud.refreshAll();
-          speechEl.textContent = `"Thank you for the lovely gift, ${playerName}! 💖 Keep shining! (+100 💰)"`;
+          speechEl.textContent = `"Thank you for the lovely gift, ${profile.playerName}! 💖 Keep shining! (+100 💰)"`;
         });
 
         actionRow.append(againBtn, giftBtn);
@@ -581,25 +588,28 @@ export class TownModals {
     if (!grid || !this.activePack) return;
     grid.innerHTML = '';
 
-    this.activePack.stages.forEach((st) => {
+    const doneSet = new Set(this.store.getWeekProgress(this.activePack.id).completedMissionIds || []);
+
+    (this.activePack.missions || []).forEach((m) => {
+      const isDone = doneSet.has(m.id);
       const card = document.createElement('div');
-      card.className = 'info-card selectable-text';
+      card.className = `info-card selectable-text ${isDone ? 'info-card--active' : ''}`;
 
       const top = document.createElement('div');
       const head = document.createElement('div');
       head.className = 'quiz-question-meta';
       const title = document.createElement('strong');
-      title.textContent = `${st.icon} ${st.shopName}`;
+      title.textContent = `${m.icon} ${m.dayLabel || `Day ${m.num}`}・${m.shopName}`;
       const sub = document.createElement('span');
-      sub.className = 'tag-pill';
-      sub.textContent = st.signSubtitle;
+      sub.className = `tag-pill ${isDone ? 'tag-pill--ok' : ''}`;
+      sub.textContent = isDone ? `✅ ${m.signSubtitle}` : m.signSubtitle;
       head.append(title, sub);
       top.appendChild(head);
 
       const notesBox = document.createElement('div');
       notesBox.className = 'notes-banner';
       notesBox.style.marginTop = '8px';
-      (st.notes || []).forEach((n) => {
+      (m.notes || []).forEach((n) => {
         const row = document.createElement('div');
         row.className = 'note-item';
         const nt = document.createElement('div');
@@ -615,10 +625,10 @@ export class TownModals {
       const goBtn = document.createElement('button');
       goBtn.type = 'button';
       goBtn.className = 'btn-3d btn-green';
-      goBtn.textContent = `🧭 前往第 ${st.num} 關並開始特訓`;
+      goBtn.textContent = `🧭 前往 ${m.dayLabel || `Day ${m.num}`} 開始特訓`;
       goBtn.addEventListener('click', () => {
         this.closeModal('houses-modal');
-        this.engine.navigateToSlot(st.buildingSlot);
+        this.engine.navigateToSlot(m.buildingSlot);
       });
 
       card.append(top, goBtn);
@@ -1062,11 +1072,9 @@ export class TownModals {
     if (!gridEl || !this.activePack) return;
     gridEl.innerHTML = '';
 
-    const prog = this.store.getPackProgress(this.activePack.id);
-    this.activePack.stages.forEach((st) => {
-      const qs = this.activePack.questions.filter((q) => q.stageId === st.id);
-      const done = qs.filter((q) => prog.masteredIds.includes(q.id)).length;
-      const isComplete = qs.length > 0 && done === qs.length;
+    const doneSet = new Set(this.store.getWeekProgress(this.activePack.id).completedMissionIds || []);
+    (this.activePack.missions || []).forEach((m) => {
+      const isComplete = doneSet.has(m.id);
 
       const card = document.createElement('div');
       card.className = `info-card ${isComplete ? 'info-card--active' : ''}`;
@@ -1074,19 +1082,19 @@ export class TownModals {
       const nm = document.createElement('div');
       nm.style.fontWeight = '800';
       nm.style.fontSize = '14px';
-      nm.textContent = `${st.icon} ${st.shopName}`;
+      nm.textContent = `${m.icon} ${m.dayLabel || `Day ${m.num}`}・${m.shopName}`;
       const sub = document.createElement('div');
       sub.style.fontSize = '13px';
       sub.style.fontWeight = '700';
-      sub.textContent = `${st.signSubtitle} (${done}/${qs.length})`;
+      sub.textContent = `${m.signSubtitle} (${isComplete ? '1/1 ✅' : '0/1 ⬜'})`;
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'valley-pill';
-      btn.textContent = '🎯 前往此關卡';
+      btn.textContent = '🎯 前往此任務';
       btn.addEventListener('click', () => {
         this.closeModal('miles-modal');
-        this.engine.navigateToSlot(st.buildingSlot);
+        this.engine.navigateToSlot(m.buildingSlot);
       });
 
       card.append(nm, sub, btn);
@@ -1120,11 +1128,11 @@ export class TownModals {
     this.engine.setLightingMode(town.lightingMode);
     if (this.activePack) {
       const slotMap = {};
-      this.activePack.stages.forEach((s) => { slotMap[s.buildingSlot] = s; });
+      (this.activePack.missions || []).forEach((m) => { slotMap[m.buildingSlot] = m; });
       this.engine.applyPackSignboards(slotMap);
     }
     this.hud.refreshAll();
     this.renderMilesModal();
-    this.hud.showToast('🔄', '所有存檔、學習日記及擺位已全新重置！');
+    this.hud.showToast('🔄', '所有週進度、本機履歷與擺位已全新重置！');
   }
 }

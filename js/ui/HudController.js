@@ -250,7 +250,7 @@ export class HudController {
     });
   }
 
-  setPackContext(manifest, activePack) {
+  setWeekContext(manifest, activePack) {
     this.manifest = manifest;
     this.activePack = activePack;
     this.refreshAll();
@@ -291,10 +291,6 @@ export class HudController {
     document.getElementById('sound-icon').textContent = profile.soundEnabled ? '🔊' : '🔇';
     document.getElementById('lang-label').textContent = profile.bilingualMode ? '中/EN' : 'English';
 
-    const pendingCount = this.store.getPendingMistakes().length;
-    const jBadge = document.getElementById('journal-mistake-count');
-    if (jBadge) jBadge.textContent = String(pendingCount);
-
     const expBadge = document.getElementById('expand-level-badge');
     if (expBadge) expBadge.textContent = `屋${town.indoorLv}•園${town.outdoorLv}`;
 
@@ -316,10 +312,44 @@ export class HudController {
       const packLabel = document.getElementById('active-pack-label');
       if (packLabel) packLabel.textContent = this.activePack.shortLabel;
 
-      const prog = this.store.getPackProgress(this.activePack.id);
-      const totalDone = this.activePack.questions.filter((q) => prog.masteredIds.includes(q.id)).length;
+      const stats = this.store.getWeekStats(this.activePack);
+      const prog = this.store.getWeekProgress(this.activePack.id);
+
       const mastEl = document.getElementById('total-mastered-pill');
-      if (mastEl) mastEl.textContent = `${totalDone}/${this.activePack.questions.length}`;
+      if (mastEl) mastEl.textContent = `${stats.completedCount}/${stats.totalCount}`;
+
+      const weekBtn = document.getElementById('btn-week-selector');
+      if (weekBtn) weekBtn.textContent = `${this.activePack.shortLabel} ▾`;
+
+      const progTxt = document.getElementById('weekly-progress-text');
+      if (progTxt) {
+        const cleanWeek = `Week ${this.activePack.weekNumber || 1}`;
+        progTxt.textContent = `${cleanWeek} 進度：${stats.completedCount} / ${stats.totalCount} 任務 (${stats.percent}%)`;
+      }
+
+      const progFill = document.getElementById('weekly-progress-fill');
+      if (progFill) {
+        progFill.style.width = `${stats.percent}%`;
+        progFill.parentElement?.setAttribute('aria-valuenow', String(stats.percent));
+      }
+
+      const engBadge = document.getElementById('badge-part-eng');
+      if (engBadge) {
+        engBadge.textContent = `🇬🇧 英文個人 ${stats.engDone}/${stats.engTotal}`;
+        engBadge.classList.toggle('is-complete', stats.engTotal > 0 && stats.engDone === stats.engTotal);
+      }
+
+      const canBadge = document.getElementById('badge-part-can');
+      if (canBadge) {
+        canBadge.textContent = `🇭🇰 粵語小組 ${stats.cantoneseDone}/${stats.cantoneseTotal}`;
+        canBadge.classList.toggle('is-complete', stats.cantoneseTotal > 0 && stats.cantoneseDone === stats.cantoneseTotal);
+      }
+
+      const etiBadge = document.getElementById('badge-part-eti');
+      if (etiBadge) {
+        etiBadge.textContent = `🎀 禮儀 ${stats.etiquetteDone}/${stats.etiquetteTotal}`;
+        etiBadge.classList.toggle('is-complete', stats.etiquetteTotal > 0 && stats.etiquetteDone === stats.etiquetteTotal);
+      }
 
       this.#renderStagePills(prog);
       this.#updateWorldLabelsContent(prog);
@@ -333,45 +363,43 @@ export class HudController {
     if (!bar || !this.activePack) return;
     bar.innerHTML = '';
 
-    this.activePack.stages.forEach((st) => {
-      const qs = this.activePack.questions.filter((q) => q.stageId === st.id);
-      const done = qs.filter((q) => prog.masteredIds.includes(q.id)).length;
-      const isDone = qs.length > 0 && done === qs.length;
+    const missions = this.activePack.missions || [];
+    const doneSet = new Set(prog.completedMissionIds || []);
 
+    missions.forEach((m) => {
+      const isDone = doneSet.has(m.id);
       const pill = document.createElement('button');
       pill.type = 'button';
       pill.className = `stage-pill ${isDone ? 'stage-pill--done' : ''}`;
-      pill.textContent = `${st.shortTab} ${done}/${qs.length}`;
+      pill.textContent = `${m.dayLabel || `Day ${m.num}`}・${m.shortTab} ${isDone ? '✅' : '⬜'}`;
       pill.addEventListener('click', () => {
         this.closeDrawers();
-        this.engine.navigateToSlot(st.buildingSlot);
+        this.engine.navigateToSlot(m.buildingSlot);
       });
       bar.appendChild(pill);
     });
 
-    const nextStage = this.activePack.stages.find((st) => {
-      const qs = this.activePack.questions.filter((q) => q.stageId === st.id);
-      return qs.some((q) => !prog.masteredIds.includes(q.id));
-    }) || this.activePack.stages[0];
-
+    const nextMission = missions.find((m) => !doneSet.has(m.id)) || missions[0];
     const guideTxt = document.getElementById('guide-btn-text');
-    if (guideTxt && nextStage) guideTxt.textContent = `第 ${nextStage.num} 關`;
+    if (guideTxt && nextMission) guideTxt.textContent = nextMission.dayLabel || `Day ${nextMission.num}`;
   }
 
   #updateWorldLabelsContent(prog) {
     if (!this.activePack) return;
+    const missions = this.activePack.missions || [];
+    const doneSet = new Set(prog.completedMissionIds || []);
+
     this.buildingLabelEls.forEach((refs, slot) => {
-      const st = this.activePack.stages.find((s) => s.buildingSlot === slot);
-      if (!st) {
+      const m = missions.find((x) => x.buildingSlot === slot);
+      if (!m) {
         refs.btn.classList.add('hidden');
         return;
       }
       refs.btn.classList.remove('hidden');
-      const qs = this.activePack.questions.filter((q) => q.stageId === st.id);
-      const done = qs.filter((q) => prog.masteredIds.includes(q.id)).length;
-      refs.iconEl.textContent = st.icon || '🏠';
-      refs.titleEl.textContent = `第${st.num}關｜${st.shopName.replace(/^[0-9🏛️.\s]+/, '')}`;
-      refs.subEl.textContent = `${st.signSubtitle} ${done}/${qs.length}・點擊進入`;
+      const isDone = doneSet.has(m.id);
+      refs.iconEl.textContent = m.icon || '🎙️';
+      refs.titleEl.textContent = `${m.dayLabel || `Day ${m.num}`}｜${m.shopName.replace(/^[0-9🏛️.\s]+/, '')}`;
+      refs.subEl.textContent = `${m.signSubtitle} ${isDone ? '✅ 已完成' : '⬜ 點擊特訓'}`;
     });
   }
 
@@ -401,8 +429,8 @@ export class HudController {
     if (target) {
       let bText = target.bubbleText;
       if (target.type === 'building_slot' && this.activePack) {
-        const st = this.activePack.stages.find((s) => s.buildingSlot === target.buildingSlot);
-        if (st) bText = `第${st.num}關：${st.shopName.replace(/^[0-9🏛️.\s]+/, '')}`;
+        const m = (this.activePack.missions || []).find((x) => x.buildingSlot === target.buildingSlot);
+        if (m) bText = `${m.dayLabel || `Day ${m.num}`}：${m.shopName.replace(/^[0-9🏛️.\s]+/, '')}`;
       }
       if (bubbleTextEl) bubbleTextEl.textContent = bText;
       if (ctaIconEl) ctaIconEl.textContent = target.icon;

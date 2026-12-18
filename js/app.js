@@ -1,18 +1,19 @@
 import { EventBus } from './ui/EventBus.js';
 import { GameStore, FURNITURE_CATALOG, PET_CATALOG } from './ui/GameStore.js';
-import { PackLoader } from './ui/PackLoader.js';
+import { WeekPackLoader } from './ui/WeekPackLoader.js';
 import { AudioManager } from './ui/AudioManager.js';
+import { SpeechCoach } from './ui/SpeechCoach.js';
 import { TownEngine } from './engine/TownEngine.js';
 import { HudController } from './ui/HudController.js';
-import { QuizModal } from './ui/QuizModal.js';
-import { JournalModal } from './ui/JournalModal.js';
+import { InterviewMissionModal } from './ui/InterviewMissionModal.js';
+import { ParentSummaryModal } from './ui/ParentSummaryModal.js';
 import { TownModals } from './ui/TownModals.js';
 import { getActivePlotCount } from './engine/OutdoorBuilder.js';
 
-function buildStageSlotMap(pack) {
+function buildStageSlotMap(weekPack) {
   const map = {};
-  (pack?.stages || []).forEach((s) => {
-    map[s.buildingSlot] = s;
+  (weekPack?.missions || []).forEach((m) => {
+    map[m.buildingSlot] = m;
   });
   return map;
 }
@@ -25,21 +26,17 @@ async function bootstrap() {
 
   const eventBus = new EventBus();
   const store = new GameStore(eventBus);
-  const packLoader = new PackLoader('./data/packs/manifest.json');
+  const weekLoader = new WeekPackLoader('./data/weeks/manifest.json');
   const audio = new AudioManager(store);
+  const speechCoach = new SpeechCoach();
   const engine = new TownEngine(eventBus);
 
-  let manifest = null;
-  let activePack = null;
-  const loadedPacksMap = new Map();
+  const manifest = await weekLoader.loadManifest();
+  const savedWeekId = store.getTown().activeWeekId;
+  let activeWeek = await weekLoader.loadWeek(savedWeekId || manifest.currentWeek);
+  store.setActiveWeekId(activeWeek.id);
 
-  manifest = await packLoader.loadManifest();
-  const savedPackId = store.getTown().activePackId;
-  activePack = await packLoader.loadPack(savedPackId || manifest.defaultPackId);
-  loadedPacksMap.set(activePack.id, activePack);
-  store.setActivePackId(activePack.id);
-
-  // Initialize 3D Engine
+  // Initialize 3D Engine (unchanged)
   const town = store.getTown();
   const container = document.getElementById('canvas-container');
   engine.init(container, {
@@ -52,45 +49,46 @@ async function bootstrap() {
     gardenStages: town.gardenStages,
     equippedPetId: town.equippedPetId,
     equippedPetLevel: town.petsOwned?.[town.equippedPetId]?.level || 1,
-    stageSlotMap: buildStageSlotMap(activePack)
+    stageSlotMap: buildStageSlotMap(activeWeek)
   });
 
   // UI Controllers
-  let quizModal = null;
-  let journalModal = null;
+  let missionModal = null;
+  let parentSummaryModal = null;
   let townModals = null;
 
   const hud = new HudController({
     store,
     engine,
     audio,
-    onOpenStage: (buildingSlot) => openStageBySlot(buildingSlot),
+    onOpenStage: (buildingSlot) => openMissionBySlot(buildingSlot),
     onOpenVillager: (villagerSlot) => townModals?.openVillagerChat(villagerSlot),
     onContextAction: () => handleContextAction()
   });
 
   const syncEnginePause = () => {
-    const anyPaused = Boolean(quizModal?.isOpen() || isJournalOpen() || townModals?.isAnyOpen());
+    const anyPaused = Boolean(missionModal?.isOpen() || isSummaryOpen() || townModals?.isAnyOpen());
     engine.setModalPaused(anyPaused);
   };
 
-  function isJournalOpen() {
-    const el = document.getElementById('journal-modal');
+  function isSummaryOpen() {
+    const el = document.getElementById('parent-summary-modal');
     return Boolean(el && !el.classList.contains('hidden'));
   }
 
-  quizModal = new QuizModal({
+  missionModal = new InterviewMissionModal({
     store,
     audio,
-    onClose: (stage) => {
-      if (stage?.buildingSlot) engine.markSlotExited(stage.buildingSlot);
+    speechCoach,
+    onClose: (mission) => {
+      if (mission?.buildingSlot) engine.markSlotExited(mission.buildingSlot);
       syncEnginePause();
       hud.refreshAll();
     },
-    onStageUpdated: ({ isCorrect, unlockedFurniture, comboStreak } = {}) => {
-      if (isCorrect) {
+    onMissionUpdated: ({ completed, unlockedFurniture, comboStreak } = {}) => {
+      if (completed) {
         engine.regrowAllFruitTrees();
-        if (comboStreak >= 3) {
+        if ((comboStreak || 0) >= 2) {
           engine.triggerCelebrationJump();
         } else {
           engine.triggerPetTrick();
@@ -101,17 +99,23 @@ async function bootstrap() {
       }
       hud.refreshAll();
     },
+    onOpenSummary: (tab) => {
+      parentSummaryModal.open(tab);
+      syncEnginePause();
+    },
     onToast: (icon, msg) => hud.showToast(icon, msg)
   });
 
-  journalModal = new JournalModal({
+  parentSummaryModal = new ParentSummaryModal({
     store,
     audio,
-    onStartMistakesDrill: () => {
-      const opened = quizModal.openFiltered(activePack, 'MISTAKES', `${activePack.shortLabel}・錯題清零特訓`);
-      if (opened) syncEnginePause();
-    },
+    engine,
+    onNavigateSlot: (slot) => engine.navigateToSlot(slot),
     onClose: () => syncEnginePause(),
+    onProfileSaved: () => {
+      hud.refreshAll();
+      if (missionModal.isOpen()) missionModal.render();
+    },
     onToast: (icon, msg) => hud.showToast(icon, msg)
   });
 
@@ -120,32 +124,28 @@ async function bootstrap() {
     engine,
     audio,
     hud,
-    onOpenStage: (slot) => openStageBySlot(slot),
-    onOpenFiltered: (partGroup, label) => {
-      const opened = quizModal.openFiltered(activePack, partGroup, label);
-      if (opened) syncEnginePause();
-    },
+    onOpenStage: (slot) => openMissionBySlot(slot),
+    onOpenFiltered: () => {},
     onOpenJournal: (tab) => {
-      journalModal.open(tab);
+      parentSummaryModal.open(tab || 'summary');
       syncEnginePause();
     }
   });
 
-  function applyActivePack(pack) {
-    activePack = pack;
-    loadedPacksMap.set(pack.id, pack);
-    store.setActivePackId(pack.id);
-    engine.applyPackSignboards(buildStageSlotMap(pack));
-    hud.setPackContext(manifest, activePack);
-    journalModal.setPackContext(activePack, loadedPacksMap);
-    townModals.setPackContext(activePack);
+  function applyActiveWeek(weekPack) {
+    activeWeek = weekPack;
+    store.setActiveWeekId(weekPack.id);
+    engine.applyPackSignboards(buildStageSlotMap(weekPack));
+    hud.setWeekContext(manifest, activeWeek);
+    parentSummaryModal.setWeekContext(activeWeek);
+    townModals.setPackContext(activeWeek);
   }
 
-  function openStageBySlot(buildingSlot) {
-    if (!activePack) return;
-    const stage = activePack.stages.find((s) => s.buildingSlot === buildingSlot) || activePack.stages[0];
-    if (!stage) return;
-    quizModal.openStage(activePack, stage, false);
+  function openMissionBySlot(buildingSlot) {
+    if (!activeWeek) return;
+    const mission = (activeWeek.missions || []).find((m) => m.buildingSlot === buildingSlot) || activeWeek.missions[0];
+    if (!mission) return;
+    missionModal.openMission(activeWeek, mission);
     syncEnginePause();
   }
 
@@ -156,7 +156,7 @@ async function bootstrap() {
       if (near.type === 'gacha_machine') townModals.openGachaModal();
       else if (near.type === 'villager_chat') townModals.openVillagerChat(near.villagerSlot);
       else if (near.type === 'my_home') engine.navigateToHome();
-      else if (near.type === 'building_slot') openStageBySlot(near.buildingSlot);
+      else if (near.type === 'building_slot') openMissionBySlot(near.buildingSlot);
       else if (near.type === 'tree') engine.shakeTree(near.treeRef);
       else if (near.type === 'bug') townModals.catchRandomBug();
       else if (near.type === 'fish') townModals.castFishingRod();
@@ -198,7 +198,7 @@ async function bootstrap() {
   }
 
   // Subscribe to Engine Events
-  eventBus.on('slot:enter', ({ buildingSlot }) => openStageBySlot(buildingSlot));
+  eventBus.on('slot:enter', ({ buildingSlot }) => openMissionBySlot(buildingSlot));
   eventBus.on('villager:talk', ({ villagerSlot }) => townModals.openVillagerChat(villagerSlot));
   eventBus.on('gacha:open', () => {
     townModals.openGachaModal();
@@ -277,7 +277,7 @@ async function bootstrap() {
       audio.playSuccess();
       hud.showToast('🍵', '嘆咗一杯香濃宇治抹茶！精神百倍 (+30 💰)！');
     } else if (res.action === 'bookshelf') {
-      const tips = activePack?.bookshelfTips || ['📚 記住每日寫學習日記同重溫錯題！'];
+      const tips = activeWeek?.bookshelfTips || ['📚 記住先講清晰立場再舉真實例子！'];
       audio.playSuccess();
       hud.showToast('📚', tips[Math.floor(Math.random() * tips.length)]);
     } else if (res.action === 'cattree') {
@@ -306,42 +306,52 @@ async function bootstrap() {
     }
   }
 
-  // Top HUD & Indoor Furniture Bar Bindings
-  async function switchActivePack() {
-    const packs = manifest.packs || [];
-    if (packs.length < 2) return;
-    const idx = packs.findIndex((p) => p.id === activePack.id);
-    const nextMeta = packs[(idx + 1) % packs.length];
+  // Week Switching & Parent Summary Bindings
+  async function switchActiveWeek() {
+    const weeks = manifest.weeks || [];
+    if (weeks.length < 2) {
+      hud.showToast('🗓️', '目前為第 1 週特訓包；每週日會由自動化排程自動加入新週次！');
+      return;
+    }
+    const idx = weeks.findIndex((w) => w.id === activeWeek.id);
+    const nextMeta = weeks[(idx + 1) % weeks.length];
     try {
-      const nextPack = await packLoader.loadPack(nextMeta.id);
-      applyActivePack(nextPack);
+      const nextWeek = await weekLoader.loadWeek(nextMeta.id);
+      applyActiveWeek(nextWeek);
       hud.closeDrawers();
       audio.playSuccess();
-      hud.showToast('🔄', `已切換至【${nextPack.title}】！城鎮招牌與題庫已即時更新！`);
+      hud.showToast('🗓️', `已切換至【${nextWeek.title}】！城鎮任務已更新！`);
     } catch (err) {
-      hud.showToast('⚠️', err.message || '切換單元失敗');
+      hud.showToast('⚠️', err.message || '切換週次失敗');
     }
   }
 
-  document.getElementById('btn-switch-pack')?.addEventListener('click', switchActivePack);
-  document.getElementById('btn-phone-pack')?.addEventListener('click', switchActivePack);
+  document.getElementById('btn-switch-pack')?.addEventListener('click', switchActiveWeek);
+  document.getElementById('btn-phone-pack')?.addEventListener('click', switchActiveWeek);
+  document.getElementById('btn-week-selector')?.addEventListener('click', switchActiveWeek);
 
   document.getElementById('btn-sound')?.addEventListener('click', () => {
     const enabled = store.toggleSound();
     if (!enabled) audio.stopSpeech();
     hud.refreshAll();
-    hud.showToast(enabled ? '🔊' : '🔇', enabled ? '已開啟遊戲音效與語音朗讀' : '已切換為靜音模式');
+    hud.showToast(enabled ? '🔊' : '🔇', enabled ? '已開啟遊戲音效與英語／粵語朗讀' : '已切換為靜音模式');
   });
 
   document.getElementById('btn-lang-toggle')?.addEventListener('click', () => {
     const bi = store.toggleBilingual();
     hud.refreshAll();
-    hud.showToast('🌐', bi ? '已切換為「中/EN 雙語解說」模式' : 'Switched to English Explanation Mode');
+    hud.showToast('🌐', bi ? '已切換為「中/EN 雙語解說」模式' : 'Switched to English Focus Mode');
   });
 
   document.getElementById('btn-open-journal')?.addEventListener('click', () => {
     hud.closeDrawers();
-    journalModal.open('daily');
+    parentSummaryModal.open('summary');
+    syncEnginePause();
+  });
+
+  document.getElementById('btn-open-parent-summary')?.addEventListener('click', () => {
+    hud.closeDrawers();
+    parentSummaryModal.open('summary');
     syncEnginePause();
   });
 
@@ -359,13 +369,11 @@ async function bootstrap() {
 
   document.getElementById('btn-auto-guide')?.addEventListener('click', () => {
     hud.closeDrawers();
-    if (!activePack) return;
-    const prog = store.getPackProgress(activePack.id);
-    const nextStage = activePack.stages.find((st) => {
-      const qs = activePack.questions.filter((q) => q.stageId === st.id);
-      return qs.some((q) => !prog.masteredIds.includes(q.id));
-    }) || activePack.stages[0];
-    if (nextStage) engine.navigateToSlot(nextStage.buildingSlot);
+    if (!activeWeek) return;
+    const prog = store.getWeekProgress(activeWeek.id);
+    const doneSet = new Set(prog.completedMissionIds || []);
+    const nextMission = (activeWeek.missions || []).find((m) => !doneSet.has(m.id)) || activeWeek.missions[0];
+    if (nextMission) engine.navigateToSlot(nextMission.buildingSlot);
   });
 
   // Outdoor Tool Bar
@@ -440,8 +448,8 @@ async function bootstrap() {
     document.getElementById('indoor-furn-edit-pill')?.classList.add('hidden');
   });
 
-  // Apply Initial Pack & Render UI
-  applyActivePack(activePack);
+  // Apply Initial Week Pack & Render UI
+  applyActiveWeek(activeWeek);
   hud.syncZoneUI('outdoor');
 }
 

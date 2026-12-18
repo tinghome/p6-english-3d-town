@@ -6,6 +6,7 @@ export class AudioManager {
     this._currentUtterance = null;
     this._speakTimer = null;
     this._preferredVoice = null;
+    this._preferredZhVoice = null;
     this._unlocked = false;
 
     const unlockOnce = () => {
@@ -49,6 +50,13 @@ export class AudioManager {
       } else {
         this._preferredVoice = voices.find((v) => /^en/i.test(v.lang || '')) || null;
       }
+
+      const hkVoices = voices.filter((v) => /^(?:yue|zh[-_]HK)/i.test(v.lang || '') || /cantonese|sin[-_ ]?ji|hk/i.test(v.name || ''));
+      this._preferredZhVoice =
+        hkVoices.find((v) => v.localService) ||
+        hkVoices[0] ||
+        voices.find((v) => /^zh/i.test(v.lang || '')) ||
+        null;
     } catch (e) {}
   }
 
@@ -156,12 +164,25 @@ export class AudioManager {
     }
 
     this.stopSpeech();
-    const cleanText = String(text || '').replace(/_+/g, ' blank ').trim();
+    const cleanText = String(text || '')
+      .replace(/\s*\/\/\s*/g, ', ')
+      .replace(/_+/g, ' blank ')
+      .trim();
     if (!cleanText) return false;
 
+    const requestedLang = String(callbacks.lang || '').toLowerCase();
+    const isCantonese = requestedLang.startsWith('zh') || requestedLang.startsWith('yue') || /[\u4e00-\u9fff]/.test(cleanText);
+    if (!this._preferredVoice && !this._preferredZhVoice) this.#refreshVoices();
+
     const utter = new SpeechSynthesisUtterance(cleanText);
-    if (!this._preferredVoice) this.#refreshVoices();
-    if (this._preferredVoice) {
+    if (isCantonese) {
+      if (this._preferredZhVoice) {
+        utter.voice = this._preferredZhVoice;
+        utter.lang = this._preferredZhVoice.lang || 'zh-HK';
+      } else {
+        utter.lang = 'zh-HK';
+      }
+    } else if (this._preferredVoice) {
       utter.voice = this._preferredVoice;
       utter.lang = this._preferredVoice.lang || 'en-GB';
     } else {

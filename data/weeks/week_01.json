@@ -1,0 +1,997 @@
+{
+  "id": "week_01",
+  "weekNumber": 1,
+  "title": "Week 1：深度閱讀、AI 自律與團隊協作破冰",
+  "shortLabel": "🗓️ Week 1",
+  "themeFocus": "Part i 英文朗讀尾音 (-ed/-s/th) 與 3 步實例表達｜Part ii 具體肯定、微笑應對打斷、邀約安靜組員與總結共識",
+  "weekendParentTips": [
+    {
+      "title": "英語個人追問模擬（Part i）",
+      "prompt": "Parent asks in English: 'Besides reading books, how does your leadership or teamwork experience at school help you stay calm during challenges?'",
+      "coachPoint": "留意有否自然運用 3 步公式（立場 ➔ 具體真實事件如風紀/機械人隊除錯 ➔ 個人體會），語調唔好似背稿。"
+    },
+    {
+      "title": "粵語小組「被搶話＋照顧安靜組員」實景演練（Part ii）",
+      "prompt": "家長扮搶話組員突然打斷發言，另一位家人扮安靜唔出聲；請學生示範微笑不嘆氣接話，並自然轉頭邀請安靜組員表態。",
+      "coachPoint": "嚴格觀察眉頭有無皺起、有無嘆氣，以及肯定別人時有無先覆述對方具體理由（禁止只講「你講得好好」）。"
+    },
+    {
+      "title": "英語朗讀實時咬字抽查（130–180 字）",
+      "prompt": "請學生用比平時慢 15% 嘅速度重讀 Day 1 或 Day 3 短文，刻意讀清楚每個字尾 -ed / -s 及 th 音，遇到 // 位輕停半秒。",
+      "coachPoint": "朗讀評分重清晰、自然斷句同眼神接觸（每句結尾抬頭望考官一眼）。"
+    }
+  ],
+  "bookshelfTips": [
+    "🇬🇧 三步黃金答法：1. 清晰立場 ➔ 2. 具體校園／隊伍實例（自然融入個人經歷）➔ 3. 實際改善方案或得著！",
+    "📖 英文朗讀秘訣：遇 // 意群停頓半拍、字尾 -ed/-s 清脆收尾、不要低頭趕速度，每段完結微笑望向考官。",
+    "🎯 粵語小組大忌：切忌空泛讚「你講得好好！」要講「我好同意你啱啱提到【具體原因】，我想從另一角度補充…」",
+    "🤝 照顧安靜組員必殺句：「林同學，頭先見你一直好專心聽，對於呢一點你點睇呀？不如聽下你嘅想法？」",
+    "😊 遇上搶話／反駁：保持自然微笑、雙手平放、零嘆氣！等對方講完講句：「多謝你提醒呢個角度，其實我哋可以…」",
+    "🪑 退場五秒決定好感度：雙手輕扶椅子推回原位、面向考官微微點頭「Thank you, teachers. Goodbye!」先轉身出門。"
+  ],
+  "oralDialogues": [
+    {
+      "id": "W01_WARM_DEER",
+      "villagerSlot": "deer",
+      "lang": "en-GB",
+      "speech": "Good morning, {{playerName}}! Before entering {{targetSchoolLabel}}, let us warm up in English: 'What do you enjoy most about working in a school team?'",
+      "choices": [
+        {
+          "text": "'I love solving tricky problems together—like during {{stemAchievementTag}}, calm communication turned errors into shared learning!'",
+          "correct": true,
+          "replyZh": "自然又真誠！有明確立場又有真實團隊實例，完全唔會似背誦罐頭句！(+120 💰)",
+          "modelSpeech": "I love solving tricky problems together. During our robotics practices, calm communication always turned technical errors into shared learning."
+        },
+        {
+          "text": "'I like teamwork because my teammates are very friendly and winning medals makes me happy.'",
+          "correct": false,
+          "replyZh": "太簡短概括啦！試下講一件具體合作點樣幫你克服困難嘅小故事，印象分即刻倍增！",
+          "modelSpeech": "I love solving tricky problems together. During our robotics practices, calm communication always turned technical errors into shared learning."
+        }
+      ]
+    },
+    {
+      "id": "W01_WARM_SQUIRREL",
+      "villagerSlot": "squirrel",
+      "lang": "zh-HK",
+      "speech": "早晨 {{playerName}}！假設小組討論時有組員講完一個點子，你想表示贊成再補充自己意見，邊句最加分呀？",
+      "choices": [
+        {
+          "text": "「我同意黃同學提到『節省書包重量對護脊好緊要』，同時我想補充視力健康方面……」",
+          "correct": true,
+          "replyZh": "好有傾聽意識！先精準複述對方重點先再接自己理據，考官一眼睇得出你有專心聽大家講！(+120 💰)",
+          "modelSpeech": "我好同意黃同學啱啱提到減輕書包重量對護脊好重要，同時我想從保護眼睛嘅角度補充多一個實行方法。"
+        },
+        {
+          "text": "「你講得好好呀！好啦到我講下我準備咗嗰三個重點先……」",
+          "correct": false,
+          "replyZh": "呢句就係「空泛肯定＋自顧自背稿」陷阱！記得指出人哋好喺邊一個具體點子先再接下去！",
+          "modelSpeech": "我好同意黃同學啱啱提到減輕書包重量對護脊好重要，同時我想從保護眼睛嘅角度補充多一個實行方法。"
+        }
+      ]
+    }
+  ],
+  "missions": [
+    {
+      "id": "W01_M1",
+      "num": 1,
+      "dayLabel": "Day 1",
+      "buildingSlot": "shop_1",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "1.書香面試館",
+      "shopName": "1. 書香個人面試館",
+      "signSubtitle": "英文朗讀與追問",
+      "missionTitle": "Day 1｜Part i 英語個人面見：校園閱讀與深度思考",
+      "icon": "📖",
+      "npcKey": "barnaby",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：英文朗讀點樣先似高小領袖？",
+        "whyAsked": "名校英文個人面見第一關必睇即場朗讀（Unseen Reading Aloud），測試語速控制、尾音（-ed / -s）咬字、停頓節奏，以及睇你有無真正理解文章主題。",
+        "howToStructure": "① 先用 15 秒默讀掃視關鍵字 ② 開口比平時慢 15%，遇標點或 // 意群稍停半秒 ③ 追問用「立場 ➔ 真實例子 ➔ 個人得著」三步回答。",
+        "keyReminder": "講完一句或者回答結束時，保持自然眼神接觸同微笑，唔好急住低頭！"
+      },
+      "notes": [
+        {
+          "icon": "🔤",
+          "title": "朗讀三大扣分位急救",
+          "body": "特別讀清楚過去式 -ed（placed, learned, discovered）、複數 -s（students, chapters, pages）同咬舌音 th（through, thoughts）。",
+          "highlight": "語速寧願穩陣清晰，切勿搶快吞音！"
+        },
+        {
+          "icon": "🧱",
+          "title": "英文追問 3 步黃金架構",
+          "body": "Standpoint（開門見山）➔ Personal Example（自然代入校園／服務或閱讀經歷）➔ Takeaway（未來如何實踐）。",
+          "highlight": "避免空泛字句，用一件真實小事證明你嘅習慣！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Quiet Corners in a Busy Campus",
+        "passagePlain": "Every Tuesday morning, a bright corner opens inside our school library twenty minutes before classes begin. Students sit neatly beside tall wooden shelves filled with illustrated science magazines, colourful world atlases, and classic adventure stories. Last winter, a small group of Primary Six student helpers noticed that younger pupils often skipped longer English chapters because unfamiliar words looked intimidating at first glance. Instead of simply complaining, the helpers designed helpful bookmark cards explaining tricky terms in clear, simple English. Soon, more students stayed calmly through recess, turned printed pages slowly, and discussed interesting discoveries with nearby friends. Reading aloud together trained their patience, built steady concentration, and sparked lively curiosity about the wider world. Even though short video clips entertain quickly on glowing tablets, deep reading teaches young learners how to pause, compare ideas thoughtfully, and express their own voices with calm confidence inside every classroom.",
+        "passageChunked": "Every Tuesday morning, // a bright corner opens inside our school library // twenty minutes before classes begin. // Students sit neatly beside tall wooden shelves // filled with illustrated science magazines, colourful world atlases, // and classic adventure stories. // Last winter, // a small group of Primary Six student helpers noticed // that younger pupils often skipped longer English chapters // because unfamiliar words looked intimidating at first glance. // Instead of simply complaining, // the helpers designed helpful bookmark cards // explaining tricky terms in clear, simple English. // Soon, more students stayed calmly through recess, // turned printed pages slowly, // and discussed interesting discoveries with nearby friends. // Reading aloud together trained their patience, // built steady concentration, // and sparked lively curiosity about the wider world. // Even though short video clips entertain quickly on glowing tablets, // deep reading teaches young learners how to pause, // compare ideas thoughtfully, // and express their own voices // with calm confidence inside every classroom.",
+        "targetSecRange": [50, 85],
+        "trickyWords": [
+          {
+            "word": "skipped",
+            "phonetic": "/skɪpt/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "動詞字尾清音 /t/ 要短促清楚，千祈唔好讀成 skip-ped 兩音節！"
+          },
+          {
+            "word": "designed",
+            "phonetic": "/dɪˈzaɪnd/",
+            "category": "字尾 -ed (/d/)",
+            "tip": "n 結尾動詞後接濁音 /d/，輕柔收尾唔好發成 '-ed' 獨立音節。"
+          },
+          {
+            "word": "discoveries",
+            "phonetic": "/dɪˈskʌv.ər.iz/",
+            "category": "字尾 -s (/z/)",
+            "tip": "複數尾音讀濁音 /z/，同時重音放第二音節 -cov-。"
+          },
+          {
+            "word": "through",
+            "phonetic": "/θruː/",
+            "category": "咬舌音 th",
+            "tip": "舌尖輕輕伸出上下齒之間送氣發出清音 /θ/，唔好讀成 'fru'。"
+          },
+          {
+            "word": "thoughtfully",
+            "phonetic": "/ˈθɔːt.fəl.i/",
+            "category": "th ＋ 重音節奏",
+            "tip": "字首咬舌 /θ/，重音擺喺第一音節，避免後段吞音含糊。"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W01_M1_Q1",
+          "question": "In the passage, senior helpers made bookmark cards for younger pupils. If you saw younger schoolmates struggling with something, what would you do?",
+          "coachHints": {
+            "standpoint": "In my view, older students should take active responsibility to help younger schoolmates feel welcomed rather than just watching.",
+            "personalExample": "For example, during my {{leadershipTag}}, I sometimes meet junior pupils who feel lost or nervous before morning assembly, so I bend down, explain clearly step by step, and walk them to their line.",
+            "takeaway": "Taking small, patient actions builds a caring campus where everyone learns together happily."
+          },
+          "sampleResponse": "In my view, senior students should step forward kindly when younger schoolmates struggle. During my school leadership duties, whenever junior pupils feel confused before busy routines, I slow down, listen first, and guide them step by step. Small acts of patience make the whole school warmer and more confident."
+        },
+        {
+          "id": "W01_M1_Q2",
+          "question": "The text compares printed reading with short video clips on tablets. Which helps you learn better in Primary Six, and why?",
+          "coachHints": {
+            "standpoint": "Personally, I prefer printed books for deep reflection, although short digital clips are handy for quick visual demos.",
+            "personalExample": "For instance, when preparing science projects or reading English stories at home, turning paper pages helps me annotate key vocabulary without pop-up distractions.",
+            "takeaway": "By keeping tablets strictly for checking tough science concepts while reading stories on paper, I protect both my focus and my eyesight."
+          },
+          "sampleResponse": "Personally, printed books help me learn much deeper, even though short videos are useful for quick visual demonstrations. When I read English stories on paper, I can underline new expressions and pause to think without tablet notifications distracting me. Combining quiet paper reading with focused digital research gives me the best balance."
+        },
+        {
+          "id": "W01_M1_Q3",
+          "question": "When you face a challenging task or tough English book that feels frustrating at first, how do you keep going?",
+          "coachHints": {
+            "standpoint": "I remind myself to break overwhelming challenges into calm, manageable steps instead of rushing or giving up.",
+            "personalExample": "Just like during {{stemAchievementTag}}, when a design or sensor did not work on our first try, staying calm and testing one part at a time helped our team fix the mistake.",
+            "takeaway": "Patience and steady reflection always turn early frustration into lasting confidence."
+          },
+          "sampleResponse": "Whenever a task feels intimidating at first, I break it into small steps instead of panicking. During my hands-on STEM team experiences, our prototype rarely succeeded on the very first run, yet testing one small detail calmly helped us improve. That same patient habit keeps me steady when tackling difficult books."
+        }
+      ],
+      "selfCheckItems": [
+        "我已用穩陣清晰語速朗讀整段 150+ 字文章，並刻意讀好 -ed / -s / th 尾音",
+        "回答追問時，我有先講清晰立場再自然舉出真實個人例子（無死背機械感）",
+        "全程我嘗試望住前方／鏡頭保持自然微笑，並控制在合理時間內講完"
+      ]
+    },
+    {
+      "id": "W01_M2",
+      "num": 2,
+      "dayLabel": "Day 2",
+      "buildingSlot": "shop_2",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "2.電子學習議事堂",
+      "shopName": "2. 粵語小組議事堂",
+      "signSubtitle": "電子學習討論實戰",
+      "missionTitle": "Day 2｜Part ii 粵語小組討論：小學推行平板電腦電子學習利與弊",
+      "icon": "💬",
+      "npcKey": "mochi",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：小組討論贏在「承接＋照顧組員」",
+        "whyAsked": "粵語小組討論唔係辯論比賽鬥大聲！考官最睇重你有無真正聆聽他人、能唔能夠講出具體肯定、遇到搶話有幾沉穩，以及識唔識主動邀請安靜組員加入。",
+        "howToStructure": "① 先覆述上一位同學嘅具體理據作肯定 ➔ ② 再補上自己角度或平衡方案 ➔ ③ 留意邊位同學未出聲，溫柔開咪邀請 ➔ ④ 尾聲整合共識。",
+        "keyReminder": "千祈唔好只講「你講得好好」！亦要保持零嘆氣、保持微笑接話！"
+      },
+      "notes": [
+        {
+          "icon": "🎯",
+          "title": "具體肯定公式（禁止空泛讚美）",
+          "body": "「好同意黃同學提到【即時查字典／減輕書包】呢點好實用，我想再補充如果配合定時護眼休息……」先點出對方具體貢獻，先至展示到真正合作。",
+          "highlight": "講出對方個「具體點子」，唔好得一句「我都係咁諗」！",
+          "isHighlight": true
+        },
+        {
+          "icon": "🤝",
+          "title": "主動照顧安靜組員",
+          "body": "見旁邊組員點頭但未發言，微笑講：「林同學，頭先見你一直專心聽，對於護眼時間限制你點睇呀？」即時展現領袖視野。",
+          "highlight": "每次小組最少主動邀請一次安靜隊友！"
+        }
+      ],
+      "discussionPrompt": "討論題目：「學校建議高小全面改用平板電腦上課及交功課，取代部分紙本課本。你們贊成還是認為需要設立特別守則？請一起討論出一個平衡方案。」",
+      "brainstormAngles": [
+        "✅ 贊成好處：即時互動測驗與音頻示範、減少沉重書包護脊、省卻大量影印用紙",
+        "⚠️ 潛在憂慮：長時間睇螢幕影響視力、彈出訊息易分心、低年級手寫練字機會減少",
+        "⚖️ 平衡方案：主科深度閱讀留紙本／高小探究與語音用平板＋每 25 分鐘強制護眼遠望"
+      ],
+      "peers": {
+        "supportive": { "name": "黃同學 (友善型)", "avatar": "🐶", "trait": "語氣溫和，舉出生活化例子" },
+        "dominant": { "name": "陳同學 (搶話型)", "avatar": "🦁", "trait": "性急想搶主導，語氣帶否定" },
+        "quiet": { "name": "林同學 (安靜型)", "avatar": "🐰", "trait": "默默記筆記，一直未敢舉手發言" }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定組員觀點（拒絕空泛讚美）",
+          "speakerRole": "supportive",
+          "peerSpeech": "「大家好，我覺得用平板電腦上堂幾好呀，因為平時書包好重，一部平板可以裝晒英文同常識練習，仲可以即時聽標準發音，溫習好方便！」",
+          "coachPrompt": "輪到 {{playerName}} 接話！請揀出能「精準肯定對方具體好處」再推進討論嘅最佳開局（避免只讚「你講得好好」或自顧自背稿）：",
+          "choices": [
+            {
+              "text": "「好多謝黃同學頭先提出『減輕書包重量』同『即時聽英文發音』呢兩個好實際嘅優點！順住你呢個方向，我諗大家仲要兼顧保護眼睛，例如定時限制望螢幕分鐘，大家點睇？」",
+              "quality": "best",
+              "feedback": "✅ 高分示範！精準引述對方兩個具體重點先肯定，再自然引入「護眼平衡」新角度，並將球拋返給全組！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「你講得好好呀！我完全同意！跟住我想講我自己三個重點：第一電腦好快、第二環保、第三功課方便！」",
+              "quality": "vague",
+              "feedback": "⚠️ 跌入「空泛肯定」扣分位！「你講得好好」太敷衍，無覆述人哋邊點好，之後直接背自己三點更顯得無互動。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「其實我唔覺得書包有幾重喎，我反而覺得寫紙本筆記先最緊要，應該繼續用返書本。」",
+              "quality": "weak",
+              "feedback": "⚠️ 語氣太直接否定組員！就算觀點唔同，都應先肯定對方講得有道理部分，先再禮貌補充紙本嘅價值。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "好多謝黃同學頭先提到減輕書包同即時聽英文發音呢兩個好實際嘅優點！順住你嘅方向，我建議仲可以加埋每二十五分鐘護眼休息，等學習同時健康。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 被搶話打斷時：保持微笑・零嘆氣接話",
+          "speakerRole": "dominant",
+          "peerSpeech": "「哎呀洗乜咁煩定咩二十五分鐘啫！啲人上堂用平板自然會分心打機啦，我覺得要嘛全部禁用、要嘛放開晒用，唔使搞咁多規定！」",
+          "smileCue": "😊 情緒教練提醒：遇到陳同學語氣衝動兼否定建議，即刻放鬆膊頭、保持自然微笑、千祈唔好「唉」嘆氣或皺眉！深吸半口氣溫和接話。",
+          "coachPrompt": "陳同學語氣強硬仲否定折衷方案，{{playerName}} 點樣微笑又得體咁化解對立？",
+          "choices": [
+            {
+              "text": "（微笑點頭）「陳同學好直接咁指出同學分心打機嘅風險，呢份擔心好真實亦好值得重視！所以學校可以用『上課專用鎖定模式』只開學習 App，咁就唔會全禁而失去發音好處啦！」",
+              "quality": "best",
+              "feedback": "✅ 風度滿分！先微笑接納對方焦慮背後嘅合理關注（防分心），再用具體工具（App 鎖定模式）化解非黑即白僵局，展現 Band 1 名校重視嘅沉穩協作！",
+              "bonusStar": 0
+            },
+            {
+              "text": "（細聲嘆氣皺眉）「其實你講嘢唔好咁極端啦，全禁用點跟上時代呀，完全唔合理喎。」",
+              "quality": "weak",
+              "feedback": "⚠️ 注意微表情同嘆氣！嘆氣＋話人「極端／唔合理」喺面試觀察表會即時扣協作態度分！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「哦……咁跟陳同學講全部禁用或者照用啦，我無乜所謂。」",
+              "quality": "vague",
+              "feedback": "⚠️ 過度退縮放棄建設性意見會令小組討論停滯不前，其實你只要保持微笑講出具體管理方法就好好！",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "陳同學提醒同學可能會分心嘅擔憂好真實！為了解決呢個問題，學校可以啟動上課專用鎖定模式，保留學習功能又防止打機，兩邊都可以兼顧。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 主動邀請安靜組員發言（團隊加分位 +1🌟）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學低頭望住手卡微微點頭，幾次想舉手又收返埋，仲未講過一句話…）",
+          "coachPrompt": "時間過咗一大半，你留意到林同學（🐰）一直未出聲！點樣發揮領袖照顧精神？",
+          "choices": [
+            {
+              "text": "「我哋啱啱討論咗設備同防止分心；林同學，頭先見你好專心做筆記，對於點樣平衡手寫練字同平板學習，你點睇呀？好想聽下你嘅意見！」",
+              "quality": "best",
+              "feedback": "🌟 獲得團隊加分 +1 🌟！先短結前面進度再點名微笑邀請安靜組員，令林同學好安心講出好點子（例如英文作文手寫打稿、聽說練習用平板），全組氣氛即刻升華！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「既然林同學無意見，咁我哋直接快快脆舉手投票決定算啦，唔好嘥時間。」",
+              "quality": "weak",
+              "feedback": "⚠️ 忽視安靜組員兼催促投票會失分，小組評估好睇你有無主動帶動所有人參與。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「你講唔講呀林同學？好快到時間啦喎，隨便講兩句好唔好？」",
+              "quality": "vague",
+              "feedback": "⚠️ 催促語氣會令害羞同學更加緊張！俾一個具體小問題方向佢接（例如問佢手寫感受）會更親切自然。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我哋傾到防止分心同護眼時間，林同學見你一直好專心寫筆記，對平衡紙本手寫同平板學習你有咩睇法呀？好想聽下你嘅意見！"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合共識收尾（15 秒清晰總結）",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你問我……我覺得其實可以用『混合時間表』，每日只有英文聆聽同科學模擬先開平板，中文抄寫同閱讀保留紙本，咁手寫同眼睛都保護到。」",
+          "coachPrompt": "林同學講出咗好清晰嘅「混合時間表」點子！距離結束仲有 20 秒，請幫小組做個漂亮共識總結：",
+          "choices": [
+            {
+              "text": "「總結大家嘅好提議：我哋整合黃同學嘅互動護脊優點、陳同學提醒嘅『課堂 App 鎖定防分心』，再採納林同學嘅『分科混合時間表』加每 25 分鐘護眼休息！大家同意呢個最終方案嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 滿分總結！逐一感謝兼點名整合 3 位組員嘅真實貢獻，向大家確認共識後微笑收尾，考官對你領袖氣質一定印象深刻！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「時間差唔多啦，咁我哋總結就係我頭先建議嗰個方案，大家跟住做啦，謝謝老師。」",
+              "quality": "weak",
+              "feedback": "⚠️ 只歸功自己而漏咗提隊友貢獻，會令前面辛苦建立嘅團隊合作感扣分。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「大家講得都好好，我哋全部同意學校用平板電腦，討論完畢！」",
+              "quality": "vague",
+              "feedback": "⚠️ 總結得太含糊，漏咗講最精彩嘅鎖定防分心同混合時間表共識條件。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結今日共識：我哋結合互動教學好處、採用平板鎖定防分心，並實行林同學提出嘅分科混合時間表同定時護眼休息。請問大家都同意嗎？多謝各位組員！"
+        }
+      ],
+      "selfCheckItems": [
+        "肯定黃同學時，我有複述佢講嘅具體內容（無只講「你講得好好」）",
+        "面對陳同學插嘴否定，我有保持自然微笑＋零嘆氣接話",
+        "我有主動邀請安靜嘅林同學分享睇法，並喺尾聲整合大家點子收尾"
+      ]
+    },
+    {
+      "id": "W01_M3",
+      "num": 3,
+      "dayLabel": "Day 3",
+      "buildingSlot": "shop_3",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "3.創科口試坊",
+      "shopName": "3. 創科英語面試坊",
+      "signSubtitle": "AI 思辨朗讀＋經歷對答",
+      "missionTitle": "Day 3｜Part i 英語個人面見：AI 工具與機械人除錯啟發",
+      "icon": "🤖",
+      "npcKey": "hoot",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣自然講出 STEAM／隊伍經歷而唔似背書？",
+        "whyAsked": "Band 1 英中極重視科技素養與誠信。考官好怕聽到學生只識講「AI is smart」或者照背履歷表獎項；佢哋想聽你喺過程點樣解決一個「真困難」。",
+        "howToStructure": "① 講出你對 AI 嘅核心原則（Copilot 而非代寫）② 用「當時遇到一個具體難題 ➔ 我哋點測試解決」講出隊伍／STEAM 體會 ③ 收尾講返做人處事態度。",
+        "keyReminder": "講過去做過嘅實驗／測試時，留意動詞過去式字尾 -ed 同團隊複數 -s 咬字！"
+      },
+      "notes": [
+        {
+          "icon": "🧠",
+          "title": "AI 黃金定位：Cognitive Copilot",
+          "body": "形容 AI 為學習副駕駛（helpful guide for brainstorming and testing mistakes），同時堅守自己動手思考與查證（double-check every detail myself）。",
+          "highlight": "主動點出「過程遇到錯 ➔ 除錯測試」最有真實說服力！"
+        },
+        {
+          "icon": "🔊",
+          "title": "長字重音與清晰咬字",
+          "body": "留意 technology (-NOL-), challenges (-CHAL-), solutions (-LU-), responsibility (-BIL-) 嘅重音位置。",
+          "highlight": "讀長字放慢少少拆開音節讀準重音，即時顯得自信大方！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Testing Ideas Step by Step",
+        "passagePlain": "Artificial intelligence appears inside many modern learning apps today, offering fast hints whenever students feel stuck on tricky problems. However, smart software never replaces patient human thinking during real teamwork. Last term, a primary robotics club built an automated plant-watering model for the school courtyard. During early trials, the moisture sensors flashed false warnings whenever morning sunlight warmed the wooden table. Rather than guessing wildly or copying code blindly from websites, the members checked every wire connection carefully, recorded numbers on a chart, and adjusted one small rule at a time. After three calm afternoons of debugging, the system watered the thirsty herbs accurately. Those students realized that genuine discovery grows through honest effort, careful testing, and supportive communication. Tools can guide us faster, yet curiosity, responsibility, and perseverance remain the true hearts of young inventors.",
+        "passageChunked": "Artificial intelligence appears // inside many modern learning apps today, // offering fast hints // whenever students feel stuck on tricky problems. // However, // smart software never replaces patient human thinking // during real teamwork. // Last term, // a primary robotics club built // an automated plant-watering model for the school courtyard. // During early trials, // the moisture sensors flashed false warnings // whenever morning sunlight warmed the wooden table. // Rather than guessing wildly // or copying code blindly from websites, // the members checked every wire connection carefully, // recorded numbers on a chart, // and adjusted one small rule at a time. // After three calm afternoons of debugging, // the system watered the thirsty herbs accurately. // Those students realized // that genuine discovery grows through honest effort, // careful testing, and supportive communication. // Tools can guide us faster, // yet curiosity, responsibility, and perseverance // remain the true hearts of young inventors.",
+        "targetSecRange": [52, 88],
+        "trickyWords": [
+          {
+            "word": "sensors",
+            "phonetic": "/ˈsen.səz/",
+            "category": "字尾複數 -s (/z/)",
+            "tip": "留意尾音 s 必須讀清，避免漏讀變成單數 sensor。"
+          },
+          {
+            "word": "flashed",
+            "phonetic": "/flæʃt/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "sh + ed 接清脆 /t/，讀成單音節唔好拖長。"
+          },
+          {
+            "word": "adjusted",
+            "phonetic": "/əˈdʒʌs.tɪd/",
+            "category": "字尾 -ed (/ɪd/)",
+            "tip": "t 結尾動詞後接明確 /ɪd/，重音擺喺 -just-。"
+          },
+          {
+            "word": "thirsty",
+            "phonetic": "/ˈθɜː.sti/",
+            "category": "咬舌音 th",
+            "tip": "開頭輕咬舌尖送氣 /θ/，唔好讀成 'firsty'。"
+          },
+          {
+            "word": "responsibility",
+            "phonetic": "/rɪˌspɒn.sɪˈbɪl.ə.ti/",
+            "category": "多音節字重音",
+            "tip": "主要重音穩落 -BIL- 音節，逐段順讀就唔會「kick」住！"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W01_M3_Q1",
+          "question": "Have you ever experienced a moment in a team or project where something went wrong at first, like the sensors in the passage?",
+          "coachHints": {
+            "standpoint": "Yes, setbacks happen often in hands-on projects, and they taught me to debug problems calmly instead of blaming teammates.",
+            "personalExample": "For instance, during {{stemAchievementTag}}, one small part kept behaving unpredictably right before our practice deadline, so I worked with my teammates to test one step at a time until we spotted the bug.",
+            "takeaway": "Staying calm and listening to team observations helped us turn failure into real improvement."
+          },
+          "sampleResponse": "Yes, setbacks happen quite often in real teamwork, and they taught me not to panic. During my school robotics team experiences, a sensor once gave unexpected results just before practice ended. Instead of blaming anyone, we tested each cable and rule one by one until we uncovered the cause. That experience showed me calm testing matters more than quick luck."
+        },
+        {
+          "id": "W01_M3_Q2",
+          "question": "If you use an AI app while preparing English homework or speeches at home, how do you stop yourself from relying on it too much?",
+          "coachHints": {
+            "standpoint": "I treat AI strictly as a learning coach or quiz tool while insisting on thinking and speaking independently.",
+            "personalExample": "For example, I always write my own ideas or speak my first draft on paper first, and then ask AI only to check grammar gaps or quiz my pronunciation.",
+            "takeaway": "Keeping my own honest effort first ensures my real skills grow stronger every week."
+          },
+          "sampleResponse": "I treat AI strictly as a helpful learning coach rather than a shortcut. At home, I always brainstorm and draft my own answers first, and only use digital tools afterward to check tricky pronunciation or spot grammar mistakes I missed. Doing the thinking myself ensures I stay confident inside a real interview room."
+        },
+        {
+          "id": "W01_M3_Q3",
+          "question": "Why do you think schools like {{targetSchoolLabel}} value communication skills just as much as technical or coding skills?",
+          "coachHints": {
+            "standpoint": "Because brilliant ideas only help others when a team listens respectfully and explains concepts clearly.",
+            "personalExample": "Whether working in a coding club or during {{leadershipTag}}, clear communication prevents misunderstandings and ensures quieter members feel valued too.",
+            "takeaway": "Strong technology skills paired with warm empathy allow students to build tools that genuinely serve people."
+          },
+          "sampleResponse": "Because great technical ideas can only help people when teammates communicate clearly and respectfully. Whether we are debugging code together or helping classmates during school duty, active listening prevents frustration and brings out everyone's best ideas. Combining logical curiosity with genuine empathy lets students serve the wider community."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀創科短文時，我有讀準 sensors / flashed / adjusted / thirsty 嘅字尾同咬舌音",
+        "回答失敗經驗時，我有自然講出「當時錯乜 ➔ 點樣逐步排查」，無刻意炫耀或背稿",
+        "我有清楚表達對 AI 「只作輔助、堅持獨立思考」嘅誠信立場"
+      ]
+    },
+    {
+      "id": "W01_M4",
+      "num": 4,
+      "dayLabel": "Day 4",
+      "buildingSlot": "shop_4",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "4.AI功課公約廳",
+      "shopName": "4. AI 功課守則議事廳",
+      "signSubtitle": "誠信與分工小組實戰",
+      "missionTitle": "Day 4｜Part ii 粵語小組討論：小學生用 AI 查資料應如何定立守則？",
+      "icon": "⚖️",
+      "npcKey": "mochi",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：談爭議話題點樣做到「不偏激＋有原則」？",
+        "whyAsked": "AI 與功課誠信係近兩年最熱門真題！考官留意你會唔會一刀切極端，定係能夠用同理心結合實際校規，提出落地可行嘅小組共識。",
+        "howToStructure": "① 先肯定隊友擔心「懶惰抄襲」或希望「提升效率」嘅出發點 ② 建議具體「紅線守則＋正確用法」③ 遇搶話保持微笑零嘆氣，並照顧安靜隊友。",
+        "keyReminder": "講完自己意見後，試下加一句：「未知各位對呢個界線有咩補充？」保持討論流動！"
+      },
+      "notes": [
+        {
+          "icon": "🛡️",
+          "title": "立場鮮明但語氣溫和",
+          "body": "守住底線：「絕對唔可以整段複製當自己功課」，但同意可用作「查解生字／問邏輯提示」，展現誠信兼靈活思考。",
+          "highlight": "講得出「咩做得、咩唔做得」最顯成熟！"
+        },
+        {
+          "icon": "👂",
+          "title": "接話不搶先、不翻白眼",
+          "body": "即使對方語速好快打斷你，先點頭記下對方字眼，等一秒喘氣位先接返自己個「補充原因」。",
+          "highlight": "微笑定住氣場，自然贏得小組尊重！"
+        }
+      ],
+      "discussionPrompt": "討論題目：「班入面有同學提議用 AI 工具幫手做專題研習同檢查作文，亦有同學擔心咁樣會變相作弊。小組應如何訂立一份『班本 AI 使用公約』？」",
+      "brainstormAngles": [
+        "🟢 允許用法：激發腦力激盪大綱、解釋難明科學概念、做完草稿後檢查錯字提示",
+        "🔴 紅線禁止：直接生成整篇作文複製遞交、未經查證照抄虛構數據、代做思考題",
+        "📜 公約落實：文末附上「AI 輔助聲明欄」誠實寫明參考邊部分，由同學自己親手改寫"
+      ],
+      "peers": {
+        "supportive": { "name": "黃同學 (友善型)", "avatar": "🐶", "trait": "同意先分清「查資料」同「代寫」界線" },
+        "dominant": { "name": "陳同學 (搶話型)", "avatar": "🦁", "trait": "覺得整份公約無人遵守、不如禁晒好過" },
+        "quiet": { "name": "林同學 (安靜型)", "avatar": "🐰", "trait": "一直諗緊老師點樣檢查邊個用咗 AI" }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定組員觀點",
+          "speakerRole": "supportive",
+          "peerSpeech": "「我贊成先分清界線！比如用 AI 解釋難明嘅歷史背景或者提供三個思考方向係好事，但直接叫佢寫晒全篇報告就一定係欺騙。」",
+          "coachPrompt": "輪到 {{playerName}} 發言，點樣具體承接黃同學再帶出實用執行做法？",
+          "choices": [
+            {
+              "text": "「好認同黃同學把『啟發方向』同『直接代寫』分清楚嘅界線！順住呢個原則，我建議要求每位同學保留手寫初稿或者自己修改紀錄，證明真正思考過，咁就更公平。」",
+              "quality": "best",
+              "feedback": "✅ 精準扣題！先覆述「啟發 vs 代寫」界線表示贊同，再提出「保留修改／手寫初稿」做驗證方法，極具執行力！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「黃同學講得好啱呀，我都反對作弊。跟住我想講下其實 AI 好聰明，所以老師都要學識新科技先得。」",
+              "quality": "vague",
+              "feedback": "⚠️ 只講「講得好啱」比較空泛，後段偏離咗點樣幫同學訂立「班本公約」呢個核心任務。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「其實 AI 好多時都會寫錯資料，所以根本無需要定界線，我哋自己查字典已經足夠。」",
+              "quality": "weak",
+              "feedback": "⚠️ 直接推翻前面組員提出嘅分工建議會令討論氣氛變僵，宜先肯定佢提出界線嘅用心。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好認同黃同學將啟發思路同直接代寫清晰分開！配合呢條原則，我建議大家同時保留手寫大綱或者思考草稿，等老師清楚見到個人真實努力。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 遇搶話質疑：微笑零嘆氣拆解",
+          "speakerRole": "dominant",
+          "peerSpeech": "「講就容易！如果有人偷偷地返屋企複製晒再手抄一次呢？你又睇唔出！寫咩公約都無用，不如成間學校一律嚴禁算啦！」",
+          "smileCue": "😊 保持微笑、零嘆氣提醒：陳同學大聲質疑「公約無用」，唔好急住反擊！微笑點頭承認「誠信靠自覺確實有挑戰」，再用正面機制回應。",
+          "coachPrompt": "{{playerName}} 點樣微笑接住陳同學嘅質疑並保持團隊建設性？",
+          "choices": [
+            {
+              "text": "（微笑點頭）「陳同學講中咗最現實嘅盲點——真係好靠同學誠信自律！正正因為咁，我哋公約可以加多一項『口頭簡報問答』，自己真係做過就會答得出，唔單止靠防作弊軟件，亦培養誠實品格。」",
+              "quality": "best",
+              "feedback": "✅ 極高情商！完全無嘆氣或衝突，仲讚陳同學點出盲點，再配「口頭問答驗真功夫」巧妙化解「全部一刀切嚴禁」嘅極端意見！",
+              "bonusStar": 0
+            },
+            {
+              "text": "（嘆一口氣）「如果個個都當同學係賊全部嚴禁，咁學校仲洗乜教自主學習呀？你太負面啦。」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣加上標籤對方「太負面」喺小組面試極高危！任何情況都唔好對組員貼標籤。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「係喎，咁全部禁用好似安全啲喎，大家跟陳同學啦。」",
+              "quality": "vague",
+              "feedback": "⚠️ 輕易放棄公約核心目的，會顯得缺乏主見同折衷解難能力。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "陳同學點出自律好關鍵嘅現實問題！其實我哋可以加設口頭問答環節，親手研究過一定講得清思路，既保護公平又教導誠實面對新工具。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 邀請安靜組員補充（+1🌟 團隊精神）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學細細聲自言自語似想寫低啲嘢，但又望一望大家唔敢插口…）",
+          "coachPrompt": "陳同學同黃同學傾得熱烈，你有注意到林同學仲未開過聲，點樣自然請佢加入？",
+          "choices": [
+            {
+              "text": "「林同學，頭先見你好細心記低我哋提過嘅『口頭問答』同『草稿紀錄』，如果喺班入面實行，你覺得仲需要邊條細則令大家更易跟從呀？」",
+              "quality": "best",
+              "feedback": "🌟 +1 🌟 團隊合作加分！主動留意安靜隊友嘅小動作並問一條開放又具體嘅問題，俾足安全感對方發言！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「喂林同學，你係咪無諗法呀？淨係剩返你未講嘢喎。」",
+              "quality": "weak",
+              "feedback": "⚠️ 「係咪無諗法」太有壓迫感，令原本緊張嘅同學更難開口！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「林同學你同唔同意上面兩點？點一點頭我就當你同意啦！」",
+              "quality": "vague",
+              "feedback": "⚠️ 幫人代言剝奪咗佢表達自己真正睇法嘅機會。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "林同學見你好細心記住剛才建議，如果真係喺班度推行呢份 AI 公約，你有冇咩貼士令大家更樂意誠實遵守呀？"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合班本公約三大共識收尾",
+          "speakerRole": "quiet",
+          "peerSpeech": "「其實……我覺得功課最尾可以加一行『AI 感謝宣言』，誠實寫出幫手檢查咗邊部分，唔扣分反而獎勵誠實，咁大家就唔怕講真話！」",
+          "coachPrompt": "好正嘅「AI 誠實申報欄」建議！請用最後 20 秒統合全員點子清晰總結：",
+          "choices": [
+            {
+              "text": "「好有建設性！我哋一致總結『班本 AI 公約』三步共識：第一，如黃同學所講只限啟發與查證、保留思考草稿；第二，採納陳同學關注加入簡短口頭問答；第三，加上林同學嘅『誠實申報欄』鼓勵自律誠信！多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 教科書級領袖總結！結構清晰（一、二、三點），而且全部 3 位組員嘅名字同具體貢獻一個無漏！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁我哋就用誠實申報欄決定啦，討論時間到，多謝老師！」",
+              "quality": "vague",
+              "feedback": "⚠️ 遺漏咗前面兩位同學提過嘅「保留草稿」同「口頭問答」，總結唔夠完整。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「我覺得我哋已經講晒全部優點，希望班主任批准用平板，謝謝。」",
+              "quality": "weak",
+              "feedback": "⚠️ 無緊扣回「班本公約」實質條文收尾。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我哋整合咗三項班本公約共識：第一只作啟發並保留思考草稿，第二加設簡短口頭簡報確保真實理解，第三加入誠實申報欄表揚自律，多謝大家！"
+        }
+      ],
+      "selfCheckItems": [
+        "我有具體肯定隊友點子再補充「草稿／口頭問答」落地規則",
+        "被質疑「公約無用」時，我保持微笑無嘆氣，仲肯認對方擔憂再化解",
+        "我有留心帶動安靜組員加入並作出清晰一二三點總結"
+      ]
+    },
+    {
+      "id": "W01_M5",
+      "num": 5,
+      "dayLabel": "Day 5",
+      "buildingSlot": "shop_5",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "5.綠意服務站",
+      "shopName": "5. 綠意品德服務站",
+      "signSubtitle": "環保朗讀與領袖品格",
+      "missionTitle": "Day 5｜Part i 英語個人面見：校園環保實踐與關懷他人",
+      "icon": "🌱",
+      "npcKey": "hoot",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點解英中好鍾意考「環保與學校服務」？",
+        "whyAsked": "關懷社區、承擔責任同品德修養係傳統名校核心價值。考官透過環保日常實例，睇你係真做過定係只識講口號「Save the Earth」。",
+        "howToStructure": "① 讀穩朗讀短文嘅複數 -s 同動詞過去式 -ed ② 追問切忌講空口號，直接講一件你做過（如帶可重用水樽／幫班房分類／當值勸諭同學）嘅具體畫面！",
+        "keyReminder": "記得準備一句具體生活實例＋一個實際鼓勵別人一齊做嘅小行動！"
+      },
+      "notes": [
+        {
+          "icon": "🌿",
+          "title": "用「小行動」講出大品格",
+          "body": "用 'carry a reusable bottle', 'sort clean plastics patiently', 'remind schoolmates gently' 取代空洞口號。",
+          "highlight": "生活細節比大口號真實十倍！"
+        },
+        {
+          "icon": "🎙️",
+          "title": "th 與多音節穩定度",
+          "body": "注意 thoughtfully, cloth, bottles, containers, encouraged 等詞嘅清晰開合與字尾爆破音。",
+          "highlight": "每個動詞 -ed 同名詞 -s 都要清楚交代收尾！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Small Green Habits Every Noon",
+        "passagePlain": "Shortly after twelve o'clock every sunny Wednesday, cheerful helpers gather beside the covered playground to manage our green lunch routine. Previously, dozens of plastic forks and damp paper napkins filled the school bins within twenty brief minutes. This autumn, senior prefects introduced clean sorting trays and cloth lunch mats for every primary class. Instead of scolding younger children loudly when mistakes happened, the older helpers smiled calmly, showed them how to rinse containers quickly, and praised every careful effort. Within three busy weeks, general waste dropped noticeably, and even shy first-graders proudly carried reusable utensils in small fabric pouches. Caring for the planet does not require dramatic speeches or expensive gadgets. Real leadership starts through patient daily habits, warm teamwork, and setting a steady example that encourages others across the campus to protect our shared environment together.",
+        "passageChunked": "Shortly after twelve o'clock every sunny Wednesday, // cheerful helpers gather beside the covered playground // to manage our green lunch routine. // Previously, // dozens of plastic forks and damp paper napkins // filled the school bins within twenty brief minutes. // This autumn, // senior prefects introduced clean sorting trays // and cloth lunch mats for every primary class. // Instead of scolding younger children loudly // when mistakes happened, // the older helpers smiled calmly, // showed them how to rinse containers quickly, // and praised every careful effort. // Within three busy weeks, // general waste dropped noticeably, // and even shy first-graders proudly carried reusable utensils // in small fabric pouches. // Caring for the planet does not require // dramatic speeches or expensive gadgets. // Real leadership starts through patient daily habits, // warm teamwork, // and setting a steady example that encourages others across the campus // to protect our shared environment together.",
+        "targetSecRange": [52, 88],
+        "trickyWords": [
+          {
+            "word": "minutes",
+            "phonetic": "/ˈmɪn.ɪts/",
+            "category": "發音拼寫陷阱＋字尾 -s",
+            "tip": "重音第一音節，讀 /ˈmɪn.ɪts/，千祈唔好讀成 /maɪˈnjuːts/。"
+          },
+          {
+            "word": "cloth",
+            "phonetic": "/klɒθ/",
+            "category": "字尾咬舌音 th",
+            "tip": "結尾舌尖輕輕頂住牙齒吐氣發 /θ/，唔好讀成 'clof'。"
+          },
+          {
+            "word": "dropped",
+            "phonetic": "/drɒpt/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "p 後接 -ed 讀短促清音 /t/，單音節乾脆收尾。"
+          },
+          {
+            "word": "pouches",
+            "phonetic": "/ˈpaʊ.tʃɪz/",
+            "category": "字尾 -es (/ɪz/)",
+            "tip": "ch 結尾加 -es 必讀多一個 /ɪz/ 音節。"
+          },
+          {
+            "word": "encourages",
+            "phonetic": "/ɪnˈkʌr.ɪdʒ.ɪz/",
+            "category": "第三人稱單數 -es",
+            "tip": "ge 結尾同樣要發出清楚 /ɪz/，主謂一致唔可吞音！"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W01_M5_Q1",
+          "question": "In the passage, older helpers smiled calmly instead of scolding younger pupils. Why does gentle guidance work better than strict scolding?",
+          "coachHints": {
+            "standpoint": "In my opinion, gentle encouragement makes younger children willing to learn good habits instead of feeling scared or defensive.",
+            "personalExample": "For instance, during {{leadershipTag}}, whenever younger pupils forget corridor rules, speaking calmly while showing the right way works far faster than raising my voice.",
+            "takeaway": "Respectful leadership builds trust and encourages lasting positive habits on campus."
+          },
+          "sampleResponse": "In my opinion, calm encouragement helps younger pupils truly understand why a rule matters rather than feeling frightened. During my school leadership duties, speaking gently and demonstrating what to do always works much better than scolding. Respectful guidance turns daily rules into willing habits."
+        },
+        {
+          "id": "W01_M5_Q2",
+          "question": "Tell me one small green habit you personally practice with your family or classmates at home or school.",
+          "coachHints": {
+            "standpoint": "I believe daily green habits work best when they are simple and convenient enough for the whole family to stick with.",
+            "personalExample": "At home and school, I carry a reusable stainless-steel water bottle daily and check Grade 1 energy labels or switch off standby sockets before leaving rooms.",
+            "takeaway": "When simple green actions become automatic routines, cutting single-use waste feels natural rather than troublesome."
+          },
+          "sampleResponse": "I keep daily green habits simple so I never skip them. Every school day I pack my reusable water bottle and metal spoon, and at home I make sure air-conditioning stays around 25.5 degrees with standby sockets switched off at night. Small consistent routines quickly add up to real savings."
+        },
+        {
+          "id": "W01_M5_Q3",
+          "question": "What kind of student club or service team would you love to join if you enter {{targetSchoolLabel}}?",
+          "coachHints": {
+            "standpoint": "I would love to join both a technology or STEM innovation club and a campus service team.",
+            "personalExample": "With my background in {{stemAchievementTag}} and {{leadershipTag}}, I enjoy designing practical eco-solutions and helping newer classmates settle in happily.",
+            "takeaway": "Contributing both creative thinking and warm service lets me grow alongside the school community."
+          },
+          "sampleResponse": "I would be excited to join both a STEM robotics club and a campus service team. Because I enjoy hands-on engineering problem-solving as well as caring for younger schoolmates, combining creative projects with warm service would let me contribute actively and learn from inspiring seniors."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀綠意午膳短文時，我有讀清楚 minutes / cloth / dropped / encourages 等字尾",
+        "談及服務領導時，我有解釋點解「溫和示範比大聲責備更有效」＋結合真實經驗",
+        "回答理想中學社團時，我有扣緊自己專長同點樣服務新學校社群"
+      ]
+    },
+    {
+      "id": "W01_M6",
+      "num": 6,
+      "dayLabel": "Day 6",
+      "buildingSlot": "shop_6",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "6.無塑午膳協商廳",
+      "shopName": "6. 無塑校園協商廳",
+      "signSubtitle": "環保折衷小組討論",
+      "missionTitle": "Day 6｜Part ii 粵語小組討論：校園推廣『無塑自備餐具日』可行方案",
+      "icon": "🍱",
+      "npcKey": "barnaby",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣令原本「不方便」嘅政策變得人人肯跟？",
+        "whyAsked": "無塑／走塑政策貼近日常新聞。考官睇你有無同理心顧及低年級同學、清潔姐姐及家長接送負擔，定係只講道德高調。",
+        "howToStructure": "① 肯定同學關心衛生清潔嘅真實困難 ② 建議循序漸進「一星期一日起步＋校園設簡易清洗區」③ 主動請靜態組員分享。",
+        "keyReminder": "繼續練習：不講「你講得好好」，無嘆氣微笑接話，主動拉林同學發言！"
+      },
+      "notes": [
+        {
+          "icon": "🧼",
+          "title": "顧及衛生與清潔細節",
+          "body": "諗多一步「點解同學怕帶？」——怕油膩弄污書包！加「隔水餐具袋＋校工／風紀協調水龍頭沖洗」即見高下。",
+          "highlight": "解決「痛點」比喊環保口號高分！"
+        },
+        {
+          "icon": "🤗",
+          "title": "領袖同理態度",
+          "body": "保持友善開放語氣，將每個人提出嘅顧慮轉化為設計更好方案嘅線索。",
+          "highlight": "多講「順住你呢個顧慮，我哋可以點改善」！"
+        }
+      ],
+      "discussionPrompt": "討論題目：「學校想推行『每週無塑自備餐具日』，要求同學唔用外賣即棄塑膠／木製餐具。有同學覺得忘記帶好麻煩、餐具洗唔乾淨好污糟。小組如何設計一個人人樂意參與嘅推廣計劃？」",
+      "brainstormAngles": [
+        "♻️ 環保原意：從源頭減廢，每年為全校減省數以萬計即棄餐具與紙巾",
+        "🧼 衛生顧慮：擔心油膩餐具弄污書包、午飯後只有幾分鐘去洗碗唔切",
+        "🚀 分階段方案：先從逢星期三推行＋提供環保膠盒清洗區／借用潔淨備用不鏽鋼匙羹"
+      ],
+      "peers": {
+        "supportive": { "name": "黃同學 (友善型)", "avatar": "🐶", "trait": "同意先由一星期一日試點開始" },
+        "dominant": { "name": "陳同學 (搶話型)", "avatar": "🦁", "trait": "抱怨洗碗超污糟又易跌爛，好麻煩唔想搞" },
+        "quiet": { "name": "林同學 (安靜型)", "avatar": "🐰", "trait": "諗到點樣照顧有時真係大頭蝦唔記得帶嘅同學" }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定並接力深化",
+          "speakerRole": "supportive",
+          "peerSpeech": "「我覺得唔可以一次過逼大家日日帶，應該先由每個星期三推行『無塑星期三』試點，等同學同屋企人慢慢習慣準備！」",
+          "coachPrompt": "輪到 {{playerName}} 回應，先肯定黃同學「每週試點」具體亮點再加一項執行配合：",
+          "choices": [
+            {
+              "text": "「好贊成黃同學提出先設『無塑星期三』試點，咁樣真係減低好多屋企人一時間嘅適應壓力！配合呢個固定日子，仲可以喺禮拜二班主任提醒多一聲，幫大家養成習慣。」",
+              "quality": "best",
+              "feedback": "✅ 貼心又實際！先具體點名讚『週三試點減輕適應壓力』，再用『禮拜二溫馨提醒』無縫配合。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「黃同學講得好好呀！我好支持環保，大家都知道地球暖化好嚴重。」",
+              "quality": "vague",
+              "feedback": "⚠️ 「講得好好」配泛泛地球暖化口號，無實際推進小組嘅計劃設計。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「一個禮拜一日太少啦！我覺得既然要環保，即刻全日五日推行先有用。」",
+              "quality": "weak",
+              "feedback": "⚠️ 太快全盤否定循序漸進建議，忽略咗同學同家長適應需要。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好認同黃同學提議先設無塑星期三試點，減輕家長同學一開始適應壓力！配合呢個固定日子，逢星期二可以有小提示幫大家準備好餐具袋。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 面對「嫌麻煩抱怨」：微笑零嘆氣解決痛點",
+          "speakerRole": "dominant",
+          "peerSpeech": "「哎呀星期三一樣好麻煩呀！食完咖哩或者油膩飯盒，喺洗手盆逼住洗，油淋淋整污糟晒成個書包同英文簿點算呀？！」",
+          "smileCue": "😊 保持微笑・零嘆氣：唔好覺得陳同學嫌三嫌四而皺眉！反而多謝佢點出「油膩弄污書包」呢個最真實嘅痛點。",
+          "coachPrompt": "{{playerName}} 點樣微笑又聰明地化解陳同學對清潔油膩嘅抗拒？",
+          "choices": [
+            {
+              "text": "（微笑接話）「多謝陳同學講出呢個最真實嘅顧慮——整污糟英文簿真係好頭痕！其實大家唔使急住喺學校洗潔精刷，只需要用紙抹淨裝入防水拉鏈餐具袋帶返屋企先洗，校內唔洗逼洗手盆就乾淨好多！」",
+              "quality": "best",
+              "feedback": "✅ 解難滿分！用輕鬆幽默態度認同整污糟功課嘅痛點，即場提出「防水拉鏈袋＋返屋企洗」，令抱怨即變實用方案！",
+              "bonusStar": 0
+            },
+            {
+              "text": "（微嘆一口氣）「環保梗係要付出少少唔方便㗎啦，忍一忍就得，唔好咩都嫌麻煩啦。」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣兼訓斥隊友「咩都嫌麻煩」，容易惹起反感而難以達成團隊共識。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁怕整污糟嘅話，叫校工姐姐幫大家逐個洗好似又唔太好……唔知點算好喎。」",
+              "quality": "vague",
+              "feedback": "⚠️ 卡住無解法；考官希望見到你提供實際可行嘅替代辦法。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "陳同學提到驚整污糟功課真係好實際！其實只需要用防水拉鏈袋裝好餐具帶返屋企洗，唔使急住喺學校洗手盆大排長龍，方便又乾淨。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 邀請安靜組員想應急備案（+1🌟 團隊加分）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學一直細心聽，輕輕抬起頭又望返張紙…）",
+          "coachPrompt": "輪到關顧安靜組員林同學（🐰）！點樣自然請佢思考「萬一真係唔記得帶點算」？",
+          "choices": [
+            {
+              "text": "「林同學，頭先解決咗清潔問題，如果真係有同學大頭蝦偶爾忘記帶餐具，你覺得學校可以點樣提供暖心後備支援呀？聽下你嘅想法！」",
+              "quality": "best",
+              "feedback": "🌟 +1 🌟 團隊合作加分！俾咗明確又易接話嘅場景問林同學，即刻幫助對方投入貢獻金點子！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「林同學仲差你未講嘢喎，快啲講一個原因啦，唔好再沉默啦。」",
+              "quality": "weak",
+              "feedback": "⚠️ 批評「唔好再沉默」太傷人自信，完全違背照顧隊友本意。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「林同學應該都同意防水袋好好用，我哋繼續下一個話題先。」",
+              "quality": "vague",
+              "feedback": "⚠️ 沒真正邀請佢發表過個人意見。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "林同學，頭先傾到點樣免整污糟書包；如果萬一真係有同學偶爾大頭蝦唔記得帶餐具，你有冇諗到暖心後備支援方法？"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合全員點子漂亮總結",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你……我覺得校務處可以放一盒消毒好嘅後備不鏽鋼匙羹，借完登記下日洗乾淨還返，仲可以獎勵全班達標換小貼紙！」",
+          "coachPrompt": "好貼地嘅借還系統＋鼓勵機制！請整合 3 位隊友貢獻收尾：",
+          "choices": [
+            {
+              "text": "「多謝大家嘅好心思！總結我哋『無塑星期三』計劃：採納黃同學每週一日試點、用防水餐具袋解決陳同學關注嘅衛生痛點，加上林同學提議嘅消毒備用匙羹借還同集印獎勵！大家同意嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 圓滿共識！將試點、防水袋、備用借還三大實操細節串埋一齊，邏輯兼溫暖度滿分！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁我哋最後決定送小貼紙俾大家就完，謝謝老師。」",
+              "quality": "vague",
+              "feedback": "⚠️ 漏講關鍵試點同防水袋措施，重點不夠完整。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「如果唔帶就無得食飯應該最有效，我講完啦，謝謝！」",
+              "quality": "weak",
+              "feedback": "⚠️ 懲罰太極端同林同學暖心借還原意相反。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結我哋無塑星期三方案：採用黃同學一週一日試點，配合防水餐具袋解決清潔疑慮，加設林同學提議嘅消毒備用借還箱同小獎勵，謝謝各位！"
+        }
+      ],
+      "selfCheckItems": [
+        "肯定黃同學時，我有複述「一週一日試點減輕壓力」等具體點子",
+        "面對陳同學抱怨油膩麻煩，我有保持微笑零嘆氣，並提出防水袋實際解法",
+        "我有溫暖邀請安靜組員加入並完整總結三位組員貢獻"
+      ]
+    },
+    {
+      "id": "W01_M7",
+      "num": 7,
+      "dayLabel": "Day 7",
+      "buildingSlot": "town_hall",
+      "missionType": "ETIQUETTE_CHECK",
+      "shortTab": "🏛️ 禮儀與時事館",
+      "shopName": "🏛️ 禮儀與時事總部",
+      "signSubtitle": "進退場禮儀＋時事快答",
+      "missionTitle": "Day 7｜面試禮儀五步曲 ＆ 校園／香港時事微訓練",
+      "icon": "🏛️",
+      "npcKey": "kk",
+      "estimatedMins": 10,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點解進退場 15 秒係考官心底第一把尺？",
+        "whyAsked": "考官每年見幾百位小六生，進門有無敲門眼神問好、坐姿定唔定、遇到難題有無嘆氣、離開有無推返張凳，直接反映一個學生嘅家庭教養與情緒穩定度。",
+        "howToStructure": "記熟「敲門問好 ➔ 坐直微笑望考官 ➔ 專心零嘆氣 ➔ 3 步時事快答 ➔ 致謝推椅道別」五連環！",
+        "keyReminder": "推動椅子時記住雙手輕拿放落，唔好喺地下拖出「吱吱」聲！"
+      },
+      "notes": [
+        {
+          "icon": "🚪",
+          "title": "入場・坐姿・離場黃金細節",
+          "body": "敲門兩下入室 ➔ 企定望老師道早安「Good morning, teachers.」➔ 待老師示意先坐下、雙手放膝上 ➔ 完場輕推椅子入枱底先講「Thank you, teachers. Goodbye!」",
+          "highlight": "講話時保持微笑＋自然 Eye Contact！"
+        },
+        {
+          "icon": "📰",
+          "title": "時事快答三步法",
+          "body": "遇到校園或香港生活時事（例如「過馬路睇手機風險／社區關愛行動」），講：核心觀點 ➔ 一件日常觀察 ➔ 學生自身可以點做。",
+          "highlight": "貼地真誠觀察最受考官讚賞！"
+        }
+      ],
+      "checkpoints": [
+        {
+          "stepNum": 1,
+          "title": "Step 1｜敲門與進場問好 (Knock & Greet)",
+          "actionCue": "企喺門外輕敲兩聲 ➔ 開門微笑步入 ➔ 站在椅子旁望向兩位考官清晰講：'Good morning, teachers.'",
+          "pitfallWarning": "🚫 切忌未敲門直接衝入、一邊行一邊低頭急講、或者未獲老師示意就搶先拉開椅子坐下。",
+          "practicePrompt": "即刻開聲練習講一句清晰大方進場問好：",
+          "sampleSpoken": "Good morning, teachers. Thank you for meeting me today."
+        },
+        {
+          "stepNum": 2,
+          "title": "Step 2｜端正坐姿與眼神接觸 (Upright Posture & Eye Contact)",
+          "actionCue": "坐椅面約三分二位置（背脊挺直唔挨後背）、雙腳平放地面、雙手自然疊放膝上，微笑望住發問老師。",
+          "pitfallWarning": "🚫 切忌轉動椅腳、抖腳、雙手托腮、扯衣角或答題期間眼神不停飄向天花板／地板。",
+          "practicePrompt": "對住鏡子或螢幕挺直坐好 10 秒，試下邊微笑望住鏡頭邊自我介紹開頭：",
+          "sampleSpoken": "My name is {{playerName}}, and I enjoy learning through science experiments and serving younger schoolmates."
+        },
+        {
+          "stepNum": 3,
+          "title": "Step 3｜抗壓專注與零嘆氣管理 (Calm Listening & Zero Sighing)",
+          "actionCue": "聽唔明問題或者遇上小組被反駁時，保持眉毛舒展微笑，用禮貌英語請求重複：'Pardon me, could you kindly repeat that question?'",
+          "pitfallWarning": "🚫 絕對禁止講 'Huh?'、'啊？'、發出嘆氣聲「唉…」、皺眉頭或拍枱。",
+          "practicePrompt": "練習大方請求考官重複問題，或於腦中默念微笑保持 5 秒：",
+          "sampleSpoken": "Excuse me, could you please repeat the second part of the question? Thank you!"
+        },
+        {
+          "stepNum": 4,
+          "title": "Step 4｜校園／香港生活時事微快答 (45 秒實戰)",
+          "actionCue": "題目（可用英語或粵語練習一次）：'Nowadays, many pedestrians cross roads while looking at smartphones. Why is this risky, and what simple reminder can students share?'",
+          "coachHints": {
+            "standpoint": "Looking at phones while crossing roads is dangerous because it slows down reaction time around turning vehicles.",
+            "personalExample": "Just like during {{leadershipTag}}, reminding younger peers to keep eyes forward and stay alert on busy crossings keeps everyone much safer.",
+            "takeaway": "Putting phones inside pockets until reaching a safe pavement protects both ourselves and drivers."
+          },
+          "pitfallWarning": "🚫 避免只講一句 'It is very bad, don't look at phone' 就收線，記得講清楚原因＋具體學生點幫手。",
+          "practicePrompt": "按下 45 秒錄音，試用「立場 ➔ 觀察實例 ➔ 實際做法」作答：",
+          "sampleSpoken": "In my view, looking at smartphones while crossing streets is risky because distractions hide approaching bicycles and cars. Just as I remind younger schoolmates to stay attentive during morning walks, putting phones safely inside pockets until stepping onto clear pavements protects everyone's safety."
+        },
+        {
+          "stepNum": 5,
+          "title": "Step 5｜致謝、推椅歸位與微笑道別 (Thank, Push Chair In & Say Goodbye)",
+          "actionCue": "老師宣布完結後先起身站定 ➔ 雙手輕扶椅子推回桌下（避免摩擦聲）➔ 轉向考官微微鞠躬道謝道別再行出門口。",
+          "pitfallWarning": "🚫 切忌未推椅子就急步轉身走、單手大力拖凳發出響聲，或者一出房即鬆懈講太大聲。",
+          "practicePrompt": "配合起身輕推椅子動作，清晰微笑講完道別句：",
+          "sampleSpoken": "Thank you very much, teachers. Have a lovely day. Goodbye!"
+        }
+      ],
+      "selfCheckItems": [
+        "我已開聲實地練習「敲門問好」及「站起輕推椅子道別」完整動作",
+        "練習時我刻意檢查自己全程保持坐直微笑、零嘆氣零皺眉",
+        "我已用 3 步公式完成時事快答，講出具體點子而非只講兩三個字"
+      ]
+    }
+  ]
+}

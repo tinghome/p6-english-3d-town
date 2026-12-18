@@ -1,0 +1,13 @@
+{
+  "currentWeek": "week_01",
+  "weeks": [
+    {
+      "id": "week_01",
+      "weekNumber": 1,
+      "file": "./data/weeks/week_01.json",
+      "title": "Week 1：深度閱讀、AI 自律與團隊協作破冰",
+      "shortLabel": "🗓️ Week 1",
+      "themeFocus": "Part i 英文朗讀咬字與三步實例法｜Part ii 具體肯定、邀請安靜組員與微笑接話"
+    }
+  ]
+}

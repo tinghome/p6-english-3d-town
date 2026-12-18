@@ -1,0 +1,174 @@
+{
+  "syllabus": [
+    {
+      "weekId": "week_01",
+      "weekNumber": 1,
+      "title": "Week 1：深度閱讀、AI 自律與團隊協作破冰",
+      "themeFocus": "Part i 英文朗讀尾音 (-ed/-s/th) 與 3 步實例表達｜Part ii 具體肯定、微笑應對打斷、邀約安靜組員與總結共識",
+      "englishThemes": [
+        "School Library & Deep Reading Habits (Printed Books vs Short Clips)",
+        "AI Learning Apps & Robotics Sensor Debugging",
+        "Green Lunch Habits & Gentle Student Leadership"
+      ],
+      "cantoneseTopics": [
+        "學校建議高小全面改用平板電腦上課及交功課，取代部分紙本課本，如何定立平衡方案？",
+        "班內推行班本『AI 使用公約』：如何區分啟發查證與功課抄襲？",
+        "學校推行『每週無塑自備餐具日』，如何解決清潔與忘記帶餐具痛點？"
+      ],
+      "currentAffairsTopic": "Pedestrians looking at smartphones while crossing streets"
+    },
+    {
+      "weekId": "week_02",
+      "weekNumber": 2,
+      "title": "Week 2：運動抗逆、時間管理與同理解難",
+      "themeFocus": "Part i 語速控制與經歷轉折表達｜Part ii 體育與靜觀時間平衡、校園朋輩調解",
+      "englishThemes": [
+        "Cross-Country Running & Overcoming Mid-Race Fatigue",
+        "Time-Blocking Diaries & Balancing Revision With Rest",
+        "Helping a Nervous New Transfer Classmate Settle In"
+      ],
+      "cantoneseTopics": [
+        "測驗週前小息應該留堂做額外練習，定係保留 15 分鐘戶外舒展運動？",
+        "有同學於午膳時間打尖引起爭執，學生風紀與組員應如何協調與建議校方改善排隊安排？",
+        "高小應否舉辦跨級『大哥哥大姐姐』學習配對計劃？"
+      ],
+      "currentAffairsTopic": "Supporting overwhelmed classmates before busy exam weeks"
+    },
+    {
+      "weekId": "week_03",
+      "weekNumber": 3,
+      "title": "Week 3：社區關愛、跨代共融與公共禮儀",
+      "themeFocus": "Part i 自然連讀與 -ed/-s 發音｜Part ii 雙重視角（個人＋管理方）分析社區難題",
+      "englishThemes": [
+        "Teaching Elderly Neighbours Smartphone Banking Safety",
+        "Community Book Exchange Boxes in Apartment Lobbies",
+        "Respecting Shared Public Spaces on Busy City Ferries"
+      ],
+      "cantoneseTopics": [
+        "屋苑走廊或公園出現長者被詐騙短訊誤導情況，青少年義工隊可以點樣設計長幼防騙工作坊？",
+        "港鐵車廂內有乘客因讓座問題大聲指責穿著校服嘅學生，當事學生同港鐵職員各自應該點做？",
+        "社區圖書館應否增設週末『青少年朗讀陪伴長者時段』？"
+      ],
+      "currentAffairsTopic": "Youth volunteers teaching digital safety to senior citizens"
+    },
+    {
+      "weekId": "week_04",
+      "weekNumber": 4,
+      "title": "Week 4：科學好奇、實驗嚴謹與零推卸團隊",
+      "themeFocus": "Part i 科學長字重音與真實除錯舉例｜Part ii 面對實驗出錯唔互相指責、用測試數據講理",
+      "englishThemes": [
+        "Observing Backyard Bird Migration With Paper Field Notes",
+        "Solar Oven Failures & Fair Controlled Testing in Science",
+        "Why Museums Inspire Deeper Questions Than Search Engines"
+      ],
+      "cantoneseTopics": [
+        "科學小組匯報前一天發現模型感應器出錯，有組員互相指責對方寫錯，點樣冷靜主持分工補救？",
+        "學校打算將原本用來做實驗室探索嘅時間改為試卷操練，小組點樣向老師反映保留動手探究？",
+        "舉辦校際 STEAM 比賽時，『創意新穎』定『實用幫到身邊同學』更值得擺首位？"
+      ],
+      "currentAffairsTopic": "Food waste recycling and school composting initiatives in Hong Kong"
+    },
+    {
+      "weekId": "week_05",
+      "weekNumber": 5,
+      "title": "Week 5：健康數碼生活、睡眠衛生與家庭溝通",
+      "themeFocus": "Part i 反省成長領域與具體改進動作｜Part ii 不偏激談電子遊戲與親子約章",
+      "englishThemes": [
+        "Screen-Free Wind-Down Hours Before Bedtime",
+        "Outdoor Board Games vs Multiplayer Mobile Apps on Sundays",
+        "Designing a Calm Desk Corner for Focused Afternoon Study"
+      ],
+      "cantoneseTopics": [
+        "家長想週末沒收所有電子產品，但同學覺得需要同組員聯絡做功課，點樣傾一份雙贏『親子數碼約章』？",
+        "小學生應否擁有個人社交媒體帳戶？如何訂立安全分享界線？",
+        "班際慶祝會應該純玩不插電集體合作遊戲，定係舉辦手機電競比賽？"
+      ],
+      "currentAffairsTopic": "Balanced screen time and quality family meals without phones"
+    },
+    {
+      "weekId": "week_06",
+      "weekNumber": 6,
+      "title": "Week 6：文化傳承、藝術欣賞與雙面思辨",
+      "themeFocus": "Part i 描述人物成長轉變（讀本啟發）｜Part ii 平衡傳統手工與數碼博物館推廣",
+      "englishThemes": [
+        "Exploring Local Bamboo Theatre Craftsmanship & Patience",
+        "What Classic Stories Teach About Empathy & Second Chances",
+        "Comparing Oil Sketches on Paper With Digital Drawing Tablets"
+      ],
+      "cantoneseTopics": [
+        "學校舉辦中華文化日，揀『傳統紙藝工作坊』定『AR 虛擬文物導賞』好？點樣融合兩者？",
+        "學生藝術展應該由老師挑選最完美作品展出，定係每位同學都能展出一件自己創作？",
+        "點樣令香港傳統老店故事吸引小學生主動了解同珍惜？"
+      ],
+      "currentAffairsTopic": "Preserving local heritage buildings alongside modern urban development"
+    },
+    {
+      "weekId": "week_07",
+      "weekNumber": 7,
+      "title": "Week 7：愛護動物、生命教育與領袖擔當",
+      "themeFocus": "Part i 自然表達個人興趣連結（科學觀察＋關愛生命）｜Part ii 校園寵物角／領養責任討論",
+      "englishThemes": [
+        "Gentle Observation When Caring for Rescued Shelter Rabbits",
+        "Balancing School Aquarium Duties With Exam Schedules",
+        "Why Empathy Requires Listening Before Offering Solutions"
+      ],
+      "cantoneseTopics": [
+        "學校考慮設立『校園生命教育角』飼養小烏龜或魚類，點樣確保長假期照顧妥當而不變負擔？",
+        "見到網上有人為拍片吸引讚好而捉弄小動物，青少年見到呢類內容應該點應對？",
+        "如果要籌辦一次學校愛護動物籌款義賣，點樣保證衛生安全又籌到善款？"
+      ],
+      "currentAffairsTopic": "Responsible pet ownership and supporting local animal shelters"
+    },
+    {
+      "weekId": "week_08",
+      "weekNumber": 8,
+      "title": "Week 8：抗壓成長思維、友情原則與誠實抉擇",
+      "themeFocus": "Part i 兩難情境誠實原則回應｜Part ii 友誼與校規衝突時不偏私兼顧同理",
+      "englishThemes": [
+        "Turning an Unexpectedly Low Quiz Score Into a Study Map",
+        "When Helping a Friend Means Encouraging Honest Effort",
+        "Adapting Smoothly to Tougher Secondary One Subjects"
+      ],
+      "cantoneseTopics": [
+        "好朋友唔小心整爛課室公物想叫你幫手隱瞞，點樣喺保持友誼同時堅持誠實認錯？",
+        "班上比賽落敗後有同學唔肯同對手握手仲質疑評判不公，作為隊長或同學點調解？",
+        "升上中一面對全英語上課（EMI）壓力，學校可以點幫小六新生更快建立信心？"
+      ],
+      "currentAffairsTopic": "Developing growth mindset after setbacks in school competitions"
+    },
+    {
+      "weekId": "week_09",
+      "weekNumber": 9,
+      "title": "Week 9：可持續城市、節能創新與青年聲音",
+      "themeFocus": "Part i 能源環保與香港生活細節連結｜Part ii 多方持份者（學生／校方／家長）立場協調",
+      "englishThemes": [
+        "Checking Appliances & Grade One Labels at School and Home",
+        "Rainwater Harvesting Planters on Sunny School Rooftops",
+        "How Small Student Surveys Improved Campus Hall Acoustics"
+      ],
+      "cantoneseTopics": [
+        "夏天學校走廊與課室冷氣耗電驚人，點樣設計一個唔影響專心讀書嘅『校園節能比賽』？",
+        "如果學校獲得一筆社區環保資助，優先買『太陽能充電長椅』定係建『天台香草種植園』？",
+        "點樣鼓勵同學改用步行或公共交通上學減低碳排放，同時顧及住得遠嘅同學？"
+      ],
+      "currentAffairsTopic": "Urban heat island effect and greening primary school rooftops"
+    },
+    {
+      "weekId": "week_10",
+      "weekNumber": 10,
+      "title": "Week 10：終極全真模擬週 — 沉穩從容上陣！",
+      "themeFocus": "Part i 綜合高階朗讀＋靈活個人化接招｜Part ii 高壓搶話場面完美展現領袖禮儀與共識",
+      "englishThemes": [
+        "Why True Confidence Means Staying Curious Inside Any Room",
+        "Connecting Science Logic With Compassionate Community Care",
+        "Stepping Proudly Into Secondary School Life With Gratitude"
+      ],
+      "cantoneseTopics": [
+        "如果中學新生適應營只可以舉辦一日半日活動，你會點分配破冰團隊任務、學術導賞同靜態反思？",
+        "面對人工智能迅速改變各行各業，將來中學生最唔可以被機器取代嘅三種品格能力係乜嘢？",
+        "班上兩批同學為畢業紀念冊主題各持己見互不相讓，點樣主持最後一輪談判達成全班滿意共識？"
+      ],
+      "currentAffairsTopic": "Preparing calmly for secondary school transition and lifelong curiosity"
+    }
+  ]
+}

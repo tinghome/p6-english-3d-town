@@ -1,16 +1,16 @@
-export const STORAGE_KEY = 'p6_eng_town_v1';
+export const STORAGE_KEY = 'p6_eng_town_interview_v2';
 
 export const FURNITURE_CATALOG = [
   { id: 'rug', name: '森系綠葉圓地毯', icon: '🌸', defaultUnlocked: true, defaultX: 0.4, defaultZ: 0.4, desc: '鋪在房間中央的柔軟編織圓地毯' },
   { id: 'plant', name: '龜背竹大盆栽', icon: '🌿', defaultUnlocked: true, defaultX: 4.8, defaultZ: -3.9, desc: '充滿生機的動森風闊葉植物' },
   { id: 'sofa', name: '奶油暖色雙人梳化', icon: '🛋️', defaultUnlocked: false, defaultX: 0.8, defaultZ: -3.8, desc: '鬆軟舒適的暖黃色布藝梳化' },
-  { id: 'bookshelf', name: '百子櫃與學習書架', icon: '📚', defaultUnlocked: false, defaultX: -5.4, defaultZ: -1.6, desc: '點擊可隨機彈出本單元溫習金句！' },
-  { id: 'table', name: '原木茶几與抹茶套裝', icon: '🍵', defaultUnlocked: false, defaultX: 0.8, defaultZ: -0.8, desc: '點擊飲一杯抹茶，恢復活力 (+30 💰)' },
+  { id: 'bookshelf', name: '面試金句百寶書架', icon: '📚', defaultUnlocked: false, defaultX: -5.4, defaultZ: -1.6, desc: '點擊可隨機彈出本週升中面試黃金貼士！' },
+  { id: 'table', name: '原木茶几與抹茶套裝', icon: '🍵', defaultUnlocked: false, defaultX: 0.8, defaultZ: -0.8, desc: '點擊飲一杯熱茶放鬆心情 (+30 💰)' },
   { id: 'lamp', name: '暖光蘑菇落地燈', icon: '💡', defaultUnlocked: false, defaultX: -4.8, defaultZ: -3.9, desc: '點擊可開關室內溫馨暖光燈' },
   { id: 'bed', name: '北歐木框格子床', icon: '🛏️', defaultUnlocked: false, defaultX: -4.4, defaultZ: 2.2, desc: '配有柔軟枕頭與草綠被單的小木床' },
   { id: 'gramophone', name: '復古銅管留聲機', icon: '🎵', defaultUnlocked: false, defaultX: 4.8, defaultZ: -0.8, desc: '點擊可播放／暫停黑膠唱片旋轉' },
   { id: 'cattree', name: '豪華貓爬架跳台', icon: '🐾', defaultUnlocked: false, defaultX: 4.5, defaultZ: 2.4, desc: '點擊可愛小白貓會開心跳起打招呼！' },
-  { id: 'trophy', name: '英語大成功金星盃', icon: '🏆', defaultUnlocked: false, defaultX: 3.0, defaultZ: -3.8, desc: '象徵呈分試與升中面試勇奪佳績的榮耀獎盃！' }
+  { id: 'trophy', name: '100% 週冠軍榮耀金星盃', icon: '🏆', defaultUnlocked: false, defaultX: 3.0, defaultZ: -3.8, desc: '達成單週 100% 面試任務完賽時特別頒發的紀念金盃！' }
 ];
 
 export const GARDEN_CATALOG = [
@@ -37,7 +37,7 @@ export const GARDEN_CATALOG = [
 export const FISH_CATALOG = [
   { id: 'clownfish', name: '小丑魚 (Clownfish)', icon: '🐠', rarity: '常見', bells: 180, desc: '橙白相間的熱帶小魚' },
   { id: 'blackbass', name: '黑鱸魚 (Black Bass)', icon: '🐟', rarity: '常見', bells: 220, desc: '藍河最經典的常客！' },
-  { id: 'koi', name: '紅白錦鯉 (Nishikigoi)', icon: '🎏', rarity: '稀有', bells: 550, desc: '象徵考試與面試高分過關的幸運錦鯉' },
+  { id: 'koi', name: '紅白錦鯉 (Nishikigoi)', icon: '🎏', rarity: '稀有', bells: 550, desc: '象徵面試旗開得勝的幸運錦鯉' },
   { id: 'goldfish', name: '蘭壽金魚 (Ranchu)', icon: '🐡', rarity: '稀有', bells: 700, desc: '圓滾滾的可愛金魚' },
   { id: 'sturgeon', name: '中華鱘 (Sturgeon)', icon: '🦈', rarity: '極稀有', bells: 1300, desc: '體型龐大的遠古巡游魚類' },
   { id: 'coelacanth', name: '活化石腔棘魚 (Coelacanth)', icon: '🐋', rarity: '傳說級', bells: 2500, desc: '釣魚圖鑑最高榮耀！' }
@@ -51,32 +51,25 @@ export const CRITTER_CATALOG = [
   { id: 'firefly', name: '螢火蟲 (Firefly)', icon: '✨', rarity: '夜間限定', bells: 300, desc: '在夜間模式下出現機率大增，發出溫暖綠光！' },
   { id: 'mantis', name: '蘭花螳螂 (Orchid Mantis)', icon: '🌸', rarity: '稀有', bells: 600, desc: '偽裝成粉紅花瓣的高手' },
   { id: 'atlas', name: '皇蛾 (Atlas Moth)', icon: '🦋', rarity: '極稀有', bells: 1200, desc: '體型巨大的傳奇巨蛾' },
-  { id: 'goldstag', name: '黃金鬼艷鍬形蟲 (Golden Stag)', icon: '🐞', rarity: '傳說級', bells: 2000, desc: '圖書館館長夢寐以求的金色甲蟲！' }
+  { id: 'goldstag', name: '黃金鬼艷鍬形蟲 (Golden Stag)', icon: '🐞', rarity: '傳說級', bells: 2000, desc: '金色榮譽甲蟲！' }
 ];
 
 export const NPC_CATALOG = {
-  kk: { name: 'DJ K.K. 狗狗廣播員', emoji: '🐶', pitch: 280, role: '市政廳・聆聽與考官追問' },
-  mochi: { name: 'Dr. Mochi 白貓店長', emoji: '🐱', pitch: 480, role: '詞性、改錯與品格情境' },
-  hoot: { name: 'Prof. Hoot 貓頭鷹館長', emoji: '🦉', pitch: 310, role: '時態、創科與閱讀讀本' },
-  barnaby: { name: 'Chef Barnaby 烘焙小熊', emoji: '🐻', pitch: 230, role: '詞彙、自我介紹與小組討論' }
+  kk: { name: 'DJ K.K. 主考官', emoji: '🐶', pitch: 280, role: '禮儀與時事總部' },
+  mochi: { name: 'Dr. Mochi 協調導師', emoji: '🐱', pitch: 480, role: '粵語小組討論教練' },
+  hoot: { name: 'Prof. Hoot 創科導師', emoji: '🦉', pitch: 310, role: '英語個人面見考官' },
+  barnaby: { name: 'Chef Barnaby 口試教練', emoji: '🐻', pitch: 230, role: '朗讀與團隊協作導師' }
 };
 
 export const GACHA_COST_STARS = 3;
 
 export const PET_CATALOG = [
-  { id: 'shiba', name: '豆柴小汪 (Shiba Pup)', icon: '🐕', rarity: 'R', weight: 26, bodyHex: 0xe09f3e, accentHex: 0xfff8e7, collarHex: 0xe63946, soundText: '汪汪！Woof!', desc: '忠心活潑的小柴犬，最鍾意跟住主人跑勻全鎮！' },
-  { id: 'calico', name: '橘白小奶貓 (Ginger Kitty)', icon: '🐱', rarity: 'R', weight: 26, bodyHex: 0xf4a261, accentHex: 0xffffff, collarHex: 0x3ea6ec, soundText: '喵～！Meow!', desc: '愛撒嬌的橘白小貓，答啱題目會開心跳起！' },
-  { id: 'bunny', name: '雪球垂耳兔 (Snowy Bunny)', icon: '🐰', rarity: 'R', weight: 22, bodyHex: 0xfffdf9, accentHex: 0xffafcc, collarHex: 0xff70a6, soundText: '蹦蹦跳！Hop!', desc: '長長耳朵一跳一跳的雪白垂耳兔！' },
-  { id: 'hamster', name: '葵花籽小倉鼠 (Golden Hammy)', icon: '🐹', rarity: 'SR', weight: 12, bodyHex: 0xf6bd60, accentHex: 0xfffdf7, collarHex: 0x52b788, soundText: '吱吱！Squeak!', desc: '面珠墩圓滾滾的稀有金色小倉鼠！' },
-  { id: 'panda', name: '竹葉小熊貓 (Mini Panda)', icon: '🐼', rarity: 'SR', weight: 10, bodyHex: 0xfffdf9, accentHex: 0x231912, collarHex: 0x2a9d8f, soundText: '滾滾～Bamboo!', desc: '戴住竹葉領巾的超萌稀有小熊貓！' },
-  { id: 'starlight_deer', name: '星光金角小鹿 (Starlight Fawn)', icon: '🦌', rarity: 'SSR', weight: 4, bodyHex: 0xffe5ec, accentHex: 0xffd166, collarHex: 0x9b5de5, soundText: '星光閃耀！Sparkle!', desc: '傳說級星光守護小鹿，頭頂閃耀金色星角與光環！' }
-];
-
-export const DAILY_STAMPS = [
-  '💪 今日狀態極佳！',
-  '🔍 留心動詞字尾與介詞',
-  '🗣️ 完成 PREP 口試對練',
-  '🎯 錯題清零達標'
+  { id: 'shiba', name: '豆柴小汪 (Shiba Pup)', icon: '🐕', rarity: 'R', weight: 26, bodyHex: 0xe09f3e, accentHex: 0xfff8e7, collarHex: 0xe63946, soundText: '汪汪！自信滿滿！', desc: '忠心活潑的小柴犬，陪你從容行入面試室！' },
+  { id: 'calico', name: '橘白小奶貓 (Ginger Kitty)', icon: '🐱', rarity: 'R', weight: 26, bodyHex: 0xf4a261, accentHex: 0xffffff, collarHex: 0x3ea6ec, soundText: '喵～！保持微笑！', desc: '愛撒嬌的橘白小貓，完成任務會開心跳起！' },
+  { id: 'bunny', name: '雪球垂耳兔 (Snowy Bunny)', icon: '🐰', rarity: 'R', weight: 22, bodyHex: 0xfffdf9, accentHex: 0xffafcc, collarHex: 0xff70a6, soundText: '蹦蹦跳！好表現！', desc: '提醒你留意安靜同學的雪白垂耳兔！' },
+  { id: 'hamster', name: '葵花籽小倉鼠 (Golden Hammy)', icon: '🐹', rarity: 'SR', weight: 12, bodyHex: 0xf6bd60, accentHex: 0xfffdf7, collarHex: 0x52b788, soundText: '吱吱！好順暢！', desc: '面珠墩圓滾滾的稀有金色小倉鼠！' },
+  { id: 'panda', name: '竹葉小熊貓 (Mini Panda)', icon: '🐼', rarity: 'SR', weight: 10, bodyHex: 0xfffdf9, accentHex: 0x231912, collarHex: 0x2a9d8f, soundText: '淡定！Stay Calm!', desc: '戴住竹葉領巾的沉穩稀有小熊貓！' },
+  { id: 'starlight_deer', name: '星光金角小鹿 (Starlight Fawn)', icon: '🦌', rarity: 'SSR', weight: 4, bodyHex: 0xffe5ec, accentHex: 0xffd166, collarHex: 0x9b5de5, soundText: '星光閃耀！面試加油！', desc: '傳說級星光守護小鹿，象徵週完成率 100% 榮耀！' }
 ];
 
 export function getHKTDateString(date = new Date()) {
@@ -148,9 +141,13 @@ function buildDefaultFurnitureState() {
 
 export function createDefaultState() {
   return {
-    version: 1,
+    version: 2,
     profile: {
       playerName: 'Explorer',
+      targetSchoolLabel: '心儀 Band 1 英中',
+      interviewDate: '',
+      leadershipTag: '學校風紀服務 (School Prefect duty)',
+      stemAchievementTag: '校際機械人隊比賽獲獎與除錯經歷 (STEM Robotics Team award & debugging)',
       soundEnabled: true,
       bilingualMode: true
     },
@@ -173,7 +170,7 @@ export function createDefaultState() {
       outfitIndex: 0,
       currentTool: 'net',
       lightingMode: 'day',
-      activePackId: 's1-interview-mastery',
+      activeWeekId: 'week_01',
       furniture: buildDefaultFurnitureState(),
       gardenStages: [3, 2, 1, 1, 0, 0, 1, 1, 2, 1, 2, 3, 2, 1, 2, 2, 3, 3],
       crittersCaught: { monarch: 1 },
@@ -185,7 +182,7 @@ export function createDefaultState() {
         barnaby: { level: 1, exp: 20 }
       }
     },
-    packs: {},
+    weeks: {},
     journal: {
       days: {}
     }
@@ -211,11 +208,24 @@ export class GameStore {
     if (!saved || typeof saved !== 'object') return def;
 
     if (saved.profile && typeof saved.profile === 'object') {
-      if (typeof saved.profile.playerName === 'string' && saved.profile.playerName.trim()) {
-        def.profile.playerName = saved.profile.playerName.trim().slice(0, 20);
+      const sp = saved.profile;
+      if (typeof sp.playerName === 'string' && sp.playerName.trim()) {
+        def.profile.playerName = sp.playerName.trim().slice(0, 24);
       }
-      if (typeof saved.profile.soundEnabled === 'boolean') def.profile.soundEnabled = saved.profile.soundEnabled;
-      if (typeof saved.profile.bilingualMode === 'boolean') def.profile.bilingualMode = saved.profile.bilingualMode;
+      if (typeof sp.targetSchoolLabel === 'string' && sp.targetSchoolLabel.trim()) {
+        def.profile.targetSchoolLabel = sp.targetSchoolLabel.trim().slice(0, 40);
+      }
+      if (typeof sp.interviewDate === 'string') {
+        def.profile.interviewDate = sp.interviewDate.trim().slice(0, 20);
+      }
+      if (typeof sp.leadershipTag === 'string' && sp.leadershipTag.trim()) {
+        def.profile.leadershipTag = sp.leadershipTag.trim().slice(0, 90);
+      }
+      if (typeof sp.stemAchievementTag === 'string' && sp.stemAchievementTag.trim()) {
+        def.profile.stemAchievementTag = sp.stemAchievementTag.trim().slice(0, 110);
+      }
+      if (typeof sp.soundEnabled === 'boolean') def.profile.soundEnabled = sp.soundEnabled;
+      if (typeof sp.bilingualMode === 'boolean') def.profile.bilingualMode = sp.bilingualMode;
     }
 
     if (saved.town && typeof saved.town === 'object') {
@@ -226,6 +236,7 @@ export class GameStore {
       def.town.shovelCharges = safeInt(t.shovelCharges, def.town.shovelCharges, 0, 999);
       def.town.comboStreak = safeInt(t.comboStreak, def.town.comboStreak, 0, 9999);
       def.town.maxCombo = safeInt(t.maxCombo, def.town.maxCombo, 0, 9999);
+
       if (t.petsOwned && typeof t.petsOwned === 'object') {
         const cleanPets = {};
         PET_CATALOG.forEach((p) => {
@@ -253,7 +264,7 @@ export class GameStore {
       def.town.outfitIndex = safeInt(t.outfitIndex, 0, 0, 3);
       if (['water', 'rod', 'net', 'shovel', 'axe'].includes(t.currentTool)) def.town.currentTool = t.currentTool;
       if (['day', 'dusk', 'night'].includes(t.lightingMode)) def.town.lightingMode = t.lightingMode;
-      if (typeof t.activePackId === 'string' && t.activePackId) def.town.activePackId = t.activePackId;
+      if (typeof t.activeWeekId === 'string' && t.activeWeekId) def.town.activeWeekId = t.activeWeekId;
 
       if (t.furniture && typeof t.furniture === 'object') {
         Object.keys(def.town.furniture).forEach((fid) => {
@@ -291,8 +302,8 @@ export class GameStore {
       }
     }
 
-    if (saved.packs && typeof saved.packs === 'object') {
-      def.packs = saved.packs;
+    if (saved.weeks && typeof saved.weeks === 'object') {
+      def.weeks = saved.weeks;
     }
     if (saved.journal && typeof saved.journal === 'object' && saved.journal.days) {
       def.journal.days = saved.journal.days;
@@ -313,258 +324,160 @@ export class GameStore {
     return this.state.town;
   }
 
-  getPackProgress(packId) {
-    if (!this.state.packs[packId]) {
-      this.state.packs[packId] = {
-        masteredIds: [],
-        mistakeLog: [],
-        completedStages: {}
+  getWeekProgress(weekId) {
+    if (!this.state.weeks[weekId] || typeof this.state.weeks[weekId] !== 'object') {
+      this.state.weeks[weekId] = {
+        completedMissionIds: [],
+        missionReflections: {},
+        bonusTags: {},
+        certificateUnlockedAt: null,
+        practiceSeconds: 0,
+        lastCompletedAt: ''
       };
     }
-    const p = this.state.packs[packId];
-    if (!Array.isArray(p.masteredIds)) p.masteredIds = [];
-    if (!Array.isArray(p.mistakeLog)) p.mistakeLog = [];
-    if (!p.completedStages || typeof p.completedStages !== 'object') p.completedStages = {};
-    return p;
+    const w = this.state.weeks[weekId];
+    if (!Array.isArray(w.completedMissionIds)) w.completedMissionIds = [];
+    if (!w.missionReflections || typeof w.missionReflections !== 'object') w.missionReflections = {};
+    if (!w.bonusTags || typeof w.bonusTags !== 'object') w.bonusTags = {};
+    w.practiceSeconds = safeInt(w.practiceSeconds, 0);
+    return w;
   }
 
-  getPendingMistakes(packId = null) {
-    if (packId) {
-      return this.getPackProgress(packId).mistakeLog.filter((m) => m.status === 'pending');
+  getWeekStats(weekPack) {
+    if (!weekPack || !Array.isArray(weekPack.missions)) {
+      return {
+        completedCount: 0,
+        totalCount: 0,
+        percent: 0,
+        engDone: 0,
+        engTotal: 0,
+        cantoneseDone: 0,
+        cantoneseTotal: 0,
+        etiquetteDone: 0,
+        etiquetteTotal: 0,
+        isHundredPercent: false,
+        certificateUnlockedAt: null
+      };
     }
-    const list = [];
-    Object.entries(this.state.packs).forEach(([pid, pData]) => {
-      if (!pData || !Array.isArray(pData.mistakeLog)) return;
-      pData.mistakeLog.forEach((m) => {
-        if (m.status === 'pending') list.push({ ...m, packId: pid });
-      });
-    });
-    return list;
-  }
+    const prog = this.getWeekProgress(weekPack.id);
+    const doneSet = new Set(prog.completedMissionIds);
 
-  getAllMistakes(packId = null) {
-    const list = [];
-    const entries = packId ? [[packId, this.getPackProgress(packId)]] : Object.entries(this.state.packs);
-    entries.forEach(([pid, pData]) => {
-      if (!pData || !Array.isArray(pData.mistakeLog)) return;
-      pData.mistakeLog.forEach((m) => list.push({ ...m, packId: pid }));
-    });
-    return list.sort((a, b) => (b.lastWrongAt || '').localeCompare(a.lastWrongAt || ''));
+    const engList = weekPack.missions.filter((m) => m.missionType === 'ENGLISH_INDIVIDUAL');
+    const canList = weekPack.missions.filter((m) => m.missionType === 'CANTONESE_GROUP');
+    const etiList = weekPack.missions.filter((m) => m.missionType === 'ETIQUETTE_CHECK');
+
+    const engDone = engList.filter((m) => doneSet.has(m.id)).length;
+    const cantoneseDone = canList.filter((m) => doneSet.has(m.id)).length;
+    const etiquetteDone = etiList.filter((m) => doneSet.has(m.id)).length;
+    const totalCount = weekPack.missions.length;
+    const completedCount = weekPack.missions.filter((m) => doneSet.has(m.id)).length;
+    const percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+    return {
+      completedCount,
+      totalCount,
+      percent,
+      engDone,
+      engTotal: engList.length,
+      cantoneseDone,
+      cantoneseTotal: canList.length,
+      etiquetteDone,
+      etiquetteTotal: etiList.length,
+      isHundredPercent: totalCount > 0 && completedCount === totalCount,
+      certificateUnlockedAt: prog.certificateUnlockedAt || null
+    };
   }
 
   #ensureDayEntry(dateKey = getHKTDateString()) {
     if (!this.state.journal.days[dateKey]) {
       this.state.journal.days[dateKey] = {
-        attempts: 0,
-        correct: 0,
+        missionsCompleted: 0,
         oralSessions: 0,
-        oralBonusIds: [],
-        completedStages: [],
-        stamp: ''
+        practiceSeconds: 0,
+        topics: []
       };
     }
     const day = this.state.journal.days[dateKey];
-    if (!Array.isArray(day.oralBonusIds)) day.oralBonusIds = [];
+    if (!Array.isArray(day.topics)) day.topics = [];
     return day;
   }
 
-  recordQuizAttempt({ pack, stage, question, chosenText, isCorrect, spellCorrect = false }) {
+  completeMission({ weekPack, mission, reflectionChecks = [], bonusStars = 0, practiceSec = 0, skillNotes = [] }) {
     const today = getHKTDateString();
     const nowTime = getHKTTimeString();
+    const prog = this.getWeekProgress(weekPack.id);
     const day = this.#ensureDayEntry(today);
-    const prog = this.getPackProgress(pack.id);
 
-    day.attempts += 1;
-    if (isCorrect) day.correct += 1;
+    const isFirstTime = !prog.completedMissionIds.includes(mission.id);
+    if (isFirstTime) {
+      prog.completedMissionIds.push(mission.id);
+    }
 
-    const existingMistake = prog.mistakeLog.find((m) => m.questionId === question.id);
-    const wasPending = Boolean(existingMistake && existingMistake.status === 'pending');
+    prog.missionReflections[mission.id] = {
+      checkedItems: reflectionChecks,
+      completedAt: `${today} ${nowTime}`,
+      skillNotes
+    };
+    prog.practiceSeconds += safeInt(practiceSec, 0, 0, 7200);
+    prog.lastCompletedAt = `${today} ${nowTime}`;
 
+    day.missionsCompleted += 1;
+    day.practiceSeconds += safeInt(practiceSec, 0, 0, 7200);
+    if (!day.topics.includes(mission.shortTab)) {
+      day.topics.push(mission.shortTab);
+    }
+
+    this.state.town.comboStreak += 1;
+    this.state.town.maxCombo = Math.max(this.state.town.maxCombo, this.state.town.comboStreak);
+
+    let earnedBells = isFirstTime ? 200 : 80;
+    let earnedStars = (isFirstTime ? 2 : 0) + safeInt(bonusStars, 0, 0, 5);
     let unlockedFurniture = null;
-    let earnedBells = 0;
-    let earnedStars = 0;
-    let multiplierLabel = '1.0x';
-    let brokenCombo = 0;
-    let clearedMistake = false;
-    let recoveryProgress = null;
 
-    if (isCorrect) {
-      this.state.town.comboStreak += 1;
-      const streak = this.state.town.comboStreak;
-      this.state.town.maxCombo = Math.max(this.state.town.maxCombo, streak);
-      day.maxCombo = Math.max(day.maxCombo || 0, streak);
-
-      if (streak >= 5) {
-        earnedBells = 300;
-        earnedStars = 3;
-        multiplierLabel = '2.0x ⚡ FEVER';
-      } else if (streak >= 3) {
-        earnedBells = 225;
-        earnedStars = 2;
-        multiplierLabel = '1.5x 🔥 連擊';
-      } else {
-        earnedBells = 150;
-        earnedStars = 1;
-        multiplierLabel = '1.0x';
-      }
-
-      if (spellCorrect) {
-        earnedStars += 1;
-      }
-
-      if (wasPending) {
-        const nextStreak = (existingMistake.recoveryStreak || 0) + 1;
-        existingMistake.recoveryStreak = nextStreak;
-        if (nextStreak >= 2) {
-          existingMistake.status = 'mastered';
-          existingMistake.masteredAt = `${today} ${nowTime}`;
-          clearedMistake = true;
-          recoveryProgress = '2/2';
-          earnedStars += 1;
-          this.state.town.petTreats += 1;
-          if (!prog.masteredIds.includes(question.id)) {
-            prog.masteredIds.push(question.id);
-          }
-        } else {
-          recoveryProgress = `${nextStreak}/2`;
-        }
-      } else {
-        if (!prog.masteredIds.includes(question.id)) {
-          prog.masteredIds.push(question.id);
-        }
-        if (existingMistake) {
-          existingMistake.status = 'mastered';
-          existingMistake.recoveryStreak = Math.max(2, existingMistake.recoveryStreak || 2);
-          existingMistake.masteredAt = existingMistake.masteredAt || `${today} ${nowTime}`;
-        }
-      }
-
-      this.state.town.bells += earnedBells;
-      this.state.town.starTokens += earnedStars;
+    if (isFirstTime) {
       this.state.town.waterDrops += 1;
       this.state.town.bugNets += 1;
       this.state.town.fishBaits += 1;
       this.state.town.shovelCharges += 1;
 
-      const nextFurn = FURNITURE_CATALOG.find((f) => !this.state.town.furniture[f.id]?.unlocked);
+      const nextFurn = FURNITURE_CATALOG.find(
+        (f) => f.id !== 'trophy' && !this.state.town.furniture[f.id]?.unlocked
+      );
       if (nextFurn) {
         this.state.town.furniture[nextFurn.id].unlocked = true;
         this.state.town.furniture[nextFurn.id].placed = true;
         unlockedFurniture = nextFurn;
       }
+    }
 
-      if (stage) {
-        const stageQs = pack.questions.filter((q) => q.stageId === stage.id);
-        const allMastered = stageQs.length > 0 && stageQs.every((q) => prog.masteredIds.includes(q.id));
-        if (allMastered) {
-          prog.completedStages[stage.id] = `${today} ${nowTime}`;
-          const dup = day.completedStages.some((c) => c.packId === pack.id && c.stageId === stage.id);
-          if (!dup) {
-            day.completedStages.push({
-              packId: pack.id,
-              packTitle: pack.shortLabel,
-              stageId: stage.id,
-              stageTitle: stage.shortTab,
-              time: nowTime
-            });
-          }
-        }
-      }
-    } else {
-      brokenCombo = this.state.town.comboStreak;
-      this.state.town.comboStreak = 0;
-      prog.masteredIds = prog.masteredIds.filter((id) => id !== question.id);
-
-      if (existingMistake) {
-        existingMistake.wrongCount = (existingMistake.wrongCount || 1) + 1;
-        existingMistake.recoveryStreak = 0;
-        existingMistake.chosenText = chosenText;
-        existingMistake.lastWrongAt = `${today} ${nowTime}`;
-        existingMistake.status = 'pending';
-      } else {
-        prog.mistakeLog.push({
-          questionId: question.id,
-          stageId: question.stageId,
-          stageTitle: stage ? stage.shortTab : question.stageId,
-          category: question.category,
-          prompt: question.prompt,
-          chosenText,
-          correctText: question.options[question.answer],
-          explanationZh: question.explanationZh,
-          explanationEn: question.explanationEn,
-          wrongCount: 1,
-          recoveryStreak: 0,
-          lastWrongAt: `${today} ${nowTime}`,
-          status: 'pending'
-        });
+    const statsAfter = this.getWeekStats(weekPack);
+    let justCompletedWeek = false;
+    if (statsAfter.isHundredPercent && !prog.certificateUnlockedAt) {
+      prog.certificateUnlockedAt = `${today} ${nowTime}`;
+      justCompletedWeek = true;
+      earnedBells += 500;
+      earnedStars += 5;
+      this.state.town.petTreats += 2;
+      if (this.state.town.furniture.trophy && !this.state.town.furniture.trophy.unlocked) {
+        this.state.town.furniture.trophy.unlocked = true;
+        this.state.town.furniture.trophy.placed = true;
+        unlockedFurniture = FURNITURE_CATALOG.find((f) => f.id === 'trophy');
       }
     }
 
+    this.state.town.bells += earnedBells;
+    this.state.town.starTokens += earnedStars;
     this.save();
+
     return {
-      unlockedFurniture,
-      comboStreak: this.state.town.comboStreak,
-      multiplierLabel,
+      isFirstTime,
       earnedBells,
       earnedStars,
-      clearedMistake,
-      recoveryProgress,
-      spellCorrect,
-      brokenCombo
+      unlockedFurniture,
+      justCompletedWeek,
+      stats: this.getWeekStats(weekPack),
+      comboStreak: this.state.town.comboStreak
     };
-  }
-
-  claimOralCoachBonus(questionId) {
-    if (!questionId) return { granted: false, earnedStars: 0, earnedBells: 0 };
-    const today = getHKTDateString();
-    const day = this.#ensureDayEntry(today);
-    if (day.oralBonusIds.includes(questionId)) {
-      return { granted: false, earnedStars: 0, earnedBells: 0 };
-    }
-    day.oralBonusIds.push(questionId);
-    day.oralSessions += 1;
-    this.state.town.starTokens += 2;
-    this.state.town.bells += 80;
-    this.save();
-    return { granted: true, earnedStars: 2, earnedBells: 80 };
-  }
-
-  buildAnonymousWeaknessReport(pack) {
-    const today = getHKTDateString();
-    const days = this.state.journal.days || {};
-    const todayData = days[today] || { attempts: 0, correct: 0, oralSessions: 0 };
-    const acc = todayData.attempts > 0 ? Math.round((todayData.correct / todayData.attempts) * 100) : 0;
-
-    const packId = pack?.id || this.state.town.activePackId;
-    const prog = this.getPackProgress(packId);
-    const totalQs = Array.isArray(pack?.questions) ? pack.questions.length : 0;
-    const masteredCount = (prog.masteredIds || []).length;
-    const pending = this.getPendingMistakes(packId);
-
-    const lines = [
-      `📘 P6 English 3D Town 學習與弱點週報（${today} HKT｜匿名版）`,
-      `單元：${pack?.title || packId}（已掌握 ${masteredCount}/${totalQs} 題）`,
-      `今日戰績：作答 ${todayData.attempts} 題（答對率 ${acc}%）｜口試錄音／對練 ${todayData.oralSessions || 0} 次｜最高連擊 x${this.state.town.maxCombo || 0}`,
-      ''
-    ];
-
-    if (pending.length === 0) {
-      lines.push('✅ 目前本單元待清零錯題：0 題！可專注挑戰新題庫或 45 秒口試錄音。');
-    } else {
-      lines.push(`⚠️ 待清零錯題（共 ${pending.length} 題，需連對 2 次清零）：`);
-      pending.slice(0, 8).forEach((m, idx) => {
-        const streak = m.recoveryStreak || 0;
-        lines.push(`${idx + 1}. [${m.stageTitle || m.stageId}] ${m.category || ''}（康復 ${streak}/2｜錯 ${m.wrongCount || 1} 次）`);
-        lines.push(`   正解：${m.correctText}`);
-      });
-      if (pending.length > 8) {
-        lines.push(`...其餘 ${pending.length - 8} 題請於遊戲內「📓 學習日記 ➔ 錯題時間軸」重溫。`);
-      }
-    }
-
-    lines.push('');
-    lines.push('🎯 建議下一步：先打開「🔥 一鍵特訓待溫習錯題」完成 2/2 康復清零，再針對 🆕 新題練習 45 秒口試錄音！');
-    return lines.join('\n');
   }
 
   recordOralPractice(rewardBells = 120) {
@@ -572,7 +485,6 @@ export class GameStore {
     day.oralSessions += 1;
     this.state.town.comboStreak += 1;
     this.state.town.maxCombo = Math.max(this.state.town.maxCombo, this.state.town.comboStreak);
-    day.maxCombo = Math.max(day.maxCombo || 0, this.state.town.comboStreak);
     this.state.town.bells += rewardBells;
     this.state.town.starTokens += 1;
     this.save();
@@ -652,15 +564,19 @@ export class GameStore {
     return { ok: true, level: entry.level, exp: entry.exp, leveledUp, remainingTreats: town.petTreats };
   }
 
-  setDailyStamp(dateKey, stamp) {
-    const day = this.#ensureDayEntry(dateKey);
-    day.stamp = stamp;
+  setPlayerName(name) {
+    const clean = (name || '').trim().slice(0, 24);
+    this.state.profile.playerName = clean || 'Explorer';
     this.save();
   }
 
-  setPlayerName(name) {
-    const clean = (name || '').trim().slice(0, 20);
-    this.state.profile.playerName = clean || 'Explorer';
+  updateLocalProfile(patch = {}) {
+    const p = this.state.profile;
+    if (typeof patch.playerName === 'string') p.playerName = patch.playerName.trim().slice(0, 24) || 'Explorer';
+    if (typeof patch.targetSchoolLabel === 'string') p.targetSchoolLabel = patch.targetSchoolLabel.trim().slice(0, 40) || '心儀 Band 1 英中';
+    if (typeof patch.interviewDate === 'string') p.interviewDate = patch.interviewDate.trim().slice(0, 20);
+    if (typeof patch.leadershipTag === 'string') p.leadershipTag = patch.leadershipTag.trim().slice(0, 90) || p.leadershipTag;
+    if (typeof patch.stemAchievementTag === 'string') p.stemAchievementTag = patch.stemAchievementTag.trim().slice(0, 110) || p.stemAchievementTag;
     this.save();
   }
 
@@ -676,8 +592,8 @@ export class GameStore {
     return this.state.profile.bilingualMode;
   }
 
-  setActivePackId(packId) {
-    this.state.town.activePackId = packId;
+  setActiveWeekId(weekId) {
+    this.state.town.activeWeekId = weekId;
     this.save();
   }
 
@@ -703,6 +619,36 @@ export class GameStore {
     this.state.town.bells += 100;
     this.save();
     return { ok: true, level: npc.level, exp: npc.exp, leveledUp, remainingGifts: this.state.town.harvestBag };
+  }
+
+  buildParentSummaryReport(weekPack) {
+    const today = getHKTDateString();
+    const stats = this.getWeekStats(weekPack);
+    const prog = this.getWeekProgress(weekPack.id);
+    const doneSet = new Set(prog.completedMissionIds);
+    const mins = Math.max(1, Math.round((prog.practiceSeconds || 0) / 60));
+
+    const completedTitles = weekPack.missions
+      .filter((m) => doneSet.has(m.id))
+      .map((m) => `  ✅ ${m.dayLabel || `Day ${m.num}`}：${m.missionTitle}`);
+    const pendingTitles = weekPack.missions
+      .filter((m) => !doneSet.has(m.id))
+      .map((m) => `  ⬜ ${m.dayLabel || `Day ${m.num}`}：${m.missionTitle}`);
+
+    const lines = [
+      `🎙️ 升中面試每週實戰摘要 (${today} HKT)`,
+      `週次主題：${weekPack.title}`,
+      `完成進度：${stats.completedCount}/${stats.totalCount} 任務 (${stats.percent}%)｜累計開聲演練約 ${mins} 分鐘`,
+      `分項表現：🇬🇧 英文個人 ${stats.engDone}/${stats.engTotal} ｜ 🇭🇰 粵語小組 ${stats.cantoneseDone}/${stats.cantoneseTotal} ｜ 🎀 禮儀 ${stats.etiquetteDone}/${stats.etiquetteTotal}`,
+      stats.isHundredPercent ? `🏆 本週 100% 達標證書已解鎖 (${stats.certificateUnlockedAt})！` : '',
+      '',
+      completedTitles.length > 0 ? '已完成項目：\n' + completedTitles.join('\n') : '已完成項目：暫無',
+      pendingTitles.length > 0 ? '\n本週餘下待完成：\n' + pendingTitles.join('\n') : '',
+      '',
+      '👨‍👩‍👧 週末家長真人對練重點：',
+      ...(weekPack.weekendParentTips || []).map((t, i) => `${i + 1}. ${t.title} — ${t.coachPoint}`)
+    ];
+    return lines.filter(Boolean).join('\n');
   }
 
   resetAllSave() {

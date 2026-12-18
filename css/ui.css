@@ -1218,8 +1218,230 @@ button:focus-visible, input:focus-visible {
   font-size: 13px;
 }
 
-.oral-check-btn.is-active {
+/* v2.0 Always-Visible Weekly Progress HUD & Guided Interview Coaching UX */
+.valley-pill.is-active {
   background: var(--ac-green);
   border-color: var(--ac-green-shadow);
   color: #ffffff;
+}
+
+.weekly-hud-bar {
+  pointer-events: auto;
+  margin: 8px auto 0;
+  width: min(96vw, 960px);
+  border-radius: 20px;
+  padding: 8px 12px;
+}
+
+.weekly-hud-bar__main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weekly-hud-bar__week-btn {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.weekly-progress-wrap {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.weekly-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.weekly-progress-text {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--ac-text);
+}
+
+.weekly-sub-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sub-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ac-border);
+  background: #fffdf7;
+  color: var(--ac-text);
+}
+
+.sub-badge.is-complete {
+  background: #dff7e8;
+  border-color: var(--ac-green);
+  color: #166534;
+}
+
+.weekly-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #ece3ce;
+  overflow: hidden;
+  border: 1px solid #d7c6a3;
+}
+
+.weekly-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #52b788, #2a9d8f);
+  transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.weekly-summary-btn {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.coach-tip-card {
+  background: linear-gradient(135deg, #fffdf4, #fff6df);
+  border: 2px solid var(--ac-amber-top);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reading-passage-text {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.72;
+  font-weight: 700;
+  color: #241b12;
+}
+
+.tricky-words-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tricky-word-chip {
+  text-align: left;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--ac-border-strong);
+  color: var(--ac-text);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.tricky-word-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--ac-blue);
+}
+
+.tricky-word-chip.is-matched {
+  background: #dff7e8;
+  border-color: var(--ac-green);
+}
+
+.group-peers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.group-peer-card {
+  background: #fffdf7;
+  border: 2px solid var(--ac-border);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.group-peer-card.is-speaking {
+  background: #eef9ff;
+  border-color: var(--ac-blue);
+  box-shadow: 0 6px 16px rgba(62, 166, 236, 0.22);
+}
+
+.smile-cue-banner {
+  background: linear-gradient(135deg, #e9fbf0, #d8f5e5);
+  border: 2px solid var(--ac-green);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #14532d;
+}
+
+.reflection-check-btn {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--ac-border-strong);
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ac-text);
+  cursor: pointer;
+}
+
+.reflection-check-btn.is-checked {
+  background: #e3f9ec;
+  border-color: var(--ac-green);
+  color: #14532d;
+}
+
+.certificate-banner {
+  background: linear-gradient(135deg, #fffdf4, #f4eee0);
+  border: 2px solid var(--ac-border-strong);
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.certificate-banner.is-unlocked {
+  background: linear-gradient(135deg, #fff6cf, #ffe7a3);
+  border-color: #d99b18;
+  box-shadow: 0 8px 24px rgba(217, 155, 24, 0.24);
+}
+
+.mission-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+@media (max-width: 780px) {
+  .valley-pill.is-active {
+  background: var(--ac-green);
+  border-color: var(--ac-green-shadow);
+  color: #ffffff;
+}
+
+.weekly-hud-bar {
+    padding: 6px 10px;
+  }
+  .group-peers-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -2,3 +2,5 @@ node_modules/
 .env
 *.log
 legacy/
+__pycache__/
+*.pyc
