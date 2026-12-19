@@ -1,0 +1,1042 @@
+{
+  "id": "week_02",
+  "weekNumber": 2,
+  "title": "Week 2：運動抗逆、時間管理與同理解難",
+  "shortLabel": "🗓️ Week 2",
+  "themeFocus": "Part i 語速控制與經歷轉折表達｜Part ii 體育與靜觀時間平衡、校園朋輩調解",
+  "weekendParentTips": [
+    {
+      "title": "英語個人「轉折經歷」模擬追問（Part i）",
+      "prompt": "Parent asks in English: 'Tell me about a time when you felt exhausted or behind schedule. How did you calm down and regain control?'",
+      "coachPoint": "留意學生能否講出清晰轉折位（原本遇阻 ➔ 冷靜拆解小步驟 ➔ 最後克服與收穫），語速保持平穩清晰唔好趕口。"
+    },
+    {
+      "title": "粵語小組「排隊紛爭調解＋邀請靜態組員」實演（Part ii）",
+      "prompt": "家長輪流扮演語氣急躁主張嚴罰嘅組員，以及沉默唔出聲嘅組員；由學生示範零嘆氣微笑化解對立，並自然邀請安靜組員提出軟性改善方案。",
+      "coachPoint": "檢查有無先複述隊友具體論點先肯定（禁講「你講得好好」），以及回應搶話時眉頭有否保持舒展。"
+    },
+    {
+      "title": "英語朗讀「節奏與停頓」抽查（135–170 字）",
+      "prompt": "請學生以平時慢 15% 嘅穩定語速朗讀 Day 1、Day 3 或 Day 5 短文，遇到 // 意群停頓半秒，同時咬清 -ed、-s、th 及多音節重音。",
+      "coachPoint": "提醒學生每讀完一句輕輕抬頭同考官眼神接觸並微笑，展現從容氣場。"
+    }
+  ],
+  "bookshelfTips": [
+    "🏃 講抗逆經歷必殺結構：遇到困難（Challenge）➔ 冷靜調整方法（Turning Point）➔ 實踐得著（Growth），避免只講結果！",
+    "⏱️ 英文朗讀語速秘訣：遇 // 意群輕停半拍，讀長字先看清重音音節，-ed / -s / th 尾音清晰交代唔好吞字。",
+    "🎯 粵語小組具體肯定：「我好同意黃同學提到【具體點子】對同學身心好有幫助，順住呢一點我想補充…」",
+    "😊 面對急躁或強硬意見：先微笑點頭接納對方出發點、零嘆氣零皺眉，再提出雙贏折衷做法！",
+    "🤝 主動拉安靜隊友入局：「林同學，頭先見你一直好專心聽，對於【具體小情境】你有咩睇法呀？好想聽下！」",
+    "🪑 禮儀五步曲常記心中：敲門問好 ➔ 挺直微笑 ➔ 禮貌請重複 ➔ 3 步時事快答 ➔ 輕推椅子微笑道別！"
+  ],
+  "oralDialogues": [
+    {
+      "id": "W02_WARM_DEER",
+      "villagerSlot": "deer",
+      "lang": "en-GB",
+      "speech": "Good morning, {{playerName}}! Before visiting {{targetSchoolLabel}}, let us warm up in English: 'How do you manage your revision time without feeling too stressed before a busy test week?'",
+      "choices": [
+        {
+          "text": "'I divide revision into short thirty-minute blocks with brief stretching breaks—just like planning stages during {{stemAchievementTag}}, steady pacing keeps my mind fresh!'",
+          "correct": true,
+          "replyZh": "好有條理又自然！清晰講出具體時間管理方法兼帶出個人實踐體會，完全唔似背誦標準答案！(+120 💰)",
+          "modelSpeech": "I divide my revision into short thirty-minute blocks with brief stretching breaks in between. Just like planning stages in a hands-on project, steady pacing keeps my mind fresh and focused."
+        },
+        {
+          "text": "'I study very hard every night until late so I can get high marks in every subject.'",
+          "correct": false,
+          "replyZh": "呢個答法較單一，仲會令考官擔心你唔識平衡作息！試下具體講出點樣安排休息同分段溫習，即刻高分得多！",
+          "modelSpeech": "I divide my revision into short thirty-minute blocks with brief stretching breaks in between. Just like planning stages in a hands-on project, steady pacing keeps my mind fresh and focused."
+        }
+      ]
+    },
+    {
+      "id": "W02_WARM_SQUIRREL",
+      "villagerSlot": "squirrel",
+      "lang": "zh-HK",
+      "speech": "早晨 {{playerName}}！小組討論講緊校園午膳打尖爭執，有組員突然語氣好衝動講「應該即刻記缺點嚴罰！」，你點樣保持微笑回應最加分？",
+      "choices": [
+        {
+          "text": "「陳同學好重視排隊公平，呢份守規意識好重要！其實除咗提醒秩序，如果校方加設清晰排隊標線同分流取餐，可以從源頭減少爭執，大家點睇？」",
+          "correct": true,
+          "replyZh": "沉穩又有同理心！先肯定對方追求公平嘅出發點，再用建設性改善方案化解僵局，零嘆氣零對立！(+120 💰)",
+          "modelSpeech": "陳同學好重視排隊公平，呢份守規意識好重要。其實除咗即時提醒秩序，如果校方加設清晰排隊標線同分流安排，可以從源頭減少爭執，唔知大家點睇？"
+        },
+        {
+          "text": "「唔好咁嚴格啦，少少打尖就記缺點太無人情味，我完全唔贊成你呢個做法。」",
+          "correct": false,
+          "replyZh": "語氣太直接反駁容易令氣氛變僵！記住先點出對方關注公平嘅合理地方，再溫和提出替代改善方案！",
+          "modelSpeech": "陳同學好重視排隊公平，呢份守規意識好重要。其實除咗即時提醒秩序，如果校方加設清晰排隊標線同分流安排，可以從源頭減少爭執，唔知大家點睇？"
+        }
+      ]
+    }
+  ],
+  "missions": [
+    {
+      "id": "W02_M1",
+      "num": 1,
+      "dayLabel": "Day 1",
+      "buildingSlot": "shop_1",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "1.越野抗逆館",
+      "shopName": "1. 越野抗逆面試館",
+      "signSubtitle": "運動抗逆朗讀與轉折表達",
+      "missionTitle": "Day 1｜Part i 英語個人面見：越野長跑與克服中途疲累",
+      "icon": "🏃",
+      "npcKey": "barnaby",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣講「遇上疲累／挫折」最有說服力？",
+        "whyAsked": "Band 1 英中好重視抗逆力（Resilience）同情緒調節。考官想透過長跑或訓練故事，睇你遇上低潮時識唔識冷靜調整節奏，而唔係一味硬撐或放棄。",
+        "howToStructure": "① 先用 15 秒掃視朗讀短文嘅長字同 -ed / th 音 ② 朗讀時保持穩定步伐，遇 // 意群稍停半秒 ③ 追問用「立場 ➔ 困難轉折實例 ➔ 個人成長」三步講出真誠體會。",
+        "keyReminder": "語氣要有起伏轉折：讀到上斜疲累時語速稍穩沉，讀到重拾信心時帶出輕快微笑！"
+      },
+      "notes": [
+        {
+          "icon": "🔤",
+          "title": "今課朗讀關鍵發音",
+          "body": "注意過去式 -ed（sprinted /ɪd/, relaxed /t/）、th 加複數（breaths /breθs/）以及多音節重音（obstacles, resilience）。",
+          "highlight": "寧願慢半拍讀清每個字尾，切忌愈讀愈急！"
+        },
+        {
+          "icon": "🔄",
+          "title": "經歷「轉折句」自然用法",
+          "body": "善用 'Instead of panicking...', 'At first it felt tiring, yet...', 'Gradually I realized...' 令英文回答更有層次感。",
+          "highlight": "講得出「點樣調節心態」比講贏幾多獎更打動考官！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Steady Strides Along the Reservoir Trail",
+        "passagePlain": "Early on a crisp Saturday morning, dozens of primary students gathered beside the shaded reservoir trail for the annual inter-school cross-country race. During the opening kilometre, excited runners sprinted ahead smoothly while parents cheered loudly along the wooden railings. However, once the stony path curved steeply uphill, heavy legs and rapid breathing suddenly tested every young athlete. Halfway through the course, one determined runner felt her footsteps slowing and wondered whether she should stop beside the water station. Instead of panicking or staring down at her tired shoes, she remembered her coach's calm advice about steady rhythm. She relaxed her shoulders, matched her breaths with three gentle steps, and focused on reaching the next shaded lamp post ahead. Gradually, her confidence returned, and she finished the final stretch with a bright smile. Endurance running teaches students that breaking big obstacles into small, rhythmic targets builds lasting resilience both outdoors and inside classrooms.",
+        "passageChunked": "Early on a crisp Saturday morning, // dozens of primary students gathered beside the shaded reservoir trail // for the annual inter-school cross-country race. // During the opening kilometre, // excited runners sprinted ahead smoothly // while parents cheered loudly along the wooden railings. // However, // once the stony path curved steeply uphill, // heavy legs and rapid breathing // suddenly tested every young athlete. // Halfway through the course, // one determined runner felt her footsteps slowing // and wondered whether she should stop beside the water station. // Instead of panicking or staring down at her tired shoes, // she remembered her coach's calm advice about steady rhythm. // She relaxed her shoulders, // matched her breaths with three gentle steps, // and focused on reaching the next shaded lamp post ahead. // Gradually, her confidence returned, // and she finished the final stretch with a bright smile. // Endurance running teaches students // that breaking big obstacles into small, rhythmic targets // builds lasting resilience // both outdoors and inside classrooms.",
+        "targetSecRange": [
+          52,
+          88
+        ],
+        "trickyWords": [
+          {
+            "word": "sprinted",
+            "phonetic": "/ˈsprɪn.tɪd/",
+            "category": "字尾 -ed (/ɪd/)",
+            "tip": "t 結尾動詞加 -ed 要清晰發出 /ɪd/ 音節，唔好吞掉尾音。"
+          },
+          {
+            "word": "relaxed",
+            "phonetic": "/rɪˈlækst/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "x (/ks/) 後接清脆短促 /t/，讀成兩音節唔好拖成 relax-ed。"
+          },
+          {
+            "word": "breaths",
+            "phonetic": "/breθs/",
+            "category": "咬舌音 th ＋ 複數 -s",
+            "tip": "舌尖先輕咬發清音 /θ/，緊接順滑收尾 /s/，留意係短元音 /e/。"
+          },
+          {
+            "word": "obstacles",
+            "phonetic": "/ˈɒb.stə.kəlz/",
+            "category": "字尾 -s (/z/) ＋ 重音",
+            "tip": "重音放第一音節 OB-，複數尾音讀清濁音 /z/。"
+          },
+          {
+            "word": "resilience",
+            "phonetic": "/rɪˈzɪl.jəns/",
+            "category": "多音節字重音",
+            "tip": "重音穩落第二音節 -ZIL-，放慢半拍順讀更顯自信。"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W02_M1_Q1",
+          "question": "In the passage, the runner focused on reaching just the next lamp post when she felt exhausted. How can breaking a tough goal into smaller targets help you in daily school life?",
+          "coachHints": {
+            "standpoint": "In my view, breaking a daunting task into small checkpoints stops panic and makes steady progress feel achievable.",
+            "personalExample": "For example, during {{stemAchievementTag}}, instead of worrying about the entire prototype at once, my teammates and I checked one sensor or movement block per session until everything worked smoothly.",
+            "takeaway": "Focusing on the very next clear step keeps me calm and consistent even under pressure."
+          },
+          "sampleResponse": "In my view, dividing a tough goal into small checkpoints prevents panic and keeps motivation alive. When preparing long projects or hands-on STEM tasks, tackling one small part at a time makes complex challenges far more manageable. Reaching each mini target steadily builds the confidence to finish strong."
+        },
+        {
+          "id": "W02_M1_Q2",
+          "question": "Besides physical fitness, what important habit or attitude do sports and regular exercise teach Primary Six students?",
+          "coachHints": {
+            "standpoint": "Personally, regular sport teaches emotional steadiness, fair play, and how to bounce back politely after setbacks.",
+            "personalExample": "Whenever I feel tired during physical practice or busy duties in {{leadershipTag}}, taking deep breaths and pacing myself steadily helps me stay patient with everyone around me.",
+            "takeaway": "A healthy, active routine trains both a strong body and a calm mind for secondary school life."
+          },
+          "sampleResponse": "Besides building stamina, regular sports teach emotional resilience and good sportsmanship. Even when a race or match feels exhausting halfway through, pacing my breathing and encouraging teammates reminds me not to lose my temper. Those calm habits carry straight back into classroom learning and teamwork."
+        },
+        {
+          "id": "W02_M1_Q3",
+          "question": "If a close friend felt ready to give up halfway through a school sports day or long assignment, how would you encourage them?",
+          "coachHints": {
+            "standpoint": "I would stay beside them calmly, listen to what feels hardest, and help them take just one small next step.",
+            "personalExample": "For instance, when a classmate feels frustrated during group work, reminding them of the progress they already made and pausing for a short breath helps them regain confidence.",
+            "takeaway": "Warm, patient encouragement often helps peers rediscover their own strength far better than rushing them."
+          },
+          "sampleResponse": "I would first listen calmly without rushing them, then remind them of how far they have already come. Next, I would suggest focusing on just one small step together, such as finishing the next paragraph or jogging calmly to the next marker. Steady, warm support helps friends regain confidence naturally."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀長跑短文時，我有讀準 sprinted / relaxed / breaths / obstacles / resilience 咬字與重音",
+        "回答追問時，我有清楚呈現「遇阻 ➔ 拆細步驟調整 ➔ 得著」嘅轉折層次",
+        "全程語速平穩無急趕，句尾有嘗試微笑望向考官鏡頭"
+      ]
+    },
+    {
+      "id": "W02_M2",
+      "num": 2,
+      "dayLabel": "Day 2",
+      "buildingSlot": "shop_2",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "2.小息舒展議事堂",
+      "shopName": "2. 體育與靜觀議事堂",
+      "signSubtitle": "測驗週小息平衡討論",
+      "missionTitle": "Day 2｜Part ii 粵語小組討論：測驗週前小息留堂溫習定戶外舒展運動？",
+      "icon": "🤸",
+      "npcKey": "mochi",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣處理「操練成績 vs 身心健康」兩難題？",
+        "whyAsked": "名校考官好鍾意問測驗壓力與作息平衡題，觀察學生係咪只識盲目死讀書，定係懂得結合專注力效率、班房需要同不同同學意願提出雙贏安排。",
+        "howToStructure": "① 先具體複述並肯定黃同學提出嘅正面好處 ② 面對陳同學質疑「唔操卷會退步」保持微笑零嘆氣 ③ 主動問安靜嘅林同學意見 ④ 整合折衷時間分配作結。",
+        "keyReminder": "千祈唔好只講「你講得好好」，要講清你認同對方邊一個具體理由！"
+      },
+      "notes": [
+        {
+          "icon": "🎯",
+          "title": "具體肯定句式",
+          "body": "「好認同黃同學講到『行出操場曬下太陽同拉筋可以幫大腦醒神』，順住呢個思路，我哋可以睇下點樣令想溫習嘅同學都安心……」",
+          "highlight": "先接住對方個具體論點，再自然推進討論！",
+          "isHighlight": true
+        },
+        {
+          "icon": "⚖️",
+          "title": "雙贏思維替代二選一",
+          "body": "唔一定「全班強制留堂」或者「完全唔溫習」——分流選擇（靜態自修角 vs 10 分鐘舒展操）最顯領袖協調智慧。",
+          "highlight": "照顧唔同學習節奏嘅同學最易贏得考官讚賞！"
+        }
+      ],
+      "discussionPrompt": "討論題目：「測驗週前小息應該留堂做額外練習，定係保留 15 分鐘戶外舒展運動？請小組討論並提出一個對全班最有益嘅建議方案。」",
+      "brainstormAngles": [
+        "🌿 保留戶外舒展好處：放鬆雙眼與肩頸、促進血液循環令下一堂更專心、減低考前焦慮",
+        "📝 擔心功課測驗角度：部分同學對弱科未夠信心、想趁小息快問老師或清完錯題",
+        "⚖️ 平衡方案：固定頭 10 分鐘全班一齊做輕量舒展或遠望護眼，餘下時間自由選擇慢步聊天或去課室問功課角"
+      ],
+      "peers": {
+        "supportive": {
+          "name": "黃同學 (友善型)",
+          "avatar": "🐶",
+          "trait": "支持保留戶外舒展，覺得唞一唞下堂更專心"
+        },
+        "dominant": {
+          "name": "陳同學 (搶話型)",
+          "avatar": "🦁",
+          "trait": "心急想操多幾份卷，覺得出操場嘥時間"
+        },
+        "quiet": {
+          "name": "林同學 (安靜型)",
+          "avatar": "🐰",
+          "trait": "平時鍾意靜靜哋伸展同整理筆記，未敢舉手"
+        }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定組員觀點（拒絕空泛讚美）",
+          "speakerRole": "supportive",
+          "peerSpeech": "「大家好，我覺得測驗週前反而更應該保留 15 分鐘戶外舒展運動呀！上堂坐足幾粒鐘，落操場拉下筋、望下遠處綠色植物，個腦醒神返，下節上課仲吸收得快啲！」",
+          "coachPrompt": "輪到 {{playerName}} 發言！點樣具體肯定黃同學提出嘅好處，再自然帶出討論重點？",
+          "choices": [
+            {
+              "text": "「好贊成黃同學頭先講到『落操場拉筋同遠望護眼可以令大腦更醒神』呢個好貼地嘅觀察！順住呢點，我亦覺得短暫活動仲可以幫大家舒緩測驗緊張情緒，唔知大家對點樣兼顧弱科溫習有咩睇法？」",
+              "quality": "best",
+              "feedback": "✅ 非常到位！精準複述黃同學「拉筋護眼令大腦醒神」嘅具體理由，再延伸去舒緩緊張同拋出平衡問題，互動感滿分！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「黃同學講得好好呀！我好同意你！跟住我想講我嘅三個原因：第一健康好重要、第二唔好太辛苦、第三多做運動好！」",
+              "quality": "vague",
+              "feedback": "⚠️ 跌入「你講得好好」空泛讚美陷阱，無講出你認同黃同學邊個具體觀察，之後似背稿多過交流。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「其實望綠色植物幫唔到默書高分喎，我覺得測驗前都係乖乖坐喺位溫習最實際。」",
+              "quality": "weak",
+              "feedback": "⚠️ 一開波就全盤否定組員建議會令氣氛變硬，就算有唔同意見都應先肯定對方關心健康嘅出發點。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好贊成黃同學提到落操場拉筋同遠望護眼可以令大腦更醒神！順住呢個好處，適當舒展仲可以減低測驗前嘅壓力，唔知大家覺得點樣同時照顧想問功課嘅同學？"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 被搶話反駁時：微笑・零嘆氣化解對立",
+          "speakerRole": "dominant",
+          "peerSpeech": "「講就輕鬆啦！測驗週個個都想考好啲，小息唔趁機做多兩頁數學練習、問清錯題，淨係喺操場企住伸懶腰，到時唔夠時間溫書點算呀？留堂做練習一定穩陣好多！」",
+          "smileCue": "😊 情緒教練提醒：陳同學語氣急躁打斷，即刻放鬆肩頸保持自然微笑，絕對唔好嘆氣或皺眉！先認同佢「想把握時間清錯題」嘅用心，再提折衷方法。",
+          "coachPrompt": "陳同學堅持留堂做練習先穩陣，{{playerName}} 點樣微笑接話並提出雙贏方案？",
+          "choices": [
+            {
+              "text": "（微笑點頭）「陳同學講出咗好多同學考前擔心唔夠時間清錯題嘅真實壓力，呢份積極溫習嘅心態好值得欣賞！其實我哋唔使二選一，可以試下頭 8 分鐘全班一齊做簡單伸展醒腦，尾段 7 分鐘自由去『快問錯題角』或繼續散步，咁就兩全其美！」",
+              "quality": "best",
+              "feedback": "✅ 沉穩又有智慧！全程微笑零嘆氣，先肯定陳同學追求進步嘅用心，再用「8 分鐘舒展＋7 分鐘自選問書」破解二選一僵局！",
+              "bonusStar": 0
+            },
+            {
+              "text": "（細聲嘆氣）「你成日淨係識做練習做練習，做到個腦塞晒都無用啦，根本無聽我哋講嘢。」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣兼批評隊友「淨係識做練習／無聽講嘢」係小組面試大忌，會即時扣減協作同情緒管理分！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「哦……咁陳同學覺得留堂穩陣啲，不如我哋全班全部留堂算啦。」",
+              "quality": "vague",
+              "feedback": "⚠️ 太快放棄黃同學同自己原本嘅好建議，未能展現協調雙方需求嘅小組領袖能力。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "陳同學講中咗同學擔心清唔切錯題嘅實際需要，呢份認真態度好值得欣賞！其實我哋可以頭八分鐘全班輕量舒展醒腦，尾七分鐘自由選擇問老師錯題定繼續休息，兩邊都照顧到。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 主動邀請安靜組員加入（團隊加分位 +1🌟）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學輕輕點頭望住手卡，好似諗到啲細節想講，但未敢開口打斷大家…）",
+          "coachPrompt": "你留意到林同學（🐰）仲未講過嘢！點樣親切自然咁遞個波俾佢發言？",
+          "choices": [
+            {
+              "text": "「我哋啱啱傾到分段安排——先舒展再自由問書；林同學，頭先見你好專心聽我哋討論，如果喺操場或者班房做呢 8 分鐘放鬆活動，你覺得有咩靜態或輕鬆方式最幫到同學減壓呀？」",
+              "quality": "best",
+              "feedback": "🌟 獲得團隊精神加分 +1 🌟！先簡短梳理進度再俾一個安全又具體嘅切入點問林同學，令安靜隊友輕鬆展現亮點！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「林同學你一直唔出聲，快啲講下你贊成留堂定運動啦，就快夠鐘㗎啦！」",
+              "quality": "weak",
+              "feedback": "⚠️ 語氣太急帶催促感，會令害羞同學更加緊張講唔出完整意見。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「林同學應該都同意我哋嘅分段方案啦，咁我哋唔使等佢，直接總結先。」",
+              "quality": "vague",
+              "feedback": "⚠️ 幫安靜組員代言而無真正邀請佢發言，會錯失展示照顧團隊嘅關鍵分數。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我哋傾到可以分段兼顧舒展同問錯題；林同學見你一直好專心聽，對於呢八分鐘輕鬆活動，你覺得邊類舒展或者靜觀小練習最幫到大家減壓呀？"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合全員點子收尾（15 秒清晰共識）",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你問我……我覺得如果落雨或者唔想跑跳，可以由班長帶大家做 5 分鐘肩頸拉筋加三個深呼吸，跟住再自己揀去『錯題問答角』定飲水休息，個個都舒服啲！」",
+          "coachPrompt": "林同學提出咗「肩頸拉筋＋深呼吸（雨天都適用）」嘅好細節！請用 15 秒統合三位組員貢獻作結：",
+          "choices": [
+            {
+              "text": "「多謝大家嘅好建議！總結我哋嘅測驗週小息平衡方案：採納黃同學提倡嘅戶外護眼舒展醒腦、照顧陳同學關心嘅溫習需要設『快問錯題角』，並加入林同學提議嘅 5 分鐘肩頸拉筋加深呼吸，晴天雨天都適用！大家同意嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 圓滿領袖總結！完整串連黃、陳、林三位組員嘅具體貢獻，兼顧晴雨天氣同不同同學需要，向大家確認共識後微笑收尾！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「好啦時間到，總之我哋決定每日做深呼吸就完，多謝老師！」",
+              "quality": "vague",
+              "feedback": "⚠️ 漏咗整合前面提過嘅護眼舒展同自選問錯題角，總結過於簡略。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁我哋最後採用我提出嘅八分鐘加七分鐘方案，講完啦，謝謝！」",
+              "quality": "weak",
+              "feedback": "⚠️ 只強調自己點子而無感謝隊友貢獻，團隊合作觀感會大打折扣。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結我哋共識方案：保留黃同學提出嘅護眼舒展醒腦，配合林同學建議嘅五分鐘肩頸拉筋加深呼吸，餘下時間設快問錯題角照顧陳同學關注嘅溫習需要。大家同意嗎？多謝各位！"
+        }
+      ],
+      "selfCheckItems": [
+        "肯定黃同學時，我有具體複述「拉筋護眼令大腦醒神」等實質論點",
+        "面對陳同學急躁主張留堂操練，我保持微笑零嘆氣並提出分段雙贏方案",
+        "我有主動溫柔邀請安靜嘅林同學發言，並於總結完整致謝三位組員"
+      ]
+    },
+    {
+      "id": "W02_M3",
+      "num": 3,
+      "dayLabel": "Day 3",
+      "buildingSlot": "shop_3",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "3.時間方塊坊",
+      "shopName": "3. 時間管理英語坊",
+      "signSubtitle": "時間表朗讀與作息平衡",
+      "missionTitle": "Day 3｜Part i 英語個人面見：時間方塊手冊與溫習休息平衡",
+      "icon": "🗓️",
+      "npcKey": "hoot",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點解英中好愛問「升中點管時間」？",
+        "whyAsked": "升上 Band 1 英中後科目多、課外活動同校隊訓練更緊湊。考官問時間管理，正係想評估你有無自律習慣（Self-discipline）同具體實操工具，而唔係等家長日日催。",
+        "howToStructure": "① 朗讀時分清三種顏色方塊嘅並列節奏，咬清 -ed / -s / th 音 ② 追問切忌只答 'I make a timetable'，要講出「點樣分小段＋遇到突發延誤點彈性微調」！",
+        "keyReminder": "讀多音節字 assessments / vocabulary / thoughtfully 時放慢少少，字正腔圓最有氣場！"
+      },
+      "notes": [
+        {
+          "icon": "🎨",
+          "title": "具體講出自己嘅管理小工具",
+          "body": "用 'thirty-minute study blocks', 'colour-coded checklist', 'buffer slot for tough chapters' 具體畫面代替空泛講 'I work hard'。",
+          "highlight": "講埋「點樣處理計錯時間」會令考官眼前一亮！"
+        },
+        {
+          "icon": "🔊",
+          "title": "長字與尾音清晰度",
+          "body": "特別留意 assessments (-SESS- + /s/), marked (/t/), protected (/ɪd/), thoughtfully (/θ/), vocabulary (-CAB-)。",
+          "highlight": "並列句子（Blue blocks..., green blocks..., and yellow blocks...）要讀出輕快節奏感！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Colourful Blocks in a Study Planner",
+        "passagePlain": "Two weeks before end-of-term assessments, stacks of revision worksheets and vocabulary notebooks often crowd a Primary Six desk. Many diligent pupils try to study for three unbroken hours every evening, yet tired eyes soon turn careful reading into careless mistakes. Last month, a class teacher introduced a simple time-blocking diary using three soft highlighter colours. Blue blocks marked focused thirty-minute study sessions for mathematics or English reading, green blocks protected short stretching breaks, and yellow blocks reserved quiet family time after dinner. At first, several learners worried that scheduling regular pauses would waste precious preparation hours. Surprisingly, checking off completed blocks kept their minds refreshed and stopped bedtime stress from creeping in. Whenever a tricky chapter took longer than expected, students shifted one block thoughtfully instead of skipping sleep. Organizing time with honest balance proves that steady rest sharpens memory far better than exhausting late-night cramming.",
+        "passageChunked": "Two weeks before end-of-term assessments, // stacks of revision worksheets and vocabulary notebooks // often crowd a Primary Six desk. // Many diligent pupils try to study // for three unbroken hours every evening, // yet tired eyes soon turn careful reading // into careless mistakes. // Last month, // a class teacher introduced a simple time-blocking diary // using three soft highlighter colours. // Blue blocks marked focused thirty-minute study sessions // for mathematics or English reading, // green blocks protected short stretching breaks, // and yellow blocks reserved quiet family time after dinner. // At first, // several learners worried that scheduling regular pauses // would waste precious preparation hours. // Surprisingly, // checking off completed blocks kept their minds refreshed // and stopped bedtime stress from creeping in. // Whenever a tricky chapter took longer than expected, // students shifted one block thoughtfully // instead of skipping sleep. // Organizing time with honest balance proves // that steady rest sharpens memory // far better than exhausting late-night cramming.",
+        "targetSecRange": [
+          52,
+          88
+        ],
+        "trickyWords": [
+          {
+            "word": "assessments",
+            "phonetic": "/əˈses.mənts/",
+            "category": "多音節重音 ＋ 字尾 -s",
+            "tip": "重音放第二音節 -SESS-，尾音 ts 要乾脆收齊唔好漏 s。"
+          },
+          {
+            "word": "marked",
+            "phonetic": "/mɑːkt/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "k 後接清音 /t/，單音節清脆收尾，唔好讀成 mark-ed。"
+          },
+          {
+            "word": "protected",
+            "phonetic": "/prəˈtek.tɪd/",
+            "category": "字尾 -ed (/ɪd/)",
+            "tip": "t 結尾動詞後接清晰 /ɪd/，重音穩落 -TEC-。"
+          },
+          {
+            "word": "thoughtfully",
+            "phonetic": "/ˈθɔːt.fəl.i/",
+            "category": "咬舌音 th ＋ 節奏",
+            "tip": "字首舌尖輕伸出上下齒之間發 /θ/，保持三音節自然流暢。"
+          },
+          {
+            "word": "vocabulary",
+            "phonetic": "/vəˈkæb.jə.lər.i/",
+            "category": "多音節字重音",
+            "tip": "重音放第二音節 -CAB-，拆開五音節平穩讀出最清晰。"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W02_M3_Q1",
+          "question": "In the passage, students protected short breaks and sleep instead of cramming late at night. How do you usually balance homework, hobbies, and rest after school?",
+          "coachHints": {
+            "standpoint": "I believe finishing focused homework early in short blocks leaves guilt-free time for hobbies and proper sleep.",
+            "personalExample": "Every weekday after changing and having a snack, I finish written tasks in two tidy twenty-five-minute sessions first, then enjoy reading or hands-on practice related to {{stemAchievementTag}} before packing my bag early.",
+            "takeaway": "A steady daily rhythm keeps me energetic for classes and prevents bedtime rushing."
+          },
+          "sampleResponse": "I prefer finishing focused homework in short blocks right after a brief rest at home, so my evening stays calm. Usually I work steadily for twenty-five minutes, stretch for five minutes, and save reading or hands-on STEM tinkering as my reward afterward. Protecting bedtime keeps my concentration sharp the next morning."
+        },
+        {
+          "id": "W02_M3_Q2",
+          "question": "Sometimes a challenging maths topic or group assignment takes much longer than we planned. What do you do when your schedule falls behind?",
+          "coachHints": {
+            "standpoint": "Instead of panicking or sacrificing sleep, I pause to reprioritize urgent tasks and move lighter items to a spare slot.",
+            "personalExample": "For instance, when school responsibilities in {{leadershipTag}} overlap with an assessment week, I list must-do items first, ask teachers early if I get stuck, and shift extra revision to Saturday morning.",
+            "takeaway": "Treating a timetable as a flexible guide rather than a rigid cage keeps stress under control."
+          },
+          "sampleResponse": "When an assignment takes longer than expected, I stop for two minutes to sort tasks by priority instead of panicking. I finish the urgent homework first, note any confusing questions to ask my teacher the next morning, and move extra revision to a spare weekend slot. Staying flexible stops one delay from ruining the whole evening."
+        },
+        {
+          "id": "W02_M3_Q3",
+          "question": "Secondary school at {{targetSchoolLabel}} involves more subjects and after-school clubs. How will you prepare yourself to manage that busier timetable independently?",
+          "coachHints": {
+            "standpoint": "I plan to review my weekly calendar every Sunday evening and prepare materials ahead of time without waiting for reminders.",
+            "personalExample": "By combining a simple checklist with steady habits built through {{leadershipTag}}, I can track club practices, homework deadlines, and rest blocks clearly on one page.",
+            "takeaway": "Planning proactively turns a busier secondary school schedule into an exciting opportunity rather than a burden."
+          },
+          "sampleResponse": "I plan to spend ten minutes every Sunday evening mapping out upcoming club practices, homework deadlines, and short daily revision blocks on one planner page. Packing my schoolbag the night before and asking teachers early whenever something feels unclear will help me stay independent and enjoy secondary school life."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀時間方塊短文時，我有讀準 assessments / marked / protected / thoughtfully / vocabulary",
+        "回答時間管理追問時，我有講出具體操作方式及遇突發延誤時嘅彈性調整",
+        "我已運用自然眼神接觸與穩定語速完成三條英文追問"
+      ]
+    },
+    {
+      "id": "W02_M4",
+      "num": 4,
+      "dayLabel": "Day 4",
+      "buildingSlot": "shop_4",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "4.風紀調解廳",
+      "shopName": "4. 校園朋輩調解廳",
+      "signSubtitle": "午膳排隊紛爭協調實戰",
+      "missionTitle": "Day 4｜Part ii 粵語小組討論：午膳打尖爭執——學生風紀協調與排隊改善方案",
+      "icon": "🤝",
+      "npcKey": "mochi",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣展示「有原則又有溫度」嘅風紀調解力？",
+        "whyAsked": "校園日常衝突（打尖、爭位、借還爭執）係最經典嘅粵語小組實境題。考官想睇你係咪識得先降溫了解原因、公道維持秩序，再向校方提出「治本」改善建議。",
+        "howToStructure": "① 先肯定隊友提出即時冷靜調解嘅具體步驟 ② 面對強硬主張「即刻重罰」嘅同學微笑零嘆氣拆解 ③ 主動請安靜組員分享校方硬件或分流點子 ④ 總結「即場處理＋長遠改善」共識。",
+        "keyReminder": "記得同時兼顧「即場點調解」同「建議校方點改善排隊安排」兩部分題目要求！"
+      },
+      "notes": [
+        {
+          "icon": "🧊",
+          "title": "即場調解三步：降溫 ➔ 聆聽 ➔ 公道處理",
+          "body": "先請雙方退開一步唔好阻住通道，冷靜了解係咪趕時間或誤會，再溫和請打尖同學排返隊尾，全程平心靜氣。",
+          "highlight": "「堅定守規矩＋溫柔唔鬧人」係最高班風紀風範！"
+        },
+        {
+          "icon": "📐",
+          "title": "向校方建議治本措施",
+          "body": "點解成日有打尖？可能因為排隊太擠或等候太久！提出地上貼腳印線、分班錯峰取餐、增設取餐窗口即見系統思維。",
+          "highlight": "由「治標處理爭執」推進到「治本改善制度」即時加分！"
+        }
+      ],
+      "discussionPrompt": "討論題目：「有同學於午膳時間打尖引起爭執，學生風紀與組員應如何即場協調，以及向校方建議咩方法長遠改善排隊安排？」",
+      "brainstormAngles": [
+        "🧊 即場協調：先隔開雙方冷靜語氣、聽清事情經過、以禮貌堅定態度請打尖同學回到隊尾維持公平",
+        "📐 校方改善：地上貼清晰單行腳印／顏色標線、不同年級分兩段錯峰領飯、加設風紀輪值引導",
+        "🌟 正面文化：設立「守禮排隊班級印章」，用正面鼓勵取代只靠大聲喝止"
+      ],
+      "peers": {
+        "supportive": {
+          "name": "黃同學 (友善型)",
+          "avatar": "🐶",
+          "trait": "提倡風紀先溫和分開雙方冷靜聆聽"
+        },
+        "dominant": {
+          "name": "陳同學 (搶話型)",
+          "avatar": "🦁",
+          "trait": "主張即刻記名處分打尖同學先有阻嚇力"
+        },
+        "quiet": {
+          "name": "林同學 (安靜型)",
+          "avatar": "🐰",
+          "trait": "留意到點解小一二同學有時唔小心企錯位似打尖"
+        }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定組員觀點並推進",
+          "speakerRole": "supportive",
+          "peerSpeech": "「我覺得風紀行埋去最重要唔好一嚟就大聲鬧人，應該先微笑請兩位吵架嘅同學企開半步、深呼吸冷靜落嚟，聽下雙方點講，先再公道請打尖同學排返隊尾。」",
+          "coachPrompt": "輪到 {{playerName}} 接話！請先具體肯定黃同學嘅處理細節，再補充下一步點確保公平兼安撫受委屈同學：",
+          "choices": [
+            {
+              "text": "「好認同黃同學提議先『請雙方企開半步冷靜再聆聽』，咁樣真係防止越吵越大聲又唔會塞住成條排隊通道！配合呢個做法，風紀可以同時肯定守規排隊同學嘅耐性，再溫和堅持請插隊同學排返隊尾，做到公道又唔傷和氣。」",
+              "quality": "best",
+              "feedback": "✅ 示範級承接！具體複述「企開半步冷靜聆聽」嘅好處，仲補充到保持通道暢通同兼顧守規同學感受，極具風紀視野！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「黃同學講得好好呀！好同意！跟住我想講下其實學校飯堂好細，應該叫校工快啲派飯先啱。」",
+              "quality": "vague",
+              "feedback": "⚠️ 「講得好好」太籠統，而且跳得太快轉話題，無承接好「即場協調」呢個環節。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「邊得閒慢慢聽雙方講呀，明明見住佢打尖就即刻趕佢去隊尾啦，傾咁耐後面啲人仲肚餓。」",
+              "quality": "weak",
+              "feedback": "⚠️ 直接否決冷靜了解環節容易令誤會升級，語氣亦欠缺團隊尊重。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好認同黃同學提出先請雙方企開半步冷靜聆聽，既避免越吵越激烈又唔會阻塞隊伍！跟住風紀溫和而堅定咁請打尖同學排返隊尾，就可以維持公平。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 遇強硬主張嚴罰：微笑・零嘆氣化解",
+          "speakerRole": "dominant",
+          "peerSpeech": "「溫和講點會聽呀？啲同學次次見你咁好人就當無件事啦！我覺得抓到打尖就應該即刻記缺點、扣操行分，等全校驚咗就自然乖乖排隊！」",
+          "smileCue": "😊 保持微笑・零嘆氣提醒：陳同學大聲主張記缺點嚴罰，千祈唔好嘆氣反駁佢冷血！微笑點頭肯定佢「想認真維護秩序」，再用「先提醒、累犯先交老師＋改善排隊設計」回應。",
+          "coachPrompt": "陳同學認為一定要重罰先有用，{{playerName}} 點樣微笑又大方咁帶返去平衡方案？",
+          "choices": [
+            {
+              "text": "（微笑點頭）「多謝陳同學提醒我哋規矩必須有執行力，如果完全無後果真係會令守規同學覺得唔公平！所以我哋可以分級處理：初犯即時溫和提醒同回到隊尾，如果屢勸不改先交由當值老師跟進；同時更重要係向校方建議改善排隊動線，令大家唔使等太耐而急住打尖！」",
+              "quality": "best",
+              "feedback": "✅ 極高情商同邏輯！完全無嘆氣或對立，先肯認陳同學重視執行力嘅合理處，再以「分級跟進＋改善排隊動線」帶出題目第二部分！",
+              "bonusStar": 0
+            },
+            {
+              "text": "（嘆氣皺眉）「小小打尖就扣操行分太誇張啦，你咁嚴厲同學只會更加憎風紀！」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣＋批評對方「太誇張／嚴厲」會扣分！記得用正面建設語氣代替指責。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「係喎，咁全部交俾老師記缺點好似最簡單，我無意見啦。」",
+              "quality": "vague",
+              "feedback": "⚠️ 放棄咗學生風紀協調同向校方建議改善制度嘅核心角色。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "陳同學講得啱，規矩的確要有清晰執行力先對守規同學公平！其實可以分級處理：初犯先溫和提醒並回到隊尾，屢犯先轉交老師跟進，同時向校方建議改善排隊動線從源頭減爭執。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 主動邀請安靜組員分享校方改善點子（+1🌟）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學細心聽住大家傾排隊動線，輕輕舉起半隻手又放返低…）",
+          "coachPrompt": "你見到林同學（🐰）好似對「點解會排錯隊／校方點改善」有觀察，點樣溫暖請佢講？",
+          "choices": [
+            {
+              "text": "「我哋啱啱商量咗分級協調原則，正想傾下向校方建議點改善排隊安排；林同學，頭先見你一直好細心觀察，你覺得操場或者飯堂加咩清晰指示，可以幫到低年級同大家更順暢排隊呀？」",
+              "quality": "best",
+              "feedback": "🌟 獲得團隊精神加分 +1 🌟！主動為安靜組員打開「校方排隊指示」呢道易答又有發揮嘅門，溫柔又專業！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「林同學你一直唔講嘢，快啲提一個校方建議啦，唔好拖慢我哋進度！」",
+              "quality": "weak",
+              "feedback": "⚠️ 責怪「拖慢進度」會打擊隊友信心，完全違反小組照顧精神。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「林同學你點頭即係贊成我哋啦，好，咁我繼續講埋校方點做！」",
+              "quality": "vague",
+              "feedback": "⚠️ 剝奪咗林同學親口發言嘅機會，記得俾時間聽完佢講。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我哋傾完即場分級協調，正準備傾點向校方建議改善排隊；林同學見你好細心聽，你覺得飯堂或者取餐區加咩清晰標示最幫到大家順暢排隊呀？"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合「即場調解＋校方改善」雙線共識",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你……我發現好多時係因為條隊無畫線，低年級同學唔知邊度係隊尾先似打尖。如果地下貼顏色腳印線，再分高低年級錯開 5 分鐘落嚟拎飯，就會少好多擠迫同爭執！」",
+          "coachPrompt": "好細膩嘅觀察（「地下顏色腳印線＋高低年級錯峰 5 分鐘」）！請整合全員共識漂亮總結：",
+          "choices": [
+            {
+              "text": "「好實用嘅洞察！總結我哋小組嘅雙管齊下方案：即場處理方面，採納黃同學先冷靜傾聽再請回隊尾，加上陳同學重視嘅分級跟進機制確保公平；長遠向校方建議，落實林同學提出嘅『地面顏色腳印線』同『高低年級錯峰 5 分鐘領飯』，從源頭減少擠迫！大家同意嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 滿分總結！將「即場調解」同「校方改善」兩大要求扣到實一實，並準確點出三位隊友嘅真實貢獻！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁我哋最後決定叫學校貼腳印貼紙就搞掂，多謝老師！」",
+              "quality": "vague",
+              "feedback": "⚠️ 漏講即場協調原則同錯峰領飯方案，內容唔夠全面。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「總之以後唔好打尖，邊個打尖就記缺點，討論完畢！」",
+              "quality": "weak",
+              "feedback": "⚠️ 推翻咗大家辛苦建立嘅溫和調解同制度改善共識。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結我哋雙線方案：即場按黃同學提議先冷靜了解並維持排隊秩序，結合陳同學重視嘅分級跟進確保公平；同時建議校方採納林同學嘅地面顏色腳印線同錯峰五分鐘領飯。大家同意嗎？多謝各位！"
+        }
+      ],
+      "selfCheckItems": [
+        "肯定黃同學時，我有複述「請雙方企開半步冷靜傾聽」等具體做法",
+        "面對陳同學主張嚴罰，我保持微笑零嘆氣並用分級機制加制度改善化解對立",
+        "我有主動邀請林同學分享，並完整總結「即場協調＋校方改善」兩大共識"
+      ]
+    },
+    {
+      "id": "W02_M5",
+      "num": 5,
+      "dayLabel": "Day 5",
+      "buildingSlot": "shop_5",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "5.迎新關愛站",
+      "shopName": "5. 校園同理解難站",
+      "signSubtitle": "關懷插班生朗讀與同理心",
+      "missionTitle": "Day 5｜Part i 英語個人面見：陪伴緊張嘅新插班同學融入校園",
+      "icon": "🌟",
+      "npcKey": "hoot",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣講出真正「同理心」而唔似空講口號？",
+        "whyAsked": "傳統名校特別欣賞懂得照顧弱小或新同學嘅學生。考官唔想聽一句 'I will be friendly' 就完，佢哋想聽你具體講得出：點樣觀察對方緊張、俾空間佢適應、用小行動幫佢搵到歸屬感。",
+        "howToStructure": "① 朗讀時用溫暖平穩語調帶出由緊張到融入嘅轉變 ② 追問記住「立場 ➔ 具體小行動實例（例如帶路／介紹飯堂／一齊玩小遊戲）➔ 校園歸屬感得著」！",
+        "keyReminder": "留意 walked (/t/)、guided (/ɪd/)、throughout (/θ/) 同 routines (/z/) 嘅清晰咬字！"
+      },
+      "notes": [
+        {
+          "icon": "💛",
+          "title": "高分同理心細節詞彙",
+          "body": "善用 'notice hesitant expressions', 'offer comfortable space', 'walk alongside them', 'sense of belonging' 展示細膩觀察力。",
+          "highlight": "講埋「唔好一次過圍住狂問問題，俾對方空間適應」極具成熟度！"
+        },
+        {
+          "icon": "🎙️",
+          "title": "咬字與語調溫度",
+          "body": "留意 overwhelming, unfamiliar, throughout, routines, guided 嘅音節重音與自然情感起伏。",
+          "highlight": "讀故事結尾句時微微放慢並微笑，感染力即時提升！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "A Warm Welcome on Monday Morning",
+        "passagePlain": "Walking into a brand-new school halfway through the academic year can feel overwhelming for any primary pupil. Everything looks unfamiliar, from the timetable symbols on the noticeboard to the lively chatter echoing across the playground. One breezy Monday morning, a quiet transfer student stood anxiously beside the classroom doorway, clutching a freshly labelled handbook. Noticing his hesitant expression, two senior classmates walked over gently, offered a cheerful greeting, and guided him toward a desk near the bright window. Throughout the first week, they shared clear corridor directions, explained lunch queue routines patiently, and invited him to join their afternoon table-tennis rally. Rather than crowding him with endless questions, the welcoming buddies listened carefully and gave him comfortable space to adjust. By Friday afternoon, the newcomer was laughing warmly with three new friends. Genuine kindness transforms an anxious first day into a lasting sense of belonging across the entire campus.",
+        "passageChunked": "Walking into a brand-new school // halfway through the academic year // can feel overwhelming for any primary pupil. // Everything looks unfamiliar, // from the timetable symbols on the noticeboard // to the lively chatter echoing across the playground. // One breezy Monday morning, // a quiet transfer student stood anxiously beside the classroom doorway, // clutching a freshly labelled handbook. // Noticing his hesitant expression, // two senior classmates walked over gently, // offered a cheerful greeting, // and guided him toward a desk near the bright window. // Throughout the first week, // they shared clear corridor directions, // explained lunch queue routines patiently, // and invited him to join their afternoon table-tennis rally. // Rather than crowding him with endless questions, // the welcoming buddies listened carefully // and gave him comfortable space to adjust. // By Friday afternoon, // the newcomer was laughing warmly with three new friends. // Genuine kindness transforms an anxious first day // into a lasting sense of belonging // across the entire campus.",
+        "targetSecRange": [
+          52,
+          88
+        ],
+        "trickyWords": [
+          {
+            "word": "walked",
+            "phonetic": "/wɔːkt/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "l 唔發音，k 後接清脆短促 /t/，單音節收尾乾淨俐落。"
+          },
+          {
+            "word": "guided",
+            "phonetic": "/ˈɡaɪ.dɪd/",
+            "category": "字尾 -ed (/ɪd/)",
+            "tip": "d 結尾動詞後接清晰 /ɪd/ 音節，唔好吞掉後半截。"
+          },
+          {
+            "word": "throughout",
+            "phonetic": "/θruːˈaʊt/",
+            "category": "咬舌音 th ＋ 雙音節",
+            "tip": "開頭輕咬舌尖送氣發 /θ/，重音擺喺後半段 -OUT。"
+          },
+          {
+            "word": "routines",
+            "phonetic": "/ruːˈtiːnz/",
+            "category": "字尾 -s (/z/) ＋ 重音",
+            "tip": "重音放第二音節 -TEENS，尾音複數濁音 /z/ 要讀清。"
+          },
+          {
+            "word": "overwhelming",
+            "phonetic": "/ˌəʊ.vəˈwel.mɪŋ/",
+            "category": "多音節字重音",
+            "tip": "主重音穩落 -WEL- 音節，拆開四音節平穩讀出就唔會卡詞。"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W02_M5_Q1",
+          "question": "In the passage, the buddies did not crowd the transfer student with endless questions, and instead gave him space to adjust. Why is that thoughtful?",
+          "coachHints": {
+            "standpoint": "In my opinion, too many questions at once can make a shy newcomer feel spotlighted and even more nervous.",
+            "personalExample": "During my {{leadershipTag}}, whenever younger or new pupils look unsure on their first morning, greeting them warmly and showing one clear routine at a time helps them relax much faster.",
+            "takeaway": "Real empathy means pacing our kindness according to how the other person feels comfortable."
+          },
+          "sampleResponse": "In my opinion, crowding a nervous newcomer with nonstop questions can accidentally add pressure instead of comfort. When welcoming someone new at school, starting with a gentle smile, showing one simple routine at a time, and letting them speak at their own pace helps them feel genuinely safe. Thoughtful listening shows deeper respect than loud enthusiasm."
+        },
+        {
+          "id": "W02_M5_Q2",
+          "question": "Imagine a new classmate joins your class next week and feels shy during recess. What two simple things would you do on day one?",
+          "coachHints": {
+            "standpoint": "I would focus on making practical school routines easy and inviting them into a low-pressure activity.",
+            "personalExample": "First, I would walk with them to show key spots like the library and drinking fountains; second, I would invite them to join a relaxed chat or simple game like table-tennis or drawing so they never stand alone.",
+            "takeaway": "Small practical gestures quickly turn an unfamiliar hallway into a friendly community."
+          },
+          "sampleResponse": "On day one, I would first walk them around important places such as the library, tuck shop, and lunch queue so nothing feels confusing. Then, during recess, I would invite them to join a relaxed two-person chat or simple ball game rather than leaving them alone at their desk. Simple, practical kindness makes the first week much warmer."
+        },
+        {
+          "id": "W02_M5_Q3",
+          "question": "Next year, you will also become a new Secondary One student at {{targetSchoolLabel}}. How will you help yourself settle in and make new friends?",
+          "coachHints": {
+            "standpoint": "I will stay open-minded, greet classmates warmly first, and join school clubs where shared interests spark natural friendships.",
+            "personalExample": "Because I enjoy teamwork from {{stemAchievementTag}} and serving others through {{leadershipTag}}, joining a STEM or service club will let me learn from seniors and connect with peers who share similar curiosity.",
+            "takeaway": "Taking small friendly initiatives turns the excitement of a new school into lasting friendships."
+          },
+          "sampleResponse": "When starting Secondary One, I will remind myself that everyone else feels a little nervous too, so taking the first step to smile and introduce myself helps both of us relax. I also hope to join a hands-on STEM club and a service team, because working on shared projects builds genuine friendships naturally."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀迎新短文時，我有讀清 walked / guided / throughout / routines / overwhelming 咬字",
+        "回答關懷新同學問題時，我有講出具體小行動同「尊重對方節奏」嘅細膩同理心",
+        "談及自己升中適應時，我有積極正向表達點樣主動融入新校園社群"
+      ]
+    },
+    {
+      "id": "W02_M6",
+      "num": 6,
+      "dayLabel": "Day 6",
+      "buildingSlot": "shop_6",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "6.跨級配對協商廳",
+      "shopName": "6. 跨級伴學協商廳",
+      "signSubtitle": "大哥哥大姐姐計劃討論",
+      "missionTitle": "Day 6｜Part ii 粵語小組討論：高小應否舉辦跨級『大哥哥大姐姐』學習配對計劃？",
+      "icon": "👫",
+      "npcKey": "barnaby",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣將「跨級服務計劃」講到務實可行？",
+        "whyAsked": "大哥哥大姐姐計劃係名校非常常見嘅真實傳統活動！考官藉此睇你有無服務熱誠、識唔識顧及高小自己都要應付呈分試／升中忙唔忙，以及點設計令高低年級都雙贏。",
+        "howToStructure": "① 先具體肯定黃同學提出嘅「榜樣傳承／伴讀互助」好處 ② 面對陳同學擔心「高小功課太忙無時間」微笑零嘆氣提出輕量安排 ③ 邀請安靜嘅林同學構思有趣活動內容 ④ 完整總結三方共識。",
+        "keyReminder": "記得保持自然微笑、具體肯定對方論點，並確保每位組員都有機會貢獻！"
+      },
+      "notes": [
+        {
+          "icon": "🌱",
+          "title": "點出「教學相長」雙贏價值",
+          "body": "唔止幫到低年級同學適應同愛上閱讀，高年級教人講解嘅過程亦能鍛鍊耐性、表達力同責任感。",
+          "highlight": "講得出「雙方都有得著」係高分亮點！"
+        },
+        {
+          "icon": "🗓️",
+          "title": "解決「高小太忙」嘅現實顧慮",
+          "body": "改為「自願報名＋每兩週一次午息 15 分鐘」，測驗週自動暫停，咁就完全唔會加重學業負擔！",
+          "highlight": "回應實際時間痛點，方案即時落地十倍！"
+        }
+      ],
+      "discussionPrompt": "討論題目：「學校考慮由高小同學擔任低年級嘅『大哥哥大姐姐』，舉辦跨級學習配對計劃。你們贊成推行嗎？如何設計時間與活動，令高低年級都開心受惠？」",
+      "brainstormAngles": [
+        "💛 推行好處：幫助小一二新生適應校園、培養高小領袖耐性與表達力、建立溫暖跨級關愛文化",
+        "⏰ 現實憂慮：高小面對測驗功課較忙、部分同學未必擅長講解功課怕教錯",
+        "🎯 落地設計：自願報名＋雙週午息 15 分鐘輕量進行（測驗週暫停），以英文繪本伴讀及桌遊互動為主而非沉重補習"
+      ],
+      "peers": {
+        "supportive": {
+          "name": "黃同學 (友善型)",
+          "avatar": "🐶",
+          "trait": "非常支持，認為小一二有大哥哥大姐姐陪伴會安心好多"
+        },
+        "dominant": {
+          "name": "陳同學 (搶話型)",
+          "avatar": "🦁",
+          "trait": "擔心小五六功課已經忙到爆，參加計劃會耽誤自己溫習"
+        },
+        "quiet": {
+          "name": "林同學 (安靜型)",
+          "avatar": "🐰",
+          "trait": "諗緊點樣揀活動先唔會似悶悶哋補習，令兩邊都玩得開心"
+        }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定組員觀點並深化",
+          "speakerRole": "supportive",
+          "peerSpeech": "「我好贊成舉辦呢個計劃呀！記得我小一剛入學嗰陣連去圖書館借書都好緊張，如果有大哥哥大姐姐帶下我、陪我讀下故事，一定覺得間學校溫暖好多！」",
+          "coachPrompt": "輪到 {{playerName}} 發言，點樣具體肯定黃同學嘅同理回憶再補充對高小同學嘅雙贏益處？",
+          "choices": [
+            {
+              "text": "「好認同黃同學分享小一時感到緊張嘅切身感受——有熟路嘅高小同學陪伴去圖書館同伴讀，的確好快幫到新生建立安全感！而且我覺得係雙贏，高小同學喺講解同照顧弟妹過程中，亦可以鍛鍊耐性同溝通表達能力。」",
+              "quality": "best",
+              "feedback": "✅ 溫暖又有深度！先精準複述黃同學「幫新生建立安全感」嘅真實觀察，再補充高小「教學相長」嘅雙贏價值！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「黃同學講得好好呀！我都好鍾意幫人，所以全校高小同學都一定要參加先有氣氛！」",
+              "quality": "vague",
+              "feedback": "⚠️ 「講得好好」較空泛，而且強制全體參加未顧及高小同學各自時間安排。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「其實小一有班主任睇住已經好足夠啦，唔太需要我哋高小額外幫手。」",
+              "quality": "weak",
+              "feedback": "⚠️ 過快否定同伴嘅正向構思，亦忽略咗朋輩榜樣帶嚟嘅獨特溫暖價值。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好認同黃同學講到新生有大哥哥大姐姐陪伴去圖書館同讀故事會安心好多！而且呢個計劃係雙贏，高小同學都可以喺互動當中訓練耐性同表達能力。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 面對「高小太忙」反對：微笑・零嘆氣拆解",
+          "speakerRole": "dominant",
+          "peerSpeech": "「講就暖心啦，但我哋小五六自己功課多、又要準備呈分試同課外活動，邊有時間日日幫細路補習呀？萬一教錯仲大件事，我覺得太阻住自己溫習啦！」",
+          "smileCue": "😊 保持微笑・零嘆氣提醒：陳同學講嘅時間壓力非常現實！即刻微笑點頭感謝佢提醒學業平衡，再提出「自願制＋雙週 15 分鐘＋測驗週暫停」化解顧慮。",
+          "coachPrompt": "{{playerName}} 點樣微笑接住陳同學對功課壓力嘅擔心，令方案變得人人安心？",
+          "choices": [
+            {
+              "text": "（微笑點頭）「陳同學講中咗最現實嘅關鍵——高小同學真係要兼顧好多功課同溫習！為咗唔影響學業，我哋可以採用『自願報名制』，而且每兩星期只喺午息舉行一次、每次 15 分鐘，遇上測驗週仲自動暫停，咁就輕鬆又唔會構成壓力！」",
+              "quality": "best",
+              "feedback": "✅ 落地滿分！零嘆氣零對立，先肯定陳同學顧及學業現實，再用「自願制＋雙週午息 15 分鐘＋測驗週暫停」一次過解決時間痛點！",
+              "bonusStar": 0
+            },
+            {
+              "text": "（輕輕嘆氣）「少少時間都唔肯抽出來幫細路，你會唔會太自私淨係掛住自己溫習呀？」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣加批評隊友「太自私」係嚴重扣分行為！面試切忌對組員作人身評價。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「係喎，高小真係幾忙，咁不如取消唔好搞算啦。」",
+              "quality": "vague",
+              "feedback": "⚠️ 未嘗試用時間設計去折衷就輕易放棄整個計劃，未能展現解難能力。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "陳同學提醒高小功課同溫習時間緊張好實際！所以我哋可以改為自願報名，每兩星期只喺午息聚十五分鐘，仲喺測驗週暫停，咁就兼顧到學業又可以服務弟妹。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 主動邀請安靜組員構思活動內容（+1🌟）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學點一點頭似贊成雙週 15 分鐘安排，望住筆記紙似有活動點子未講…）",
+          "coachPrompt": "解決咗時間壓力，輪到邀請一直未出聲嘅林同學（🐰）設計 15 分鐘輕鬆活動！",
+          "choices": [
+            {
+              "text": "「我哋啱啱解決咗時間同免教錯功課嘅憂慮；林同學，頭先見你好專心聽，呢 15 分鐘午息配對除咗做功課之外，你覺得玩咩輕鬆活動可以令大哥哥大姐姐同低年級一齊學得開心呀？」",
+              "quality": "best",
+              "feedback": "🌟 獲得團隊精神加分 +1 🌟！幫林同學搭好橋樑，引導佢講出「輕鬆非補習」嘅創意活動，令小組討論層次更豐富！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「林同學到你啦，你隨便講一樣活動湊數好唔好，仲有少少時間咋。」",
+              "quality": "weak",
+              "feedback": "⚠️ 「隨便湊數」會令隊友覺得自己意見唔被重視，語氣欠缺尊重。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「林同學無補充嘅話，我哋就決定叫大家一齊讀故事書就算。」",
+              "quality": "vague",
+              "feedback": "⚠️ 無真正俾機會安靜組員開口表達自己睇法。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我哋傾妥咗每兩星期午息十五分鐘嘅輕鬆安排；林同學見你好專心聽，你覺得除咗睇功課，可以加入咩有趣小活動令高低年級都互動得開心呀？"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合全員點子漂亮總結",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你問我……我覺得可以設『繪本伴讀同英文生字卡小遊戲』，老師預先揀好簡單故事同卡片，高小就唔怕教錯深功課，低年級又會當玩遊戲咁期待！」",
+          "coachPrompt": "超正嘅「老師預選繪本＋生字卡遊戲」（同時解埋「怕教錯」問題）！請統合全員貢獻收尾：",
+          "choices": [
+            {
+              "text": "「多謝大家咁精彩嘅點子！總結我哋一致支持嘅『大哥哥大姐姐』輕量計劃：承接黃同學幫新生建立安全感同雙贏成長嘅初心；回應陳同學關注，採自願制、雙週午息 15 分鐘並於測驗週暫停；活動方面採納林同學提議，由老師預選繪本伴讀加生字卡遊戲，既唔怕教錯又輕鬆愉快！大家同意嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 滿分領袖總結！把初心、時間保護機制同活動細節無縫扣起，三位組員嘅貢獻全都得到具體肯定！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁我哋最後決定叫老師準備生字卡同大家玩遊戲，討論完畢！」",
+              "quality": "vague",
+              "feedback": "⚠️ 漏講雙週午息、自願制同測驗週暫停等核心落地安排。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「總結係大家各自溫習先，得閒先去圖書館幫細路，謝謝老師。」",
+              "quality": "weak",
+              "feedback": "⚠️ 太鬆散無組織，未能準確總結小組傾出嚟嘅具體計劃。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結我哋跨級配對共識：以黃同學提出嘅暖心陪伴同雙贏成長為目標，按陳同學關注設自願制、雙週午息十五分鐘並於測驗週暫停，並採納林同學嘅預選繪本同生字卡遊戲。大家同意嗎？多謝各位！"
+        }
+      ],
+      "selfCheckItems": [
+        "肯定黃同學時，我有複述「幫新生建立校園安全感」再補充高小雙贏價值",
+        "面對陳同學擔心功課太忙，我保持微笑零嘆氣並提出自願制同雙週午息方案",
+        "我有主動邀請安靜嘅林同學構思活動，並於總結完整感謝三位隊友貢獻"
+      ]
+    },
+    {
+      "id": "W02_M7",
+      "num": 7,
+      "dayLabel": "Day 7",
+      "buildingSlot": "town_hall",
+      "missionType": "ETIQUETTE_CHECK",
+      "shortTab": "🏛️ 禮儀與時事館",
+      "shopName": "🏛️ 禮儀與時事總部",
+      "signSubtitle": "進退場禮儀＋考前關懷快答",
+      "missionTitle": "Day 7｜面試禮儀五步曲 ＆ 時事微訓練：測驗週前關懷壓力過大同學",
+      "icon": "🏛️",
+      "npcKey": "kk",
+      "estimatedMins": 10,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣透過禮儀同關懷時事展現「情緒穩定度」？",
+        "whyAsked": "面試最後一關考驗你將成個禮拜學過嘅微笑、坐姿、零嘆氣同同理心融會貫通！無論遇到英文個人面見定小組討論，穩定從容嘅儀態同真誠關愛同儕嘅回答都最令考官放心。",
+        "howToStructure": "記熟五步曲：「敲門眼神問好 ➔ 挺直微笑坐姿 ➔ 零嘆氣禮貌請重複 ➔ 3 步時事快答（立場 ➔ 觀察實例 ➔ 實際關懷做法）➔ 致謝輕推椅道別」！",
+        "keyReminder": "答時事題記得保持平穩語速，講出一件學生真係做得到嘅暖心小行動！"
+      },
+      "notes": [
+        {
+          "icon": "🚪",
+          "title": "進退場「黃金十五秒」",
+          "body": "輕敲兩聲 ➔ 企定微笑眼神望老師問好 ➔ 待示意才坐椅面三分二 ➔ 完結雙手輕扶椅子推入枱底（零雜音）先微笑講 'Thank you, teachers. Goodbye!'",
+          "highlight": "自然微笑加眼神接觸係最易贏得第一印象嘅法寶！"
+        },
+        {
+          "icon": "💛",
+          "title": "本週時事快答焦點：考前情緒關懷",
+          "body": "針對「測驗週前如何支援壓力過大嘅同學」，用 3 步結構：清晰立場 ➔ 日常校園觀察／自身抗壓小經驗 ➔ 具體可行陪伴行動。",
+          "highlight": "真誠、貼地、唔講空洞大道理最高分！"
+        }
+      ],
+      "checkpoints": [
+        {
+          "stepNum": 1,
+          "title": "Step 1｜敲門與進場問好 (Knock & Greet)",
+          "actionCue": "企喺門外輕敲兩聲 ➔ 開門微笑步入 ➔ 站在椅子旁望向兩位考官清晰講：'Good morning, teachers. It is a pleasure to meet you.'",
+          "pitfallWarning": "🚫 切忌未敲門急步衝入、低頭細細聲講早安、或者未獲考官示意就急忙拉椅坐下。",
+          "practicePrompt": "即刻企直開聲練習一次大方清晰嘅進場問好：",
+          "sampleSpoken": "Good morning, teachers. It is a pleasure to meet you today."
+        },
+        {
+          "stepNum": 2,
+          "title": "Step 2｜端正坐姿與自然眼神 (Upright Posture & Eye Contact)",
+          "actionCue": "坐椅面約三分二位置（背脊挺直不靠後）、雙腳平放地面、雙手自然疊放膝上，微笑望向發問考官。",
+          "pitfallWarning": "🚫 切忌抖腳、搖晃椅背、撥弄頭髮衣角，或思考時眼神不停望向天花板／地板。",
+          "practicePrompt": "挺直坐好保持微笑 10 秒，用穩定語速練習一句介紹自己興趣與品格嘅開場白：",
+          "sampleSpoken": "My name is {{playerName}}. I enjoy balancing active sports, hands-on projects, and helping schoolmates stay calm during busy weeks."
+        },
+        {
+          "stepNum": 3,
+          "title": "Step 3｜冷靜抗壓與零嘆氣回應 (Calm Listening & Zero Sighing)",
+          "actionCue": "遇上未聽清楚嘅英文長題，或小組討論中被搶話反駁時，先保持眉頭舒展微笑，溫和講：'Pardon me, could you kindly repeat the question?'",
+          "pitfallWarning": "🚫 絕對禁止講 'Huh?'、'啊？'、發出嘆氣聲「唉…」、皺眉頭或露出不耐煩表情。",
+          "practicePrompt": "對住螢幕保持自然微笑，練習大方禮貌請考官重複問題：",
+          "sampleSpoken": "Pardon me, could you kindly repeat the last part of the question? Thank you very much."
+        },
+        {
+          "stepNum": 4,
+          "title": "Step 4｜校園／生活時事微快答：考前關懷壓力過大同學 (45 秒實戰)",
+          "actionCue": "題目（可用英語或粵語各練習一次）：'Before busy exam weeks, some classmates feel overwhelmed and anxious about results. Why is peer support important, and what simple actions can students take to help?'",
+          "coachHints": {
+            "standpoint": "Peer support matters deeply before busy exam weeks because sharing worries with an understanding friend reduces loneliness and stops panic from growing.",
+            "personalExample": "Just like supporting younger or nervous schoolmates during {{leadershipTag}}, sitting calmly beside an anxious friend during recess, taking a short stretching walk together, or sharing a clear checklist makes revision feel manageable again.",
+            "takeaway": "When classmates encourage effort over perfection and check in kindly, the whole class faces exams with healthier confidence."
+          },
+          "pitfallWarning": "🚫 切忌只講一句 'Tell them don't be stressed and study harder'，記得講出點解朋輩陪伴有效，加一兩個學生做得到嘅具體行動。",
+          "practicePrompt": "按下 45 秒錄音，運用「立場 ➔ 日常觀察／經驗 ➔ 具體暖心行動」三步作答：",
+          "sampleSpoken": "In my view, warm peer support before exam weeks matters greatly because feeling heard stops stress from turning into panic. During busy school weeks, inviting an overwhelmed classmate for a five-minute stretching walk at recess, listening calmly, or helping them break revision into smaller steps can quickly restore confidence. Kind encouragement reminds everyone that steady effort matters more than chasing perfection."
+        },
+        {
+          "stepNum": 5,
+          "title": "Step 5｜致謝、雙手輕推椅子與微笑道別 (Thank, Push Chair In & Say Goodbye)",
+          "actionCue": "考官示意完結後先企起身站穩 ➔ 雙手輕輕托起椅子推回桌下（避免拖出刺耳聲響）➔ 轉向考官微微點頭致謝道別再步出課室。",
+          "pitfallWarning": "🚫 切忌忘記推返張凳、單手大力拖凳發出響聲，或未出門口就鬆懈嘆氣。",
+          "practicePrompt": "配合起身輕推椅子歸位動作，微笑清晰講出完整道別句：",
+          "sampleSpoken": "Thank you very much for your time, teachers. Have a wonderful day. Goodbye!"
+        }
+      ],
+      "selfCheckItems": [
+        "我已實地開聲完成「敲門問好」及「站起雙手輕推椅子道別」完整流程",
+        "練習期間我有特別留意全程保持挺直坐姿、自然微笑及零嘆氣",
+        "我已運用 3 步公式完成「考前關懷壓力過大同學」45 秒快答並提出具體行動"
+      ]
+    }
+  ]
+}

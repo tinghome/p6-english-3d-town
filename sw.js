@@ -1,4 +1,4 @@
-const CACHE_NAME = 'p6-eng-town-v2.0';
+const CACHE_NAME = 'p6-eng-town-v2-2-20261219';
 
 const CORE_ASSETS = [
   './',
@@ -25,6 +25,7 @@ const CORE_ASSETS = [
   './js/ui/WeekPackLoader.js',
   './data/weeks/manifest.json',
   './data/weeks/week_01.json',
+  './data/weeks/week_02.json',
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
