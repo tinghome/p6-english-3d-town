@@ -291,38 +291,7 @@ def determine_next_week(requested_week=None):
     return f"week_{next_num:02d}", next_num
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Validate or auto-generate Weekly S1 Interview Pack")
-    parser.add_argument("--validate", help="Validate a single week JSON file path")
-    parser.add_argument("--validate-all", action="store_true", help="Validate manifest and all week_*.json packs")
-    parser.add_argument("--week", help="Optional target week ID, e.g. week_02")
-    args = parser.parse_args()
-
-    if args.validate:
-        target = Path(args.validate)
-        pack = json.loads(target.read_text(encoding="utf-8"))
-        validate_week_pack(pack, str(target))
-        print(f"VALIDATED OK: {target} ({len(pack['missions'])} missions)")
-        return
-
-    if args.validate_all:
-        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        if not manifest.get("currentWeek") or not manifest.get("weeks"):
-            raise ValueError("manifest.json missing currentWeek or weeks")
-        for w in manifest["weeks"]:
-            fp = ROOT / w["file"].lstrip("./")
-            pack = json.loads(fp.read_text(encoding="utf-8"))
-            validate_week_pack(pack, w["id"])
-            print(f"VALIDATED OK: {fp.relative_to(ROOT)}")
-        return
-
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("Missing GEMINI_API_KEY environment variable")
-
-    next_week_id, next_num = determine_next_week(args.week)
-    out_path = WEEKS_DIR / f"{next_week_id}.json"
-
+def resolve_syllabus_entry(next_week_id, next_num):
     syllabus_data = json.loads(SYLLABUS_PATH.read_text(encoding="utf-8"))["syllabus"]
     syllabus_entry = next(
         (s for s in syllabus_data if s["weekNumber"] == next_num),
@@ -335,6 +304,79 @@ def main():
             "weekNumber": next_num,
             "title": re.sub(r"^Week \d+：", f"Week {next_num}：", syllabus_entry["title"]),
         }
+    return syllabus_entry
+
+
+def validate_all_packs():
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    if not manifest.get("currentWeek") or not manifest.get("weeks"):
+        raise ValueError("manifest.json missing currentWeek or weeks")
+    for w in manifest["weeks"]:
+        fp = ROOT / w["file"].lstrip("./")
+        pack = json.loads(fp.read_text(encoding="utf-8"))
+        validate_week_pack(pack, w["id"])
+        print(f"VALIDATED OK: {fp.relative_to(ROOT)}")
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8")
+
+    parser = argparse.ArgumentParser(description="Validate or auto-generate Weekly S1 Interview Pack")
+    parser.add_argument("--validate", help="Validate a single week JSON file path")
+    parser.add_argument("--validate-all", action="store_true", help="Validate manifest and all week_*.json packs")
+    parser.add_argument("--print-brief", action="store_true", help="Print next week ID, target file path, syllabus brief, anti-repetition history, and JSON schema prompt (no API key needed)")
+    parser.add_argument("--register", metavar="WEEK_JSON_PATH", help="Validate an authored week_XX.json file, update data/weeks/manifest.json and sw.js, and validate all packs (no API key needed)")
+    parser.add_argument("--week", help="Optional target week ID, e.g. week_02")
+    args = parser.parse_args()
+
+    if args.validate:
+        target = Path(args.validate)
+        pack = json.loads(target.read_text(encoding="utf-8"))
+        validate_week_pack(pack, str(target))
+        print(f"VALIDATED OK: {target} ({len(pack['missions'])} missions)")
+        return
+
+    if args.validate_all:
+        validate_all_packs()
+        return
+
+    if args.print_brief:
+        next_week_id, next_num = determine_next_week(args.week)
+        syllabus_entry = resolve_syllabus_entry(next_week_id, next_num)
+        ref_week = json.loads((WEEKS_DIR / "week_01.json").read_text(encoding="utf-8"))
+        past_titles, past_cantonese = load_past_history()
+        print(f"TARGET_WEEK_ID: {next_week_id}")
+        print(f"TARGET_FILE: data/weeks/{next_week_id}.json")
+        print()
+        print(build_generation_prompt(next_week_id, next_num, syllabus_entry, ref_week, past_titles, past_cantonese))
+        return
+
+    if args.register:
+        target = Path(args.register)
+        pack = json.loads(target.read_text(encoding="utf-8"))
+        validate_week_pack(pack, str(target))
+        pack_id = str(pack["id"]).strip()
+        if not re.match(r"^week_\d{2}$", pack_id):
+            raise ValueError(f"Invalid pack id '{pack_id}', expected week_01..week_99")
+        if target.stem != pack_id:
+            raise ValueError(f"Filename stem '{target.stem}' does not match pack id '{pack_id}'")
+        dest_path = WEEKS_DIR / f"{pack_id}.json"
+        dest_path.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        update_manifest_and_sw(pack)
+        validate_all_packs()
+        print(f"REGISTERED & VALIDATED OK: data/weeks/{pack_id}.json (currentWeek={pack_id})")
+        return
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Missing GEMINI_API_KEY environment variable")
+
+    next_week_id, next_num = determine_next_week(args.week)
+    out_path = WEEKS_DIR / f"{next_week_id}.json"
+    syllabus_entry = resolve_syllabus_entry(next_week_id, next_num)
 
     ref_week = json.loads((WEEKS_DIR / "week_01.json").read_text(encoding="utf-8"))
     past_titles, past_cantonese = load_past_history()

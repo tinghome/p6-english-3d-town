@@ -1,68 +1,38 @@
-name: Weekly S1 Interview Pack Generator
+name: Validate S1 Interview Packs & PWA
 
 on:
-  schedule:
-    # Every Sunday 07:00 HKT (UTC+8) = Saturday 23:00 UTC
-    - cron: '0 23 * * 6'
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      target_week:
-        description: 'Optional target week ID (e.g. week_02). Leave blank to auto-advance to next week.'
-        required: false
-        default: ''
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: weekly-interview-pack
-  cancel-in-progress: false
+  group: validate-interview-packs-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  generate-weekly-pack:
+  validate-packs-and-pwa:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GH_PAT || github.token }}
-          fetch-depth: 0
 
-      - name: Set up Python & Node
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Set up Node.js for SW syntax check
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Generate next Weekly Interview Pack via Gemini API
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
-        run: |
-          if [ -n "${{ inputs.target_week }}" ]; then
-            python tools/generate_weekly_pack.py --week "${{ inputs.target_week }}"
-          else
-            python tools/generate_weekly_pack.py
-          fi
-
-      - name: Validate all Weekly Packs & Service Worker
+      - name: Validate all Weekly Packs & PWA scripts
         run: |
           python tools/generate_weekly_pack.py --validate-all
           node --check sw.js
-
-      - name: Commit and push new weekly pack to main
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/weeks/ sw.js
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
-            exit 0
-          fi
-          NEXT_WEEK=$(python -c "import json; print(json.load(open('data/weeks/manifest.json'))['currentWeek'])")
-          git commit -m "chore(weeks): auto-generate ${NEXT_WEEK} S1 interview pack"
-          git push origin HEAD:main
+          node --check js/app.js

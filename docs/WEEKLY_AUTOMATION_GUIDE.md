@@ -1,48 +1,52 @@
-# 每週全自動 AI 出題 ＆ 更新運作說明（零人手介入 Workflow）
+# 每週全自動 AI 出題 ＆ 更新運作說明（Antigravity Cloud Remote Agents 方案）
 
-本系統已由舊版「Google Sheet 人手審題貼上」全面升級為 **GitHub Actions 全自動週報流水線**：每個星期日早上 **07:00（香港時間 HKT）**，系統會自動按 10 週進階課綱生成全新一週（`week_02.json` ➔ `week_03.json` ...）並直接發布至 GitHub Pages，家長與學生打開 iPad 即可遊玩新內容，**無須人手改任何程式碼或複製貼上**。
-
----
-
-## 一、全自動化每週流程圖（Zero Human Intervention）
-
-1. **排程自動觸發（`.github/workflows/weekly-interview-pack.yml`）**：
-   - 每逢星期六 UTC `23:00`（即 **星期日 07:00 HKT**）自動啟動；你亦可隨時喺 GitHub ➔ `Actions` ➔ `Weekly S1 Interview Pack Generator` ➔ `Run workflow` 即時手動試跑。
-2. **讀取進階課綱 ＆ 防重複歷史記憶（`tools/generate_weekly_pack.py`）**：
-   - 讀取 `data/weeks/manifest.json` 確認目前週次並自動計算下一週（如 `week_01` ➔ `week_02`）。
-   - 從 `tools/weekly_curriculum_plan.json` 讀取該週指定主題（涵蓋 3 篇全新領域英語朗讀題材 ＋ 3 條全新粵語小組困局 ＋ 1 個時事熱點）。
-   - 自動掃描所有過往 `data/weeks/week_*.json` 已用過嘅文章標題同小組題目，寫入「**禁止重複黑名單**」傳給 Gemini。
-3. **AI 結構化生成 ＆ 自我修復重試機制（Gemini REST API）**：
-   - 呼叫 `gemini-2.5-flash`（若暫不可用則自動後備至 `gemini-2.0-flash`），強制輸出嚴格 JSON 格式。
-   - **自動品質閘門（`validate_week_pack()`）**：生成後即時檢查：
-     1. 必須剛好 **7 個任務**（Part i 英文個人 ×3、Part ii 粵語小組 ×3、禮儀與時事 ×1）。
-     2. 3 篇英文朗讀 `passagePlain` 字數必須嚴格介乎 **130–180 字**，`passageChunked` 必須包含 `//` 斷句標記且文字 100% 吻合，並附 5 個針對 `-ed / -s / th / 重音` 的難字拆解。
-     3. 每條英文追問必須附帶 3 步啟導提示（立場 ➔ 真實實例 ➔ 方案得著）。
-     4. 每場粵語小組必須嚴格包含 4 個指定教練回合：`SPECIFIC_AFFIRMATION`（具體肯定）、`CALM_INTERRUPTION`（附微笑零嘆氣提示）、`INVITE_QUIET_PEER`（主動邀請安靜組員並附 `+1🌟` 獎勵）及 `SUMMARY_CONSENSUS`。
-     5. **零私隱與嚴格分流掃描**：攔截任何真實姓名、學校名、日期、電郵或筆試文法填空／改錯字眼。
-   - 若首次生成字數超出 130–180 或漏欄，腳本會將錯誤訊息直接交回 AI **自動修正重跑（最多 3 次）**，驗證全過先至落盤。
-4. **自動更新總表與 PWA 離線快取**：
-   - 寫入 `data/weeks/week_XX.json`，自動將 `manifest.json` 嘅 `currentWeek` 切換至最新一週，並把新 JSON 路徑加入 `sw.js` `CORE_ASSETS` 兼刷新 `CACHE_NAME`（確保 iPad Safari PWA 下次開啟自動拉取新週次且可繼續飛航離線使用）。
-5. **自動 Commit & Deploy**：
-   - GitHub Actions 自動推上 `main` 觸發 GitHub Pages 重建，學生打開 App 頂部進度條即時切換至新週 `0/7 (0%)`。
+本系統採用 **Antigravity Cloud Remote Agents（`https://antigravity.google.com`）＋ Cloud Automations（`/automation`）** 全雲端零 API Key 流水線，配合 GitHub Actions Push 自動驗證器：每個星期日早上 **07:00（香港時間 HKT）**，雲端 Agent 會自動讀取 [AGENTS.md](../AGENTS.md) 與 10 週課綱，生成全新一週（`week_02.json` ➔ `week_03.json` ...）並直接推送至 GitHub Pages，**免 Google AI Studio API Key、免長開個人電腦、免人手複製貼上**。
 
 ---
 
-## 二、一次性 GitHub 設定（只需 2 分鐘，之後永久自動跑）
+## 一、每週全雲端流程（Zero API Key / Zero Local PC）
 
-1. **加入 Gemini API Key（必需）**：
-   - 進入 GitHub Repository ➔ **Settings** ➔ **Secrets and variables** ➔ **Actions** ➔ **New repository secret**。
-   - Name 填 **`GEMINI_API_KEY`**，Value 貼上你的 Google AI Studio API Key（免費或付費層均可）。
-2. **確認 Actions 寫入權限（必需）**：
-   - 進入 Repository **Settings** ➔ **Actions** ➔ **General** ➔ 拉到底下 `Workflow permissions`。
-   - 選取 **`Read and write permissions`** 並按 Save。
-3. **停用舊版 Google Sheet 週日排程（避免報錯通知）**：
-   - 打開舊 Google Sheet ➔ **擴充功能** ➔ **Apps Script** ➔ 左側 **觸發條件 (Triggers)** ➔ 刪除原本逢星期日跑 `pushAllPoolsToGitHub` 嘅舊 Trigger。
+1. **排程自動喚醒（Antigravity Web `/automation`）**：
+   - 逢星期日 **`07:00 Asia/Hong_Kong`** 於 Google 雲端 VM 自動開啟全新對話並掛載 `tinghome/p6-english-3d-town`。
+   - 雲端環境會自動載入倉庫根目錄嘅 [AGENTS.md](../AGENTS.md) 規格書。
+2. **讀取下週課綱與防重複黑名單（免 Key）**：
+   ```bash
+   git pull --rebase origin main
+   python3 tools/generate_weekly_pack.py --print-brief
+   ```
+   - 自動由 `data/weeks/manifest.json` 推算下週編號（如 `week_02`），讀取 [weekly_curriculum_plan.json](../tools/weekly_curriculum_plan.json) 主題，並列出所有已用過嘅英文朗讀標題同粵語小組題目避免重複。
+3. **雲端模型直接創作 `data/weeks/week_XX.json`**：
+   - 嚴格遵守 7 個任務（Part i 英語朗讀 130–180 字＋` // ` 斷句＋3 步追問 ×3；Part ii 粵語 3 人圓桌 4 回合教練 ×3；Day 7 禮儀五步曲 ×1）、零私隱與零筆試文法填空規則。
+4. **自動驗收閘門、註冊總表與 PWA 快取更新（免 Key）**：
+   ```bash
+   python3 tools/generate_weekly_pack.py --register data/weeks/week_XX.json
+   node --check sw.js
+   node --check js/app.js
+   ```
+   - `--register` 會驗證字數、斷句文字一致性、4 回合 `skillKey`、零私隱掃描，通過後自動更新 `data/weeks/manifest.json`（切換 `currentWeek`）及 `sw.js`（新增 JSON 路徑與刷新 `CACHE_NAME`）。
+5. **自動推送與免費 CI 守護**：
+   - 雲端 Agent 以 `tinghome <tinghome@users.noreply.github.com>` Commit 並 Push 至 `main`。
+   - [.github/workflows/weekly-interview-pack.yml](../.github/workflows/weekly-interview-pack.yml) 於每次 Push 自動免費執行 `--validate-all`、`node --check sw.js` 及 `node --check js/app.js`，隨後觸發 GitHub Pages 自動發布。
 
 ---
 
-## 三、日後微調教學（隨時按孩子表現調整重點）
+## 二、一次性設定步驟（約 2 分鐘）
+
+1. **建立雲端 Remote Project**：
+   - 用 **Google AI Pro 個人帳號** 登入 `https://antigravity.google.com`（確認處於 **Remote Conversations** 模式）。
+   - 點擊左側 **Projects ➔ `+`（New Project）**，於 **Project Settings ➔ Resources ➔ Add Resource ➔ GitHub** 授權並掛載 `tinghome/p6-english-3d-town`。
+2. **設定 `/automation` 週日排程並跑一次 Test Run**：
+   - 喺新 Project 對話框先貼入 `/automation` 週日 `07:00 Asia/Hong_Kong` 指令（詳見 `HANDOFF.md` 或下方範本）。
+   - 當 Agent 詢問是否執行 **Test Run** 設定權限時選擇 **Yes**，一次性驗證出題＋Push 並錄入最小範圍 `agent_permissions`。
+3. **切換排程模型為 `Pro` 並啟用**：
+   - 打開 **Automations** 分頁，喺 **Paused** 找到新建排程，按 **Edit** 將 **Model** 由預設 `Flash` 轉為 **`Pro`**（AI Pro 高階推理模型），核對權限後開啟 **Turn On**。
+4. **停用舊版 Google Sheet 週日 Trigger（如曾啟用）**：
+   - 打開舊 Google Sheet ➔ `擴充功能` ➔ `Apps Script` ➔ 左側 `觸發條件`，刪除舊 `pushAllPoolsToGitHub` 排程，避免重複推送或報錯通知。
+
+---
+
+## 三、日後微調教學
 
 - **調整未來某週題目方向**：直接修改 [weekly_curriculum_plan.json](../tools/weekly_curriculum_plan.json) 對應週次嘅 `englishThemes` / `cantoneseTopics` / `currentAffairsTopic` 即可。
-- **加長或縮短朗讀篇幅**：於 [generate_weekly_pack.py](../tools/generate_weekly_pack.py) 修改 `130 <= wc <= 180` 區間與 Prompt 描述。
-- **即時手動測試產生下一週**：喺 GitHub `Actions` 頁面按 **`Run workflow`**，30 秒內即可預先生成並驗收下週訓練包。
+- **加長或縮短朗讀篇幅**：同步調整 [generate_weekly_pack.py](../tools/generate_weekly_pack.py) 的 `130 <= wc <= 180` 檢查與 [AGENTS.md](../AGENTS.md) 規格。
+- **即時手動預先出下週**：喺 **Automations** 分頁按 **`Run Now`**，或喺雲端 Project 對話直接叫 Agent 依 `AGENTS.md` 執行即可。
