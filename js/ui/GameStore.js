@@ -633,13 +633,13 @@ export class GameStore {
       .map((m) => `  ✅ ${m.dayLabel || `Day ${m.num}`}：${m.missionTitle}`);
     const pendingTitles = weekPack.missions
       .filter((m) => !doneSet.has(m.id))
-      .map((m) => `  ⬜ ${m.dayLabel || `Day ${m.num}`}：${m.missionTitle}`);
+      .map((m) => `  ○ ${m.dayLabel || `Day ${m.num}`}：${m.missionTitle}`);
 
     const lines = [
       `🎙️ 升中面試每週實戰摘要 (${today} HKT)`,
       `週次主題：${weekPack.title}`,
       `完成進度：${stats.completedCount}/${stats.totalCount} 任務 (${stats.percent}%)｜累計開聲演練約 ${mins} 分鐘`,
-      `分項表現：🇬🇧 英文個人 ${stats.engDone}/${stats.engTotal} ｜ 🇭🇰 粵語小組 ${stats.cantoneseDone}/${stats.cantoneseTotal} ｜ 🎀 禮儀 ${stats.etiquetteDone}/${stats.etiquetteTotal}`,
+      `分項表現：🎙️ 英文個人 ${stats.engDone}/${stats.engTotal} ｜ 💬 粵語小組 ${stats.cantoneseDone}/${stats.cantoneseTotal} ｜ 🎀 禮儀 ${stats.etiquetteDone}/${stats.etiquetteTotal}`,
       stats.isHundredPercent ? `🏆 本週 100% 達標證書已解鎖 (${stats.certificateUnlockedAt})！` : '',
       '',
       completedTitles.length > 0 ? '已完成項目：\n' + completedTitles.join('\n') : '已完成項目：暫無',

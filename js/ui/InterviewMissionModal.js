@@ -80,8 +80,8 @@ export class InterviewMissionModal {
   }
 
   #typeLabel(missionType) {
-    if (missionType === 'ENGLISH_INDIVIDUAL') return '🇬🇧 Part i｜英語個人面見';
-    if (missionType === 'CANTONESE_GROUP') return '🇭🇰 Part ii｜粵語小組討論';
+    if (missionType === 'ENGLISH_INDIVIDUAL') return '🎙️ Part i｜英語個人面見';
+    if (missionType === 'CANTONESE_GROUP') return '💬 Part ii｜粵語小組討論';
     return '🎀 禮儀與時事檢視';
   }
 
@@ -414,7 +414,7 @@ export class InterviewMissionModal {
         maxSeconds: 105,
         recordLabel: '🎙️ 開始朗讀演練',
         modelText: ra.passagePlain,
-        modelBtnLabel: '🇬🇧 聽考官標準範讀',
+        modelBtnLabel: '🔊 聽考官標準範讀',
         onTranscriptUpdate: (ev) => {
           (ev.matchedTricky || []).forEach((w) => {
             chipEls.get(w)?.classList.add('is-matched');
@@ -533,7 +533,7 @@ export class InterviewMissionModal {
       maxSeconds: 60,
       recordLabel: '🎙️ 開始 60 秒試答',
       modelText: q.sampleResponse || '',
-      modelBtnLabel: '🇬🇧 聽自然示範發音'
+      modelBtnLabel: '🔊 聽自然示範發音'
     });
 
     const footer = document.createElement('div');
@@ -725,7 +725,7 @@ export class InterviewMissionModal {
         maxSeconds: 30,
         recordLabel: '🎙️ 粵語開聲練講一次 (25s)',
         modelText: round.sampleSpokenReply || '',
-        modelBtnLabel: '🇭🇰 聽粵語滿分示範'
+        modelBtnLabel: '🔊 聽粵語滿分示範'
       });
 
       const footer = document.createElement('div');
@@ -769,7 +769,7 @@ export class InterviewMissionModal {
       pill.type = 'button';
       const done = this.completedCheckpoints.has(idx);
       pill.className = `tab-btn ${idx === this.etiquetteIdx ? 'is-active' : ''}`;
-      pill.textContent = `${done ? '✅' : '⬜'} Step ${item.stepNum}`;
+      pill.textContent = `${done ? '✅' : '○'} Step ${item.stepNum}`;
       pill.addEventListener('click', () => {
         this.speechCoach.cleanup();
         this.etiquetteIdx = idx;
@@ -827,7 +827,7 @@ export class InterviewMissionModal {
       maxSeconds: 45,
       recordLabel: '🎙️ 開始演練這一步 (45s)',
       modelText: spokenSample,
-      modelBtnLabel: isEn ? '🇬🇧 聽英語示範句' : '🔊 聽示範'
+      modelBtnLabel: isEn ? '🔊 聽英語示範句' : '🔊 聽示範'
     });
 
     const footer = document.createElement('div');
@@ -897,13 +897,13 @@ export class InterviewMissionModal {
       btn.dataset.reflectIdx = String(idx);
       const checked = this.reflectionChecked.has(idx);
       btn.className = `reflection-check-btn ${checked ? 'is-checked' : ''}`;
-      btn.textContent = `${checked ? '✅' : '⬜'} ${txt}`;
+      btn.textContent = `${checked ? '✅' : '○'} ${txt}`;
       btn.addEventListener('click', () => {
         if (this.reflectionChecked.has(idx)) this.reflectionChecked.delete(idx);
         else this.reflectionChecked.add(idx);
         const nowChecked = this.reflectionChecked.has(idx);
         btn.classList.toggle('is-checked', nowChecked);
-        btn.textContent = `${nowChecked ? '✅' : '⬜'} ${txt}`;
+        btn.textContent = `${nowChecked ? '✅' : '○'} ${txt}`;
         this.audio.playPop();
         syncCompleteBtn();
       });

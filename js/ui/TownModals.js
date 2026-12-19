@@ -464,8 +464,8 @@ export class TownModals {
     const doneSet = new Set(this.store.getWeekProgress(this.activePack.id).completedMissionIds || []);
 
     [
-      { type: 'ENGLISH_INDIVIDUAL', label: '🇬🇧 Part i 英文個人面見' },
-      { type: 'CANTONESE_GROUP', label: '🇭🇰 Part ii 粵語小組討論' },
+      { type: 'ENGLISH_INDIVIDUAL', label: '🎙️ Part i 英文個人面見' },
+      { type: 'CANTONESE_GROUP', label: '💬 Part ii 粵語小組討論' },
       { type: 'ETIQUETTE_CHECK', label: '🎀 禮儀與時事總部' }
     ].forEach((f) => {
       const btn = document.createElement('button');
@@ -505,7 +505,7 @@ export class TownModals {
     const isDeer = villagerSlot === 'deer';
     document.getElementById('chat-npc-icon').textContent = isDeer ? '🦌' : '🐿️';
     document.getElementById('chat-npc-name').textContent = isDeer ? '小鹿斑比 (Fauna)' : '松鼠潤潤 (Marshal)';
-    document.getElementById('chat-npc-role').textContent = isDeer ? '🇬🇧 英語面見熱身夥伴' : '🇭🇰 粵語小組熱身夥伴';
+    document.getElementById('chat-npc-role').textContent = isDeer ? '🎙️ 英語面見熱身夥伴' : '💬 粵語小組熱身夥伴';
 
     const speechText = WeekPackLoader.interpolateProfile(dlg.speech, profile);
     const speechEl = document.getElementById('chat-npc-speech');
@@ -774,10 +774,10 @@ export class TownModals {
 
     const inNames = ['', 'Lv.1 寬敞原木大屋', 'Lv.2 音樂海洋大廳', 'Lv.3 雙層閣樓別墅', 'Lv.4 翡翠噴泉大宅', 'Lv.5 皇家五星莊園 MAX'];
     document.getElementById('indoor-lv-pill').textContent = inNames[town.indoorLv] || inNames[1];
-    document.getElementById('indoor-tier-2').textContent = `${town.indoorLv >= 2 ? '✅' : '⬜'} Lv.2：16×13 音樂海洋大廳（+三角鋼琴 +熱帶魚缸）— 💰300`;
-    document.getElementById('indoor-tier-3').textContent = `${town.indoorLv >= 3 ? '✅' : '⬜'} Lv.3：19×15 雙層閣樓別墅（+二樓觀景閣樓 +醫療台）— 💰600`;
-    document.getElementById('indoor-tier-4').textContent = `${town.indoorLv >= 4 ? '✅' : '⬜'} Lv.4：22×17 翡翠噴泉大宅（+雙層白玉噴泉）— 💰900`;
-    document.getElementById('indoor-tier-5').textContent = `${town.indoorLv >= 5 ? '✅' : '⬜'} Lv.5：25×19 皇家五星莊園（+歐式紅磚壁爐）— 💰1,200`;
+    document.getElementById('indoor-tier-2').textContent = `${town.indoorLv >= 2 ? '✅' : '○'} Lv.2：16×13 音樂海洋大廳（+三角鋼琴 +熱帶魚缸）— 💰300`;
+    document.getElementById('indoor-tier-3').textContent = `${town.indoorLv >= 3 ? '✅' : '○'} Lv.3：19×15 雙層閣樓別墅（+二樓觀景閣樓 +醫療台）— 💰600`;
+    document.getElementById('indoor-tier-4').textContent = `${town.indoorLv >= 4 ? '✅' : '○'} Lv.4：22×17 翡翠噴泉大宅（+雙層白玉噴泉）— 💰900`;
+    document.getElementById('indoor-tier-5').textContent = `${town.indoorLv >= 5 ? '✅' : '○'} Lv.5：25×19 皇家五星莊園（+歐式紅磚壁爐）— 💰1,200`;
 
     const costs = [0, 300, 600, 900, 1200];
     const btnIn = document.getElementById('btn-upgrade-indoor');
@@ -791,10 +791,10 @@ export class TownModals {
 
     const outNames = ['', 'Lv.1 初級花圃 (6塊)', 'Lv.2 百草莊園 (9塊)', 'Lv.3 櫻花風車園 (12塊)', 'Lv.4 竹林溫泉園 (15塊)', 'Lv.5 皇家生態園 (18塊 MAX)'];
     document.getElementById('outdoor-lv-pill').textContent = outNames[town.outdoorLv] || outNames[1];
-    document.getElementById('outdoor-tier-2').textContent = `${town.outdoorLv >= 2 ? '✅' : '⬜'} Lv.2：9 塊花圃 + 露營篝火原木椅 — 💰300`;
-    document.getElementById('outdoor-tier-3').textContent = `${town.outdoorLv >= 3 ? '✅' : '⬜'} Lv.3：12 塊花圃 + 櫻花樹 + 大風車 — 💰600`;
-    document.getElementById('outdoor-tier-4').textContent = `${town.outdoorLv >= 4 ? '✅' : '⬜'} Lv.4：15 塊花圃 + 露天溫泉 + 鳥居 — 💰900`;
-    document.getElementById('outdoor-tier-5').textContent = `${town.outdoorLv >= 5 ? '✅' : '⬜'} Lv.5：18 塊花圃 + 歐式涼亭 — 💰1,200`;
+    document.getElementById('outdoor-tier-2').textContent = `${town.outdoorLv >= 2 ? '✅' : '○'} Lv.2：9 塊花圃 + 露營篝火原木椅 — 💰300`;
+    document.getElementById('outdoor-tier-3').textContent = `${town.outdoorLv >= 3 ? '✅' : '○'} Lv.3：12 塊花圃 + 櫻花樹 + 大風車 — 💰600`;
+    document.getElementById('outdoor-tier-4').textContent = `${town.outdoorLv >= 4 ? '✅' : '○'} Lv.4：15 塊花圃 + 露天溫泉 + 鳥居 — 💰900`;
+    document.getElementById('outdoor-tier-5').textContent = `${town.outdoorLv >= 5 ? '✅' : '○'} Lv.5：18 塊花圃 + 歐式涼亭 — 💰1,200`;
 
     const btnOut = document.getElementById('btn-upgrade-outdoor');
     if (town.outdoorLv < 5) {
@@ -1086,7 +1086,7 @@ export class TownModals {
       const sub = document.createElement('div');
       sub.style.fontSize = '13px';
       sub.style.fontWeight = '700';
-      sub.textContent = `${m.signSubtitle} (${isComplete ? '1/1 ✅' : '0/1 ⬜'})`;
+      sub.textContent = `${m.signSubtitle} (${isComplete ? '1/1 ✅' : '0/1 ○'})`;
 
       const btn = document.createElement('button');
       btn.type = 'button';

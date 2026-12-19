@@ -72,6 +72,8 @@ button:focus-visible, input:focus-visible {
   pointer-events: none;
   z-index: 10;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0px, transparent 52px, rgba(0, 0, 0, 0.3) 68px, #000000 88px);
+  mask-image: linear-gradient(to bottom, transparent 0px, transparent 52px, rgba(0, 0, 0, 0.3) 68px, #000000 88px);
 }
 
 .world-label {
@@ -80,16 +82,16 @@ button:focus-visible, input:focus-visible {
   top: 0;
   pointer-events: auto;
   will-change: transform;
-  background: var(--ac-cream-glass);
-  border: 2px solid var(--ac-border);
-  border-radius: var(--radius-box);
-  padding: 6px 12px;
-  min-height: 44px;
+  background: rgba(255, 251, 240, 0.92);
+  border: 1.5px solid var(--ac-border-strong);
+  border-radius: var(--radius-pill);
+  padding: 5px 11px;
+  min-height: 36px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   text-align: left;
-  box-shadow: 0 6px 16px rgba(40, 30, 20, 0.16);
+  box-shadow: 0 4px 12px rgba(40, 30, 20, 0.14);
   transition: background-color 0.15s ease;
 }
 
@@ -97,19 +99,24 @@ button:focus-visible, input:focus-visible {
   background: #ffffff;
 }
 
+.world-label--done {
+  background: rgba(227, 249, 236, 0.95);
+  border-color: #267d53;
+}
+
 .world-label--home {
-  background: rgba(232, 248, 238, 0.96);
+  background: rgba(232, 248, 238, 0.94);
   border-color: #267d53;
 }
 
 .world-label--villager {
   border-radius: var(--radius-pill);
   border-color: var(--ac-amber-top);
-  background: rgba(255, 248, 231, 0.96);
+  background: rgba(255, 248, 231, 0.94);
 }
 
 .world-label__icon {
-  font-size: 18px;
+  font-size: 15px;
   line-height: 1;
 }
 
@@ -118,7 +125,7 @@ button:focus-visible, input:focus-visible {
   font-weight: 800;
   color: var(--ac-text);
   white-space: nowrap;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .world-label__sub {
@@ -127,6 +134,10 @@ button:focus-visible, input:focus-visible {
   color: var(--ac-muted);
   white-space: nowrap;
   line-height: 1.2;
+}
+
+.world-label__sub:empty {
+  display: none;
 }
 
 .player-action-bubble {
@@ -305,13 +316,15 @@ button:focus-visible, input:focus-visible {
 .stage-drawer {
   align-self: flex-end;
   margin-top: 6px;
-  max-width: min(96vw, 800px);
-  border-radius: 20px;
-  padding: 10px 12px;
+  width: min(96vw, 820px);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  border-radius: 22px;
+  padding: 12px 14px;
   pointer-events: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   animation: popIn 0.16s ease forwards;
 }
 
@@ -321,6 +334,61 @@ button:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.week-pills-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 2px;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  min-width: 180px;
+}
+
+.week-pill {
+  min-height: 40px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1.5px solid var(--ac-border);
+  background: #fffdf7;
+  color: var(--ac-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.week-pill.is-active {
+  background: var(--ac-purple-soft);
+  border-color: #9b5de5;
+  color: #5a189a;
+  box-shadow: 0 2px 0 rgba(155, 93, 229, 0.22);
+}
+
+.week-pill.is-complete {
+  border-color: #52b788;
+}
+
+.drawer-progress-card {
+  background: rgba(255, 253, 247, 0.9);
+  border: 1.5px solid #e6dac0;
+  border-radius: 16px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.new-week-dot {
+  font-size: 12px;
+  line-height: 1;
 }
 
 .hud-group {

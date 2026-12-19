@@ -92,8 +92,8 @@ export class ParentSummaryModal {
     kpiGrid.className = 'kpi-grid';
     [
       { val: `${stats.percent}%`, label: `${this.weekPack.shortLabel} 總進度` },
-      { val: `🇬🇧 ${stats.engDone}/${stats.engTotal}`, label: '英文個人朗讀＆追問' },
-      { val: `🇭🇰 ${stats.cantoneseDone}/${stats.cantoneseTotal}`, label: '粵語小組協作討論' },
+      { val: `🎙️ ${stats.engDone}/${stats.engTotal}`, label: '英文個人朗讀＆追問' },
+      { val: `💬 ${stats.cantoneseDone}/${stats.cantoneseTotal}`, label: '粵語小組協作討論' },
       { val: `🎀 ${stats.etiquetteDone}/${stats.etiquetteTotal}`, label: '進退場禮儀與時事' }
     ].forEach((k) => {
       const box = document.createElement('div');
@@ -136,7 +136,7 @@ export class ParentSummaryModal {
       const left = document.createElement('span');
       left.style.fontSize = '13px';
       left.style.fontWeight = done ? '800' : '600';
-      left.textContent = `${done ? '✅' : '⬜'} ${m.missionTitle}`;
+      left.textContent = `${done ? '✅' : '○'} ${m.missionTitle}`;
 
       const goBtn = document.createElement('button');
       goBtn.type = 'button';

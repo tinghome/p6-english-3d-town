@@ -1,13 +1,14 @@
 import { VILLAGER_SLOTS } from '../engine/AvatarAndNPCs.js';
 
 export class HudController {
-  constructor({ store, engine, audio, onOpenStage, onOpenVillager, onContextAction }) {
+  constructor({ store, engine, audio, onOpenStage, onOpenVillager, onContextAction, onSelectWeek }) {
     this.store = store;
     this.engine = engine;
     this.audio = audio;
     this.onOpenStage = onOpenStage;
     this.onOpenVillager = onOpenVillager;
     this.onContextAction = onContextAction;
+    this.onSelectWeek = onSelectWeek;
 
     this.activePack = null;
     this.manifest = null;
@@ -51,7 +52,7 @@ export class HudController {
       items.push({ buildingSlot: slot, el: btn });
     });
 
-    // Personal Home label
+    // Personal Home label (single-line compact pill)
     const homeBtn = document.createElement('button');
     homeBtn.type = 'button';
     homeBtn.className = 'world-label world-label--home';
@@ -59,15 +60,10 @@ export class HudController {
     const hIcon = document.createElement('span');
     hIcon.className = 'world-label__icon';
     hIcon.textContent = '🏡';
-    const hWrap = document.createElement('div');
-    const hTitle = document.createElement('div');
+    const hTitle = document.createElement('span');
     hTitle.className = 'world-label__title';
-    hTitle.textContent = '自己屋企 (正門出入)';
-    const hSub = document.createElement('div');
-    hSub.className = 'world-label__sub';
-    hSub.textContent = '由正門入屋睇家具 / 東側種花';
-    hWrap.append(hTitle, hSub);
-    homeBtn.append(hIcon, hWrap);
+    hTitle.textContent = '自己屋企';
+    homeBtn.append(hIcon, hTitle);
     homeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       this.engine.navigateToHome();
@@ -86,7 +82,7 @@ export class HudController {
       vIcon.textContent = v.icon;
       const vTitle = document.createElement('span');
       vTitle.className = 'world-label__title';
-      vTitle.textContent = `${v.name}｜💬 點擊傾偈`;
+      vTitle.textContent = `${v.name.split(' ')[0]}・傾偈`;
       vBtn.append(vIcon, vTitle);
       vBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -96,7 +92,7 @@ export class HudController {
       items.push({ villagerSlot: v.slot, el: vBtn });
     });
 
-    // Plaza Pet Gacha Capsule Machine label
+    // Plaza Pet Gacha Capsule Machine label (single-line compact pill)
     const gachaBtn = document.createElement('button');
     gachaBtn.type = 'button';
     gachaBtn.className = 'world-label world-label--villager';
@@ -104,15 +100,10 @@ export class HudController {
     const gIcon = document.createElement('span');
     gIcon.className = 'world-label__icon';
     gIcon.textContent = '🎰';
-    const gWrap = document.createElement('div');
-    const gTitle = document.createElement('div');
+    const gTitle = document.createElement('span');
     gTitle.className = 'world-label__title';
-    gTitle.textContent = '寵物扭蛋機';
-    const gSub = document.createElement('div');
-    gSub.className = 'world-label__sub';
-    gSub.textContent = '3 🌟 星幣抽跟班';
-    gWrap.append(gTitle, gSub);
-    gachaBtn.append(gIcon, gWrap);
+    gTitle.textContent = '寵物扭蛋 (3🌟)';
+    gachaBtn.append(gIcon, gTitle);
     gachaBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       this.closeDrawers();
@@ -314,17 +305,27 @@ export class HudController {
 
       const stats = this.store.getWeekStats(this.activePack);
       const prog = this.store.getWeekProgress(this.activePack.id);
+      const activeWeekNum = this.activePack.weekNumber || 1;
+
+      const shortWeekEl = document.getElementById('hud-week-short');
+      if (shortWeekEl) shortWeekEl.textContent = `W${activeWeekNum}`;
 
       const mastEl = document.getElementById('total-mastered-pill');
       if (mastEl) mastEl.textContent = `${stats.completedCount}/${stats.totalCount}`;
 
-      const weekBtn = document.getElementById('btn-week-selector');
-      if (weekBtn) weekBtn.textContent = `${this.activePack.shortLabel} ▾`;
+      const newWeekDot = document.getElementById('hud-new-week-dot');
+      if (newWeekDot) {
+        const hasNewUnstarted = (this.manifest?.weeks || []).some((w) => {
+          const wNum = w.weekNumber || 0;
+          const wDone = (this.store.getWeekProgress(w.id).completedMissionIds || []).length;
+          return wNum > activeWeekNum && wDone === 0;
+        });
+        newWeekDot.classList.toggle('hidden', !hasNewUnstarted);
+      }
 
       const progTxt = document.getElementById('weekly-progress-text');
       if (progTxt) {
-        const cleanWeek = `Week ${this.activePack.weekNumber || 1}`;
-        progTxt.textContent = `${cleanWeek} 進度：${stats.completedCount} / ${stats.totalCount} 任務 (${stats.percent}%)`;
+        progTxt.textContent = `Week ${activeWeekNum} 進度：${stats.completedCount} / ${stats.totalCount} 任務 (${stats.percent}%)`;
       }
 
       const progFill = document.getElementById('weekly-progress-fill');
@@ -335,13 +336,13 @@ export class HudController {
 
       const engBadge = document.getElementById('badge-part-eng');
       if (engBadge) {
-        engBadge.textContent = `🇬🇧 英文個人 ${stats.engDone}/${stats.engTotal}`;
+        engBadge.textContent = `🎙️ 英文個人 ${stats.engDone}/${stats.engTotal}`;
         engBadge.classList.toggle('is-complete', stats.engTotal > 0 && stats.engDone === stats.engTotal);
       }
 
       const canBadge = document.getElementById('badge-part-can');
       if (canBadge) {
-        canBadge.textContent = `🇭🇰 粵語小組 ${stats.cantoneseDone}/${stats.cantoneseTotal}`;
+        canBadge.textContent = `💬 粵語小組 ${stats.cantoneseDone}/${stats.cantoneseTotal}`;
         canBadge.classList.toggle('is-complete', stats.cantoneseTotal > 0 && stats.cantoneseDone === stats.cantoneseTotal);
       }
 
@@ -351,11 +352,40 @@ export class HudController {
         etiBadge.classList.toggle('is-complete', stats.etiquetteTotal > 0 && stats.etiquetteDone === stats.etiquetteTotal);
       }
 
+      this.#renderWeekPills(stats);
       this.#renderStagePills(prog);
       this.#updateWorldLabelsContent(prog);
     }
 
     this.updateProximityUI(this.engine.nearInteractiveTarget);
+  }
+
+  #renderWeekPills(activeStats) {
+    const bar = document.getElementById('week-pills-bar');
+    if (!bar || !this.activePack) return;
+    bar.innerHTML = '';
+
+    const activeWeekNum = this.activePack.weekNumber || 1;
+    const weeks = this.manifest?.weeks || [];
+    weeks.forEach((w) => {
+      const wNum = w.weekNumber || 1;
+      const wDone = (this.store.getWeekProgress(w.id).completedMissionIds || []).length;
+      const wTotal = w.id === this.activePack.id ? (activeStats?.totalCount || 7) : 7;
+      const isCurrent = w.id === this.activePack.id;
+      const isDone = wDone >= wTotal;
+      const isNew = wNum > activeWeekNum && wDone === 0;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.className = `week-pill ${isCurrent ? 'is-active' : ''} ${isDone ? 'is-complete' : ''}`;
+      btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      btn.textContent = `${isDone ? '✅' : '🗓️'} Week ${wNum} (${wDone}/${wTotal})${isNew ? ' ✨' : ''}`;
+      btn.addEventListener('click', () => {
+        if (!isCurrent) this.onSelectWeek?.(w.id);
+      });
+      bar.appendChild(btn);
+    });
   }
 
   #renderStagePills(prog) {
@@ -371,7 +401,7 @@ export class HudController {
       const pill = document.createElement('button');
       pill.type = 'button';
       pill.className = `stage-pill ${isDone ? 'stage-pill--done' : ''}`;
-      pill.textContent = `${m.dayLabel || `Day ${m.num}`}・${m.shortTab} ${isDone ? '✅' : '⬜'}`;
+      pill.textContent = `${m.dayLabel || `Day ${m.num}`}・${m.shortTab} ${isDone ? '✅' : '○'}`;
       pill.addEventListener('click', () => {
         this.closeDrawers();
         this.engine.navigateToSlot(m.buildingSlot);
@@ -397,9 +427,10 @@ export class HudController {
       }
       refs.btn.classList.remove('hidden');
       const isDone = doneSet.has(m.id);
-      refs.iconEl.textContent = m.icon || '🎙️';
-      refs.titleEl.textContent = `${m.dayLabel || `Day ${m.num}`}｜${m.shopName.replace(/^[0-9🏛️.\s]+/, '')}`;
-      refs.subEl.textContent = `${m.signSubtitle} ${isDone ? '✅ 已完成' : '⬜ 點擊特訓'}`;
+      refs.btn.classList.toggle('world-label--done', isDone);
+      refs.iconEl.textContent = isDone ? '✅' : (m.icon || '🎙️');
+      refs.titleEl.textContent = `${m.dayLabel || `Day ${m.num}`}・${m.shopName.replace(/^[0-9🏛️.\s]+/, '')}`;
+      if (refs.subEl) refs.subEl.textContent = '';
     });
   }
 

@@ -63,7 +63,8 @@ async function bootstrap() {
     audio,
     onOpenStage: (buildingSlot) => openMissionBySlot(buildingSlot),
     onOpenVillager: (villagerSlot) => townModals?.openVillagerChat(villagerSlot),
-    onContextAction: () => handleContextAction()
+    onContextAction: () => handleContextAction(),
+    onSelectWeek: (weekId) => selectWeekById(weekId, { closeDrawer: false })
   });
 
   const syncEnginePause = () => {
@@ -307,6 +308,19 @@ async function bootstrap() {
   }
 
   // Week Switching & Parent Summary Bindings
+  async function selectWeekById(weekId, { closeDrawer = false } = {}) {
+    if (!weekId || (activeWeek && activeWeek.id === weekId)) return;
+    try {
+      const nextWeek = await weekLoader.loadWeek(weekId);
+      applyActiveWeek(nextWeek);
+      if (closeDrawer) hud.closeDrawers();
+      audio.playSuccess();
+      hud.showToast('🗓️', `已切換至【${nextWeek.title}】！城鎮任務已更新！`);
+    } catch (err) {
+      hud.showToast('⚠️', err.message || '切換週次失敗');
+    }
+  }
+
   async function switchActiveWeek() {
     const weeks = manifest.weeks || [];
     if (weeks.length < 2) {
@@ -315,15 +329,8 @@ async function bootstrap() {
     }
     const idx = weeks.findIndex((w) => w.id === activeWeek.id);
     const nextMeta = weeks[(idx + 1) % weeks.length];
-    try {
-      const nextWeek = await weekLoader.loadWeek(nextMeta.id);
-      applyActiveWeek(nextWeek);
-      hud.closeDrawers();
-      audio.playSuccess();
-      hud.showToast('🗓️', `已切換至【${nextWeek.title}】！城鎮任務已更新！`);
-    } catch (err) {
-      hud.showToast('⚠️', err.message || '切換週次失敗');
-    }
+    townModals?.closeModal('toolbox-modal');
+    await selectWeekById(nextMeta.id, { closeDrawer: true });
   }
 
   document.getElementById('btn-switch-pack')?.addEventListener('click', switchActiveWeek);

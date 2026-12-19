@@ -1,4 +1,4 @@
-const CACHE_NAME = 'p6-eng-town-v2-2-20261219';
+const CACHE_NAME = 'p6-eng-town-v2.1-hud-20261219';
 
 const CORE_ASSETS = [
   './',

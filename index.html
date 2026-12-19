@@ -90,50 +90,46 @@
           <span id="guide-btn-text">Day 1</span>
         </button>
 
-        <button id="btn-toggle-stages" type="button" class="valley-pill hud-pill--stages" aria-expanded="false" aria-label="展開或收起本週 7 天面試關卡">
-          <span>🗺️</span>
+        <button id="btn-toggle-stages" type="button" class="valley-pill hud-pill--stages" aria-expanded="false" aria-label="展開或收起本週進度與 7 天面試關卡">
+          <span>🗓️</span>
+          <span id="hud-week-short">W1</span>
           <span id="total-mastered-pill" class="badge-count badge-count--green">0/7</span>
+          <span id="hud-new-week-dot" class="new-week-dot hidden" title="有新一週面試訓練包！">✨</span>
           <span id="stages-chevron">▾</span>
         </button>
       </div>
     </div>
 
-    <!-- Always-Visible Weekly Completion Dashboard HUD -->
-    <div id="weekly-hud-bar" class="valley-bar weekly-hud-bar" aria-label="本週面試訓練完成進度">
-      <div class="weekly-hud-bar__main">
-        <button id="btn-week-selector" type="button" class="valley-pill weekly-hud-bar__week-btn" title="點擊切換訓練週次">🗓️ Week 1</button>
-        <div class="weekly-progress-wrap">
-          <div class="weekly-progress-top">
-            <span id="weekly-progress-text" class="weekly-progress-text">Week 1 進度：0 / 7 任務 (0%)</span>
-            <div class="weekly-sub-badges">
-              <span id="badge-part-eng" class="sub-badge sub-badge--en">🇬🇧 英文個人 0/3</span>
-              <span id="badge-part-can" class="sub-badge sub-badge--can">🇭🇰 粵語小組 0/3</span>
-              <span id="badge-part-eti" class="sub-badge sub-badge--eti">🎀 禮儀 0/1</span>
-            </div>
-          </div>
-          <div class="weekly-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div id="weekly-progress-fill" class="weekly-progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-        <button id="btn-open-parent-summary" type="button" class="btn-3d btn-amber weekly-summary-btn">🏆 證書／家長摘要</button>
-      </div>
-    </div>
-
-    <!-- Collapsible Stage Drawer (Closed by Default) -->
-    <div id="stage-drawer" class="valley-bar stage-drawer hidden" aria-label="週次與七天任務選單">
+    <!-- Collapsible Weekly Progress & Stage Drawer (Closed by Default) -->
+    <div id="stage-drawer" class="valley-bar stage-drawer hidden" aria-label="週次進度與七天任務選單">
       <div class="stage-drawer__top">
-        <span id="active-pack-label" class="tag-pill">🗓️ Week 1</span>
+        <div id="week-pills-bar" class="week-pills-bar" role="tablist" aria-label="選擇訓練週次"></div>
         <div class="hud-group">
-          <button id="btn-switch-pack" type="button" class="valley-pill hud-pill--pack" title="點擊切換訓練週次">
-            <span>🔄</span>
-            <span>切換週次</span>
-          </button>
           <button id="btn-open-houses" type="button" class="valley-pill" aria-label="打開本週七關面試攻略">
             <span>📘</span>
-            <span>本週七關攻略</span>
+            <span>七關攻略</span>
+          </button>
+          <button id="btn-open-parent-summary" type="button" class="btn-3d btn-amber weekly-summary-btn">
+            <span>🏆</span>
+            <span>證書／摘要</span>
           </button>
         </div>
       </div>
+
+      <div class="drawer-progress-card" aria-label="本週面試訓練完成進度">
+        <div class="weekly-progress-top">
+          <span id="weekly-progress-text" class="weekly-progress-text">Week 1 進度：0 / 7 任務 (0%)</span>
+          <div class="weekly-sub-badges">
+            <span id="badge-part-eng" class="sub-badge sub-badge--en">🎙️ 英文個人 0/3</span>
+            <span id="badge-part-can" class="sub-badge sub-badge--can">💬 粵語小組 0/3</span>
+            <span id="badge-part-eti" class="sub-badge sub-badge--eti">🎀 禮儀 0/1</span>
+          </div>
+        </div>
+        <div class="weekly-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="weekly-progress-fill" class="weekly-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
       <nav id="stage-pills-bar" class="stage-pills-bar" aria-label="本週面試任務列表"></nav>
     </div>
 
