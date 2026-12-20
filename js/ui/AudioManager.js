@@ -1,12 +1,48 @@
+const ROBOT_OR_NOVELTY_RE = /eloquence|albert|bad\s*news|bahh|bells|boing|bubbles|cellos|deranged|eddy|flo|fred|good\s*news|grandma|grandpa|hysterical|jester|junior|organ|princess|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i;
+const EN_MALE_RE = /\b(daniel|arthur|oliver|gordon|lee|rishi|aaron|alex|nicky|thomas|james|ryan|george|david|mark|guy|christopher|eric|roger|steffan|liam|connor|william|male)\b/i;
+const ZH_MALE_RE = /\b(aasing|aa-sing|wanlung|danny|yunxi|yunjian|kangkang|zhiwei|male)\b/i;
+
+function scoreQualityTier(v) {
+  const hay = `${v.name || ''} ${v.voiceURI || ''}`;
+  let score = 0;
+  if (/premium|natural|neural/i.test(hay)) score += 600;
+  else if (/enhanced/i.test(hay)) score += 420;
+  else if (/siri/i.test(hay)) score += 350;
+  else if (/google uk english female|google us english/i.test(hay)) score += 300;
+  if (!/compact/i.test(v.voiceURI || '')) score += 100;
+  if (v.localService) score += 20;
+  return score;
+}
+
+function splitNaturalSentences(text) {
+  const abbrs = [];
+  const protectedText = String(text || '').replace(/\b(Mr|Mrs|Ms|Dr|Prof|St|e\.g|i\.e|P\.6|S\.1)\./gi, (m) => {
+    const token = `__ABBR_${abbrs.length}__`;
+    abbrs.push(m);
+    return token;
+  });
+  const rawChunks = protectedText
+    .split(/(?<=[.!?。！？；])\s*/u)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const restored = (rawChunks.length > 0 ? rawChunks : [protectedText.trim()])
+    .map((s) => s.replace(/__ABBR_(\d+)__/g, (_, i) => abbrs[Number(i)] || ''))
+    .filter(Boolean);
+  return restored;
+}
+
 export class AudioManager {
   constructor(store) {
     this.store = store;
     this.audioCtx = null;
     this.lastBlipTime = 0;
     this._currentUtterance = null;
+    this._activeUtterances = [];
     this._speakTimer = null;
+    this._speechSessionId = 0;
     this._preferredVoice = null;
-    this._preferredZhVoice = null;
+    this._preferredZhTeacherVoice = null;
+    this._preferredZhStudentVoice = null;
     this._unlocked = false;
 
     const unlockOnce = () => {
@@ -39,24 +75,56 @@ export class AudioManager {
     try {
       const voices = window.speechSynthesis.getVoices() || [];
       if (voices.length === 0) return;
-      const gbVoices = voices.filter((v) => /^en[-_]GB/i.test(v.lang || ''));
-      const priorityNames = ['daniel', 'serena', 'martha', 'siri', 'google uk'];
-      const preferredGb = gbVoices.find((v) =>
-        priorityNames.some((n) => (v.name || '').toLowerCase().includes(n))
-      ) || gbVoices.find((v) => v.localService) || gbVoices[0];
 
-      if (preferredGb) {
-        this._preferredVoice = preferredGb;
-      } else {
-        this._preferredVoice = voices.find((v) => /^en/i.test(v.lang || '')) || null;
+      // 1) English young female voice (exclude Eloquence/novelty/male voices)
+      const enAll = voices.filter((v) => /^en/i.test(v.lang || ''));
+      const enNonRobot = enAll.filter((v) => !ROBOT_OR_NOVELTY_RE.test(`${v.name || ''} ${v.voiceURI || ''}`));
+      const enFemale = enNonRobot.filter((v) => !EN_MALE_RE.test(`${v.name || ''} ${v.voiceURI || ''}`));
+      const enCandidates = enFemale.length > 0 ? enFemale : (enNonRobot.length > 0 ? enNonRobot : enAll);
+
+      const scoreEn = (v) => {
+        const hay = `${v.name || ''} ${v.voiceURI || ''}`;
+        let s = scoreQualityTier(v);
+        if (/\b(ava|sonia|libby|maisie|serena|stephanie|zoe|allison|emma|jenny|aria)\b/i.test(hay)) s += 95;
+        else if (/\b(samantha|karen|moira|kate|martha|tessa|female)\b/i.test(hay)) s += 75;
+        else if (/\b(hazel|susan|zira|victoria)\b/i.test(hay)) s += 35;
+        if (/^en[-_](GB|AU|IE)/i.test(v.lang || '')) s += 25;
+        return s;
+      };
+      this._preferredVoice = [...enCandidates].sort((a, b) => scoreEn(b) - scoreEn(a))[0] || null;
+
+      // 2) Cantonese (zh-HK / yue) Teacher (young female) & Student (lively child-tuned)
+      const hkVoices = voices.filter((v) => {
+        const hay = `${v.name || ''} ${v.voiceURI || ''}`;
+        const matchesHk = /^(?:yue|zh[-_]HK)/i.test(v.lang || '') || /cantonese|sin[-_ ]?ji|hiugaai|hiumaan|kelly|hong\s*kong/i.test(hay);
+        return matchesHk && !ROBOT_OR_NOVELTY_RE.test(hay);
+      });
+      const hkFemale = hkVoices.filter((v) => !ZH_MALE_RE.test(`${v.name || ''} ${v.voiceURI || ''}`));
+      let zhCandidates = hkFemale.length > 0 ? hkFemale : hkVoices;
+      if (zhCandidates.length === 0) {
+        const zhFallback = voices.filter((v) => /^zh/i.test(v.lang || '') && !ROBOT_OR_NOVELTY_RE.test(`${v.name || ''} ${v.voiceURI || ''}`));
+        const zhFallbackFemale = zhFallback.filter((v) => !ZH_MALE_RE.test(`${v.name || ''} ${v.voiceURI || ''}`));
+        zhCandidates = zhFallbackFemale.length > 0 ? zhFallbackFemale : zhFallback;
       }
 
-      const hkVoices = voices.filter((v) => /^(?:yue|zh[-_]HK)/i.test(v.lang || '') || /cantonese|sin[-_ ]?ji|hk/i.test(v.name || ''));
-      this._preferredZhVoice =
-        hkVoices.find((v) => v.localService) ||
-        hkVoices[0] ||
-        voices.find((v) => /^zh/i.test(v.lang || '')) ||
-        null;
+      const scoreZhTeacher = (v) => {
+        const hay = `${v.name || ''} ${v.voiceURI || ''}`;
+        let s = scoreQualityTier(v);
+        if (/hiumaan|sin[-_ ]?ji|kelly/i.test(hay)) s += 60;
+        return s;
+      };
+      const scoreZhStudent = (v) => {
+        const hay = `${v.name || ''} ${v.voiceURI || ''}`;
+        let s = scoreQualityTier(v);
+        if (/hiugaai/i.test(hay)) s += 80;
+        else if (/sin[-_ ]?ji|kelly/i.test(hay)) s += 50;
+        return s;
+      };
+
+      const sortedTeacher = [...zhCandidates].sort((a, b) => scoreZhTeacher(b) - scoreZhTeacher(a));
+      const sortedStudent = [...zhCandidates].sort((a, b) => scoreZhStudent(b) - scoreZhStudent(a));
+      this._preferredZhTeacherVoice = sortedTeacher[0] || null;
+      this._preferredZhStudentVoice = sortedStudent[0] || this._preferredZhTeacherVoice;
     } catch (e) {}
   }
 
@@ -143,17 +211,23 @@ export class AudioManager {
   }
 
   stopSpeech() {
+    this._speechSessionId += 1;
     if (this._speakTimer) {
       clearTimeout(this._speakTimer);
       this._speakTimer = null;
     }
     this._currentUtterance = null;
+    this._activeUtterances = [];
     if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending || window.speechSynthesis.paused) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
     }
   }
 
-  speak(text, rate = 0.95, callbacks = {}) {
+  speak(text, rate = 0.98, callbacks = {}) {
     if (!this.isSoundEnabled()) {
       if (callbacks.onMuted) callbacks.onMuted();
       return false;
@@ -164,52 +238,108 @@ export class AudioManager {
     }
 
     this.stopSpeech();
+    const sessionId = this._speechSessionId;
+
     const cleanText = String(text || '')
-      .replace(/\s*\/\/\s*/g, ', ')
+      .replace(/\s*\/\/\s*/g, ' ')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE00}-\u{FE0F}✦❖•]/gu, ' ')
       .replace(/_+/g, ' blank ')
+      .replace(/\s+/g, ' ')
       .trim();
     if (!cleanText) return false;
 
     const requestedLang = String(callbacks.lang || '').toLowerCase();
     const isCantonese = requestedLang.startsWith('zh') || requestedLang.startsWith('yue') || /[\u4e00-\u9fff]/.test(cleanText);
-    if (!this._preferredVoice && !this._preferredZhVoice) this.#refreshVoices();
+    const role = callbacks.role === 'student' ? 'student' : 'teacher';
 
-    const utter = new SpeechSynthesisUtterance(cleanText);
-    if (isCantonese) {
-      if (this._preferredZhVoice) {
-        utter.voice = this._preferredZhVoice;
-        utter.lang = this._preferredZhVoice.lang || 'zh-HK';
-      } else {
-        utter.lang = 'zh-HK';
-      }
-    } else if (this._preferredVoice) {
-      utter.voice = this._preferredVoice;
-      utter.lang = this._preferredVoice.lang || 'en-GB';
-    } else {
-      utter.lang = 'en-GB';
+    if (!this._preferredVoice || (isCantonese && !this._preferredZhTeacherVoice)) {
+      this.#refreshVoices();
     }
-    utter.rate = Math.max(0.65, Math.min(1.25, rate));
-    utter.onstart = () => {
-      if (callbacks.onStart) callbacks.onStart();
-    };
-    utter.onend = () => {
-      if (this._currentUtterance === utter) this._currentUtterance = null;
-      if (callbacks.onEnd) callbacks.onEnd();
-    };
-    utter.onerror = () => {
-      if (this._currentUtterance === utter) this._currentUtterance = null;
-      if (callbacks.onEnd) callbacks.onEnd();
-    };
 
-    // Retain strong reference to avoid iPadOS Safari premature GC mid-utterance
-    this._currentUtterance = utter;
-    this._speakTimer = setTimeout(() => {
-      this._speakTimer = null;
+    let voice = null;
+    let langTag = 'en-GB';
+    let pitch = 1.05;
+    let finalRate = 0.97;
+
+    if (isCantonese) {
+      if (role === 'student') {
+        voice = this._preferredZhStudentVoice || this._preferredZhTeacherVoice;
+        pitch = typeof callbacks.pitch === 'number' ? callbacks.pitch : 1.28;
+        finalRate = Math.max(0.94, Math.min(1.12, typeof rate === 'number' ? Math.max(rate, 1.0) : 1.03));
+      } else {
+        voice = this._preferredZhTeacherVoice;
+        pitch = typeof callbacks.pitch === 'number' ? callbacks.pitch : 1.05;
+        finalRate = Math.max(0.92, Math.min(1.08, typeof rate === 'number' ? Math.max(rate, 0.96) : 0.98));
+      }
+      langTag = voice?.lang || 'zh-HK';
+    } else {
+      voice = this._preferredVoice;
+      pitch = typeof callbacks.pitch === 'number' ? callbacks.pitch : 1.05;
+      const isSingleWord = !/\s/.test(cleanText);
+      finalRate = isSingleWord
+        ? 0.91
+        : Math.max(0.93, Math.min(1.06, typeof rate === 'number' && rate >= 0.93 ? rate : 0.97));
+      langTag = voice?.lang || 'en-GB';
+    }
+
+    const chunks = splitNaturalSentences(cleanText);
+    if (chunks.length === 0) return false;
+
+    const speakChunk = (idx) => {
+      if (this._speechSessionId !== sessionId) return;
+      if (idx >= chunks.length) {
+        this._currentUtterance = null;
+        this._activeUtterances = [];
+        if (callbacks.onEnd) callbacks.onEnd();
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(chunks[idx]);
+      if (voice) {
+        utter.voice = voice;
+        utter.lang = voice.lang || langTag;
+      } else {
+        utter.lang = langTag;
+      }
+      utter.pitch = pitch;
+      utter.rate = finalRate;
+
+      utter.onstart = () => {
+        if (this._speechSessionId === sessionId && idx === 0 && callbacks.onStart) {
+          callbacks.onStart();
+        }
+      };
+
+      const handleDone = () => {
+        if (this._speechSessionId !== sessionId) return;
+        this._activeUtterances = this._activeUtterances.filter((u) => u !== utter);
+        if (idx + 1 < chunks.length) {
+          this._speakTimer = setTimeout(() => {
+            this._speakTimer = null;
+            speakChunk(idx + 1);
+          }, 85);
+        } else {
+          this._currentUtterance = null;
+          if (callbacks.onEnd) callbacks.onEnd();
+        }
+      };
+
+      utter.onend = handleDone;
+      utter.onerror = handleDone;
+
+      // Retain strong references to avoid iPadOS Safari premature GC mid-passage
+      this._currentUtterance = utter;
+      this._activeUtterances.push(utter);
       try {
         if (window.speechSynthesis.paused) window.speechSynthesis.resume();
         window.speechSynthesis.speak(utter);
-      } catch (e) {}
-    }, 65);
+      } catch (e) {
+        handleDone();
+      }
+    };
+
+    // Invoke chunk 0 synchronously inside the user gesture for iPadOS Safari
+    speakChunk(0);
     return true;
   }
 }

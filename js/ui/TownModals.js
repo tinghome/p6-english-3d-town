@@ -7,12 +7,12 @@ import {
   PET_CATALOG,
   GACHA_COST_STARS,
   TOOL_META,
-  RESPAWN_COOLDOWN_MS,
-  DAILY_HARVEST_LIMIT,
-  formatCooldownRemaining
+  RESPAWN_COOLDOWN_MS
 } from './GameStore.js';
 import { WeekPackLoader } from './WeekPackLoader.js';
 import { getActivePlotCount } from '../engine/OutdoorBuilder.js';
+
+const LUCKY_BONUS_CHANCE = 0.05; // 1/20 special rare / bountiful reward chance
 
 const ALL_TOWN_MODAL_IDS = [
   'npc-chat-modal',
@@ -242,10 +242,23 @@ export class TownModals {
       }
       this.store.save();
       this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
-      this.renderGardenModal();
-      this.hud.refreshAll();
-      this.audio.playSuccess();
-      this.hud.showToast('💦', `消耗了 ${used} 💧 水滴灌溉花圃！（餘 ${town.waterDrops} 💧）`);
+      const isBountiful = Math.random() < LUCKY_BONUS_CHANCE;
+      if (isBountiful) {
+        town.bells += 300;
+        town.starTokens += 1;
+        town.harvestBag += 1;
+        this.store.save();
+        this.audio.playGachaFanfare('SR');
+        this.engine.triggerCelebrationJump();
+        this.hud.refreshAll();
+        this.renderGardenModal();
+        this.hud.showToast('🌟', `【花園甘露大豐收！】一次過灌溉 ${used} 💧，額外獲 +300 💰、+1 🌟 星幣 ＆ +1 鮮花禮盒！`);
+      } else {
+        this.renderGardenModal();
+        this.hud.refreshAll();
+        this.audio.playSuccess();
+        this.hud.showToast('💦', `消耗了 ${used} 💧 水滴灌溉花圃！（餘 ${town.waterDrops} 💧）`);
+      }
     });
 
     // Critters
@@ -516,7 +529,7 @@ export class TownModals {
     const speechEl = document.getElementById('chat-npc-speech');
     speechEl.textContent = speechText;
     this.audio.playBlip(460);
-    this.audio.speak(speechText.replace(/[☀️🐾🐿️✨💖🌟!]/g, ''), 0.96, { lang });
+    this.audio.speak(speechText, 0.98, { lang, role: 'teacher' });
 
     const choicesBox = document.getElementById('chat-choices-box');
     choicesBox.innerHTML = '';
@@ -549,7 +562,11 @@ export class TownModals {
           shadowBtn.type = 'button';
           shadowBtn.className = 'btn-3d btn-blue';
           shadowBtn.textContent = '🗣️ 聽示範跟讀';
-          shadowBtn.addEventListener('click', () => this.audio.speak(ch.modelSpeech, 0.92, { lang }));
+          shadowBtn.addEventListener('click', () => this.audio.speak(
+            ch.modelSpeech,
+            lang.startsWith('zh') ? 1.03 : 0.97,
+            { lang, role: lang.startsWith('zh') ? 'student' : 'teacher' }
+          ));
           actionRow.appendChild(shadowBtn);
         }
 
@@ -662,10 +679,10 @@ export class TownModals {
   checkDailyHarvestQuota(kind, actionLabel, icon) {
     const q = this.store.getDailyHarvestStatus(kind);
     if (q.remaining <= 0) {
-      this.audio.playWrong();
+      this.audio.playPop();
       this.hud.showToast(
         icon,
-        `今日${actionLabel}已達上限（${q.limit}/${q.limit} 次）！留返聽日再玩，先專心完成升中面試任務啦！`
+        `今日${actionLabel}已經滿載而歸啦！留返聽日再玩，先去商店挑戰面試任務啦！`
       );
       return false;
     }
@@ -677,18 +694,16 @@ export class TownModals {
     document.getElementById('modal-bait-count').textContent = String(town.fishBaits);
     document.getElementById('modal-fruit-count').textContent = String(town.fruitCount);
 
-    const fishQ = this.store.getDailyHarvestStatus('fish');
-    const treeQ = this.store.getDailyHarvestStatus('tree');
     const castBtn = document.getElementById('btn-modal-cast-rod');
     if (castBtn) {
       castBtn.textContent = town.currentTool === 'rod'
-        ? `🎣 拋竿釣魚 (今日 ${fishQ.used}/${fishQ.limit})`
+        ? '🎣 拋竿釣魚'
         : '🔒 需先裝備魚竿';
     }
     const shakeBtn = document.getElementById('btn-modal-shake-tree');
     if (shakeBtn) {
       shakeBtn.textContent = town.currentTool === 'axe'
-        ? `🔨 搖樹摘果 (今日 ${treeQ.used}/${treeQ.limit})`
+        ? '🔨 搖樹摘果'
         : '🔒 需先裝備斧頭';
     }
 
@@ -754,7 +769,7 @@ export class TownModals {
     if (!dep.ok) {
       this.audio.playPop();
       if (dep.reason === 'cooldown') {
-        this.hud.showToast('⏳', `河入面嘅魚暫時釣晒啦（需冷卻 8 小時，尚餘 ${formatCooldownRemaining(dep.remainingMs)} 重生）！`);
+        this.hud.showToast('🐟', '呢段河面暫時未見魚影，去其他地方行下先啦！');
       } else {
         this.hud.showToast('🎣', '請先行去中央藍河河邊，再用【🎣 魚竿】拋竿釣魚！');
       }
@@ -766,17 +781,33 @@ export class TownModals {
     this.engine.triggerToolSwing();
     this.engine.triggerJumpFish();
 
-    const uncaught = FISH_CATALOG.filter((f) => !(town.fishCaught[f.id] > 0));
-    const pool = uncaught.length > 0 && Math.random() < 0.7 ? uncaught : FISH_CATALOG;
-    const fish = pool[Math.floor(Math.random() * pool.length)];
+    const isLuckyRare = Math.random() < LUCKY_BONUS_CHANCE;
+    if (isLuckyRare) {
+      const rareFishPool = FISH_CATALOG.filter((f) => f.id === 'coelacanth' || f.id === 'sturgeon');
+      const fish = rareFishPool[Math.floor(Math.random() * rareFishPool.length)] || FISH_CATALOG[FISH_CATALOG.length - 1];
+      const totalBells = fish.bells + 600;
+      town.fishCaught[fish.id] = (town.fishCaught[fish.id] || 0) + 1;
+      town.bells += totalBells;
+      town.starTokens += 2;
+      town.petTreats = (town.petTreats || 0) + 1;
+      this.store.save();
+      this.audio.playGachaFanfare('SSR');
+      this.engine.triggerCelebrationJump();
+      this.hud.refreshAll();
+      this.hud.showToast('🌟', `【罕見魚王特別獎勵！】奇遇傳說級【${fish.name}】！獲 +${totalBells} 💰、+2 🌟 星幣 ＆ +1 🍖 零食！`);
+    } else {
+      const standardFish = FISH_CATALOG.filter((f) => f.id !== 'coelacanth');
+      const uncaught = standardFish.filter((f) => !(town.fishCaught[f.id] > 0));
+      const pool = uncaught.length > 0 && Math.random() < 0.7 ? uncaught : standardFish;
+      const fish = pool[Math.floor(Math.random() * pool.length)];
 
-    town.fishCaught[fish.id] = (town.fishCaught[fish.id] || 0) + 1;
-    town.bells += fish.bells;
-    this.store.save();
-    this.audio.playSuccess();
-    this.hud.refreshAll();
-    const qAfter = this.store.getDailyHarvestStatus('fish');
-    this.hud.showToast(fish.icon, `釣到【${fish.name}】！(+${fish.bells} 💰｜今日釣魚 ${qAfter.used}/${qAfter.limit}｜8 小時後重生)`);
+      town.fishCaught[fish.id] = (town.fishCaught[fish.id] || 0) + 1;
+      town.bells += fish.bells;
+      this.store.save();
+      this.audio.playSuccess();
+      this.hud.refreshAll();
+      this.hud.showToast(fish.icon, `釣到【${fish.name}】！(+${fish.bells} 💰)`);
+    }
     if (!document.getElementById('fishing-modal').classList.contains('hidden')) {
       this.renderFishingModal();
     }
@@ -805,7 +836,7 @@ export class TownModals {
     if (!dep.ok) {
       this.audio.playPop();
       if (dep.reason === 'cooldown') {
-        this.hud.showToast('⏳', `呢度嘅昆蟲已被捕獲（需冷卻 8 小時，尚餘 ${formatCooldownRemaining(dep.remainingMs)} 重生）！試下行去其他花叢搵蝴蝶啦！`);
+        this.hud.showToast('🦋', '附近暫時見唔到蝴蝶飛舞，行去其他花叢睇下啦！');
       } else {
         this.hud.showToast('🦋', '附近見唔到蝴蝶／昆蟲！請先行近飛舞緊嘅蝴蝶旁邊再揮動捕蟲網！');
       }
@@ -816,23 +847,39 @@ export class TownModals {
     this.store.recordHarvestInteraction('bug', 'bugs', dep.bugIndex, dep.respawnAt);
     this.engine.triggerToolSwing();
 
-    // Night mode gives a strong bonus chance for Firefly!
-    let bug;
-    if (town.lightingMode === 'night' && Math.random() < 0.45) {
-      bug = CRITTER_CATALOG.find((c) => c.id === 'firefly');
+    const isLuckyRare = Math.random() < LUCKY_BONUS_CHANCE;
+    if (isLuckyRare) {
+      const rareBugPool = CRITTER_CATALOG.filter((c) => c.id === 'goldstag' || c.id === 'atlas');
+      const bug = rareBugPool[Math.floor(Math.random() * rareBugPool.length)] || CRITTER_CATALOG[CRITTER_CATALOG.length - 1];
+      const totalBells = bug.bells + 600;
+      town.crittersCaught[bug.id] = (town.crittersCaught[bug.id] || 0) + 1;
+      town.bells += totalBells;
+      town.starTokens += 2;
+      town.petTreats = (town.petTreats || 0) + 1;
+      this.store.save();
+      this.audio.playGachaFanfare('SSR');
+      this.engine.triggerCelebrationJump();
+      this.hud.refreshAll();
+      this.hud.showToast('🌟', `【罕見品種特別獎勵！】捕獲閃光傳說級【${bug.name}】！獲 +${totalBells} 💰、+2 🌟 星幣 ＆ +1 🍖 零食！`);
     } else {
-      const uncaught = CRITTER_CATALOG.filter((c) => !(town.crittersCaught[c.id] > 0) && (town.lightingMode === 'night' || c.id !== 'firefly'));
-      const pool = uncaught.length > 0 && Math.random() < 0.7 ? uncaught : CRITTER_CATALOG.filter((c) => town.lightingMode === 'night' || c.id !== 'firefly');
-      bug = pool[Math.floor(Math.random() * pool.length)];
-    }
+      // Night mode gives a strong bonus chance for Firefly!
+      let bug;
+      const basePool = CRITTER_CATALOG.filter((c) => c.id !== 'goldstag' && c.id !== 'atlas' && (town.lightingMode === 'night' || c.id !== 'firefly'));
+      if (town.lightingMode === 'night' && Math.random() < 0.45) {
+        bug = CRITTER_CATALOG.find((c) => c.id === 'firefly');
+      } else {
+        const uncaught = basePool.filter((c) => !(town.crittersCaught[c.id] > 0));
+        const pool = uncaught.length > 0 && Math.random() < 0.7 ? uncaught : basePool;
+        bug = pool[Math.floor(Math.random() * pool.length)];
+      }
 
-    town.crittersCaught[bug.id] = (town.crittersCaught[bug.id] || 0) + 1;
-    town.bells += bug.bells;
-    this.store.save();
-    this.audio.playSuccess();
-    this.hud.refreshAll();
-    const qAfter = this.store.getDailyHarvestStatus('bug');
-    this.hud.showToast(bug.icon, `捕獲【${bug.name}】！(+${bug.bells} 💰｜今日捉蟲 ${qAfter.used}/${qAfter.limit}｜8 小時後重生)`);
+      town.crittersCaught[bug.id] = (town.crittersCaught[bug.id] || 0) + 1;
+      town.bells += bug.bells;
+      this.store.save();
+      this.audio.playSuccess();
+      this.hud.refreshAll();
+      this.hud.showToast(bug.icon, `捕獲【${bug.name}】！(+${bug.bells} 💰)`);
+    }
     if (!document.getElementById('critters-modal').classList.contains('hidden')) {
       this.renderCrittersModal();
     }
@@ -854,7 +901,7 @@ export class TownModals {
     if (!dep.ok) {
       this.audio.playPop();
       if (dep.reason === 'cooldown') {
-        this.hud.showToast('⏳', `呢棵果樹已經摘過啦（需冷卻 8 小時，尚餘 ${formatCooldownRemaining(dep.remainingMs)} 重新結果）！去搵其他有果實嘅果樹啦！`);
+        this.hud.showToast('🌳', '呢棵樹暫時未有果實，去搵其他結滿果實嘅樹啦！');
       } else {
         this.hud.showToast('🔨', '請先行近有果實嘅果樹旁邊，再用【🔨 斧頭】搖樹摘果！');
       }
@@ -862,15 +909,28 @@ export class TownModals {
     }
 
     const town = this.store.getTown();
-    town.fruitCount += 3;
-    town.harvestBag += 1;
-    town.bells += 180;
-    this.store.recordHarvestInteraction('tree', 'trees', dep.treeIndex, dep.respawnAt);
-    this.store.save();
-    this.audio.playSuccess();
-    this.hud.refreshAll();
-    const qAfter = this.store.getDailyHarvestStatus('tree');
-    this.hud.showToast(dep.fruitIcon, `摘取咗 3 顆${dep.fruitName}！(+180 💰｜今日摘果 ${qAfter.used}/${qAfter.limit}｜8 小時後重生)`);
+    const isBountiful = Math.random() < LUCKY_BONUS_CHANCE;
+    if (isBountiful) {
+      town.fruitCount += 9;
+      town.harvestBag += 3;
+      town.bells += 540;
+      town.starTokens += 2;
+      this.store.recordHarvestInteraction('tree', 'trees', dep.treeIndex, dep.respawnAt);
+      this.store.save();
+      this.audio.playGachaFanfare('SSR');
+      this.engine.triggerCelebrationJump();
+      this.hud.refreshAll();
+      this.hud.showToast('🌟', `【果樹大豐收特別獎勵！】搖出滿滿黃金${dep.fruitName}！（+9 顆鮮果、+3 禮盒、+540 💰 ＆ +2 🌟 星幣）`);
+    } else {
+      town.fruitCount += 3;
+      town.harvestBag += 1;
+      town.bells += 180;
+      this.store.recordHarvestInteraction('tree', 'trees', dep.treeIndex, dep.respawnAt);
+      this.store.save();
+      this.audio.playSuccess();
+      this.hud.refreshAll();
+      this.hud.showToast(dep.fruitIcon, `摘取咗 3 顆${dep.fruitName}！(+180 💰 & +1 鮮果禮盒)`);
+    }
     if (!document.getElementById('fishing-modal').classList.contains('hidden')) {
       this.renderFishingModal();
     }
@@ -901,26 +961,53 @@ export class TownModals {
     this.engine.triggerToolSwing();
     if (stage >= 3) {
       town.gardenStages[plotIndex] = 0;
-      town.harvestBag += 1;
-      town.bells += 120;
-      this.store.save();
-      this.audio.playSuccess();
-      this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
-      this.hud.refreshAll();
-      this.hud.showToast(meta.icon, `收成【${meta.name}】！(+120 💰 & +1 鮮花禮盒，已重置為種子待重新淋水)`);
+      const isBountiful = Math.random() < LUCKY_BONUS_CHANCE;
+      if (isBountiful) {
+        town.harvestBag += 3;
+        town.bells += 480;
+        town.starTokens += 2;
+        town.waterDrops += 1;
+        this.store.save();
+        this.audio.playGachaFanfare('SSR');
+        this.engine.triggerCelebrationJump();
+        this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
+        this.hud.refreshAll();
+        this.hud.showToast('🌟', `【花園大豐收特別獎勵！】${meta.name}盛開奇蹟雙色花！（+480 💰、+3 鮮花禮盒、+2 🌟 星幣 ＆ +1 💧 水滴）`);
+      } else {
+        town.harvestBag += 1;
+        town.bells += 120;
+        this.store.save();
+        this.audio.playSuccess();
+        this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
+        this.hud.refreshAll();
+        this.hud.showToast(meta.icon, `收成【${meta.name}】！(+120 💰 & +1 鮮花禮盒)`);
+      }
     } else {
       if (town.waterDrops <= 0) {
         this.audio.playWrong();
         this.hud.showToast('💧', '水滴用完啦！答對 1 題英文題即可獲得新水滴！');
         return;
       }
-      town.waterDrops -= 1;
-      town.gardenStages[plotIndex] = stage + 1;
-      this.store.save();
-      this.audio.playPop();
-      this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
-      this.hud.refreshAll();
-      this.hud.showToast('🚿', `已淋水灌溉【${meta.name}】(階段 ${town.gardenStages[plotIndex]}/3)`);
+      const isBountiful = Math.random() < LUCKY_BONUS_CHANCE;
+      if (isBountiful) {
+        town.gardenStages[plotIndex] = 3;
+        town.bells += 240;
+        town.starTokens += 1;
+        this.store.save();
+        this.audio.playGachaFanfare('SR');
+        this.engine.triggerCelebrationJump();
+        this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
+        this.hud.refreshAll();
+        this.hud.showToast('🌟', `【花園甘露豐收獎勵！】${meta.name}瞬間滿開盛放，免耗水滴再獲 +240 💰 ＆ +1 🌟 星幣！`);
+      } else {
+        town.waterDrops -= 1;
+        town.gardenStages[plotIndex] = stage + 1;
+        this.store.save();
+        this.audio.playPop();
+        this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
+        this.hud.refreshAll();
+        this.hud.showToast('🚿', `已淋水灌溉【${meta.name}】(階段 ${town.gardenStages[plotIndex]}/3)`);
+      }
     }
   }
 
@@ -1157,11 +1244,10 @@ export class TownModals {
     const town = this.store.getTown();
     document.getElementById('modal-nets-count').textContent = String(town.bugNets);
 
-    const bugQ = this.store.getDailyHarvestStatus('bug');
     const catchBtn = document.getElementById('btn-catch-random');
     if (catchBtn) {
       catchBtn.textContent = town.currentTool === 'net'
-        ? `🕸️ 揮網捉蟲 (今日 ${bugQ.used}/${bugQ.limit})`
+        ? '🕸️ 揮網捉昆蟲'
         : '🔒 需先裝備捕蟲網';
     }
 

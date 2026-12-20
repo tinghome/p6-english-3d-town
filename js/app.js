@@ -179,18 +179,33 @@ async function bootstrap() {
       }
       curTown.shovelCharges -= 1;
       engine.triggerToolSwing();
-      curTown.bells += 160;
-      const gotStar = Math.random() < 0.25;
-      if (gotStar) curTown.starTokens += 1;
-      store.save();
-      audio.playSuccess();
-      hud.refreshAll();
-      hud.showToast(
-        '💎',
-        gotStar
-          ? `掘出【遠古寶石＋星光碎片】！(+160 💰 & +1 🌟｜餘 ${curTown.shovelCharges} 次)`
-          : `掘出【遠古寶石／鈴錢袋】！(+160 💰｜餘 ${curTown.shovelCharges} 次)`
-      );
+      const isLuckyRare = Math.random() < 0.05;
+      if (isLuckyRare) {
+        curTown.bells += 660;
+        curTown.starTokens += 2;
+        curTown.petTreats = (curTown.petTreats || 0) + 1;
+        store.save();
+        audio.playGachaFanfare('SSR');
+        engine.triggerCelebrationJump();
+        hud.refreshAll();
+        hud.showToast(
+          '🌟',
+          '【罕見秘寶特別獎勵！】掘出遠古皇家黃金寶箱！(+660 💰、+2 🌟 星幣 ＆ +1 🍖 零食)'
+        );
+      } else {
+        curTown.bells += 160;
+        const gotStar = Math.random() < 0.25;
+        if (gotStar) curTown.starTokens += 1;
+        store.save();
+        audio.playSuccess();
+        hud.refreshAll();
+        hud.showToast(
+          '💎',
+          gotStar
+            ? `掘出【遠古寶石＋星光碎片】！(+160 💰 & +1 🌟｜餘 ${curTown.shovelCharges} 次)`
+            : `掘出【遠古寶石／鈴錢袋】！(+160 💰｜餘 ${curTown.shovelCharges} 次)`
+        );
+      }
     } else if (curTown.currentTool === 'axe') {
       townModals.shakeFruitTree({});
     } else {
@@ -222,7 +237,7 @@ async function bootstrap() {
   eventBus.on('action:tree_shake_start', () => audio.playPop());
   eventBus.on('action:tree_empty', () => {
     audio.playPop();
-    hud.showToast('⏳', '呢棵果樹已經摘過啦！需冷卻 8 小時後先會重新結滿鮮果（完成商店任務亦可提早恢復）。');
+    hud.showToast('🌳', '呢棵樹暫時未有果實，去搵其他結滿果實嘅樹啦！');
   });
   eventBus.on('action:tree_harvest', ({ fruitIcon, fruitName }) => {
     const t = store.getTown();

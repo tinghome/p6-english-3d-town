@@ -180,6 +180,7 @@ export class InterviewMissionModal {
     recordLabel,
     modelText,
     modelBtnLabel,
+    voiceRole = 'teacher',
     onTranscriptUpdate
   }) {
     const panel = document.createElement('div');
@@ -240,9 +241,11 @@ export class InterviewMissionModal {
       modelBtn.className = 'valley-pill';
       modelBtn.textContent = modelBtnLabel || '🔊 聽示範';
       modelBtn.addEventListener('click', () => {
-        this.audio.speak(this.#fmt(modelText), lang.startsWith('en') ? 0.90 : 0.96, {
+        const defaultRate = lang.startsWith('en') ? 0.97 : (voiceRole === 'student' ? 1.03 : 0.98);
+        this.audio.speak(this.#fmt(modelText), defaultRate, {
           lang,
-          onMuted: () => this.onToast?.('🔇', '目前為靜音模式，請於右上角手機選單開啟音效！')
+          role: voiceRole,
+          onMuted: () => this.onToast?.('🔇', '目前為靜音模式，請於左上角手機選單開啟音效！')
         });
       });
       btnRow.appendChild(modelBtn);
@@ -399,7 +402,7 @@ export class InterviewMissionModal {
         chip.append(topLine, catLine);
 
         chip.addEventListener('click', () => {
-          this.audio.speak(tw.word, 0.82, { lang: 'en-GB' });
+          this.audio.speak(tw.word, 0.91, { lang: 'en-GB', role: 'teacher' });
         });
         chipsRow.appendChild(chip);
         chipEls.set(String(tw.word || '').toLowerCase(), chip);
@@ -414,7 +417,8 @@ export class InterviewMissionModal {
         maxSeconds: 105,
         recordLabel: '🎙️ 開始朗讀演練',
         modelText: ra.passagePlain,
-        modelBtnLabel: '🔊 聽考官標準範讀',
+        modelBtnLabel: '🔊 聽女老師標準範讀',
+        voiceRole: 'teacher',
         onTranscriptUpdate: (ev) => {
           (ev.matchedTricky || []).forEach((w) => {
             chipEls.get(w)?.classList.add('is-matched');
@@ -461,7 +465,7 @@ export class InterviewMissionModal {
     askBtn.className = 'btn-3d btn-blue';
     askBtn.textContent = '🔊 聽老師考官發問';
     const formattedQ = this.#fmt(q.question);
-    askBtn.addEventListener('click', () => this.audio.speak(formattedQ, 0.92, { lang: 'en-GB' }));
+    askBtn.addEventListener('click', () => this.audio.speak(formattedQ, 0.97, { lang: 'en-GB', role: 'teacher' }));
     meta.append(badge, askBtn);
 
     const qText = document.createElement('p');
@@ -533,7 +537,8 @@ export class InterviewMissionModal {
       maxSeconds: 60,
       recordLabel: '🎙️ 開始 60 秒試答',
       modelText: q.sampleResponse || '',
-      modelBtnLabel: '🔊 聽自然示範發音'
+      modelBtnLabel: '🔊 聽自然示範發音',
+      voiceRole: 'teacher'
     });
 
     const footer = document.createElement('div');
@@ -586,10 +591,27 @@ export class InterviewMissionModal {
     const round = rounds[this.groupRoundIndex];
     if (!round) return;
 
-    // Topic banner + 3 brainstorm angles
+    // Topic banner + young female teacher read-aloud button
     const topicBox = document.createElement('div');
     topicBox.className = 'quiz-context-box selectable-text';
-    topicBox.textContent = m.discussionPrompt;
+    topicBox.style.display = 'flex';
+    topicBox.style.alignItems = 'flex-start';
+    topicBox.style.justifyContent = 'space-between';
+    topicBox.style.gap = '10px';
+    topicBox.style.flexWrap = 'wrap';
+    const topicTextEl = document.createElement('div');
+    topicTextEl.style.flex = '1';
+    topicTextEl.style.minWidth = '220px';
+    topicTextEl.textContent = m.discussionPrompt;
+    const topicSpeakBtn = document.createElement('button');
+    topicSpeakBtn.id = 'btn-play-cantonese-teacher-topic';
+    topicSpeakBtn.type = 'button';
+    topicSpeakBtn.className = 'valley-pill';
+    topicSpeakBtn.textContent = '🔊 聽女老師讀題';
+    topicSpeakBtn.addEventListener('click', () => {
+      this.audio.speak(m.discussionPrompt, 0.98, { lang: 'zh-HK', role: 'teacher' });
+    });
+    topicBox.append(topicTextEl, topicSpeakBtn);
     container.appendChild(topicBox);
 
     if (Array.isArray(m.brainstormAngles) && m.brainstormAngles.length > 0 && this.groupRoundIndex === 0) {
@@ -658,7 +680,12 @@ export class InterviewMissionModal {
     speakPeerBtn.className = 'valley-pill';
     speakPeerBtn.textContent = '🔊 聽粵語同學發言';
     speakPeerBtn.addEventListener('click', () => {
-      this.audio.speak(round.peerSpeech, 0.98, { lang: 'zh-HK' });
+      const peerPitchMap = { supportive: 1.29, dominant: 1.23, quiet: 1.34 };
+      this.audio.speak(round.peerSpeech, 1.03, {
+        lang: 'zh-HK',
+        role: 'student',
+        pitch: peerPitchMap[round.speakerRole] || 1.28
+      });
     });
     meta.append(rTitle, speakPeerBtn);
 
@@ -725,7 +752,8 @@ export class InterviewMissionModal {
         maxSeconds: 30,
         recordLabel: '🎙️ 粵語開聲練講一次 (25s)',
         modelText: round.sampleSpokenReply || '',
-        modelBtnLabel: '🔊 聽粵語滿分示範'
+        modelBtnLabel: '🔊 聽粵語滿分示範',
+        voiceRole: 'student'
       });
 
       const footer = document.createElement('div');
@@ -827,7 +855,8 @@ export class InterviewMissionModal {
       maxSeconds: 45,
       recordLabel: '🎙️ 開始演練這一步 (45s)',
       modelText: spokenSample,
-      modelBtnLabel: isEn ? '🔊 聽英語示範句' : '🔊 聽示範'
+      modelBtnLabel: isEn ? '🔊 聽英語示範句' : '🔊 聽示範',
+      voiceRole: isEn ? 'teacher' : 'student'
     });
 
     const footer = document.createElement('div');

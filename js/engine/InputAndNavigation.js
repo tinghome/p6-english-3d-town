@@ -260,6 +260,7 @@ export class InputAndNavigation {
         }
         if (u.isFruitTree) {
           const tRef = u.treeGroupRef || obj;
+          if (tRef?.userData?.fruitState === 'harvested') continue;
           this.engine.eventBus.emit('action:tree', { treeRef: tRef, fromTap: true });
           return;
         }
@@ -548,6 +549,7 @@ export class InputAndNavigation {
         let bestTree = null;
         let bestDist = Infinity;
         for (const tr of this.engine.outdoorBuilder.allFruitTrees) {
+          if (tr.userData.fruitState === 'harvested') continue;
           const d = Math.hypot(px - tr.position.x, pz - tr.position.z);
           if (d < 3.4 && d < bestDist) {
             bestTree = tr;
@@ -555,14 +557,13 @@ export class InputAndNavigation {
           }
         }
         if (bestTree) {
-          const isEmpty = bestTree.userData.fruitState === 'harvested';
           target = {
             type: 'tree',
             treeRef: bestTree,
             requiredTool: 'axe',
-            icon: isEmpty ? '⏳' : (bestTree.userData.fruitIcon || '🍎'),
-            bubbleText: isEmpty ? '⏳ 果樹冷卻生長中（8小時重生）' : `${bestTree.userData.fruitIcon || '🍎'} 揮斧頭搖樹摘${bestTree.userData.fruitName || '果子'}`,
-            ctaLabel: isEmpty ? '果樹冷卻中' : '搖樹摘果子'
+            icon: bestTree.userData.fruitIcon || '🍎',
+            bubbleText: `${bestTree.userData.fruitIcon || '🍎'} 揮斧頭搖樹摘${bestTree.userData.fruitName || '果子'}`,
+            ctaLabel: '搖樹摘果子'
           };
         }
       } else if (tool === 'net') {
@@ -587,13 +588,13 @@ export class InputAndNavigation {
           };
         }
       } else if (tool === 'rod') {
-        if (Math.abs(pz - RIVER_Z) < 3.8) {
+        if (Math.abs(pz - RIVER_Z) < 3.8 && hasVisibleFish) {
           target = {
             type: 'fish',
             requiredTool: 'rod',
-            icon: hasVisibleFish ? '🎣' : '⏳',
-            bubbleText: hasVisibleFish ? '🎣 河邊拋魚竿釣魚' : '⏳ 河魚冷卻重生中（8小時重生）',
-            ctaLabel: hasVisibleFish ? '河邊拋竿釣魚' : '河魚冷卻中'
+            icon: '🎣',
+            bubbleText: '🎣 河邊拋魚竿釣魚',
+            ctaLabel: '河邊拋竿釣魚'
           };
         }
       } else if (tool === 'water') {
