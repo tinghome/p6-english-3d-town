@@ -1,12 +1,12 @@
 # Session Handoff — S1 EMI Interview 3D Town (v2.3)
 
-- **Last Updated**: 2026-12-20 17:34 (HKT) — Home Workstation (Windows)
+- **Last Updated**: 2026-12-20 17:40 (HKT) — Home Workstation (Windows)
 
 ## Current Objective
 維護 **Band 1 EMI 升中面試實戰教練（v2.3）**（GitHub Pages 線上載有 `week_01` 與 `week_02`），優化 iPadOS Safari 語音自然度與隨機驚喜獎勵體驗，並於 `2026-12-27 07:00 AM HKT` 驗證雲端排程自動生成 `week_03.json`。
 
 ## Completed This Session
-- **v2.3 iPad Safari 自然女聲／童聲分角朗讀升級**：
+- **v2.3 iPad Safari 自然女聲／童聲分角朗讀升級（Commit `c76ec8f`）**：
   - [js/ui/AudioManager.js](js/ui/AudioManager.js)：全面過濾舊式男聲（`Daniel` 等）與 `Eloquence` 機械音，依 `Premium / Enhanced / Siri / non-compact` 優先權自動挑選年輕女聲（英文：`Ava`、`Serena`、`Stephanie`、`Samantha`、`Karen` 等；粵語：`HiuMaan`、`HiuGaai`、`Sinji`）；按句子自動分段換氣播放並清除 Emoji，英文語速提升至自然流暢區間（`0.93–1.06`）；支援 `role: 'teacher'`（年輕女老師聲線）與 `role: 'student'`（粵語調高音高 `1.23–1.34` 與輕快節奏模擬小朋友聲線），並同步啟動首句以符合 iPadOS 手勢限制。
   - [js/ui/InterviewMissionModal.js](js/ui/InterviewMissionModal.js) ＆ [js/ui/TownModals.js](js/ui/TownModals.js)：英文範讀／難字／追問與村民導師統一用年輕女聲；粵語小組新增 `🔊 聽女老師讀題`（女老師聲），同學發言（3 位同學不同音高）、小組滿分示範與粵語跟讀示範改用小朋友聲線。
 - **v2.3 `1/20`（5%）隨機罕見品種／豐收特別獎勵 ＆ 靜默冷卻**：
