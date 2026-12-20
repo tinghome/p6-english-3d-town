@@ -285,7 +285,7 @@ export class HudController {
     const expBadge = document.getElementById('expand-level-badge');
     if (expBadge) expBadge.textContent = `屋${town.indoorLv}•園${town.outdoorLv}`;
 
-    const toolIcons = { rod: '🎣', water: '🚿', shovel: '⛏️', axe: '🪓', net: '🕸️' };
+    const toolIcons = { rod: '🎣', water: '🚿', shovel: '⛏️', axe: '🔨', net: '🕸️' };
     const bagIconEl = document.getElementById('active-tool-icon');
     if (bagIconEl) bagIconEl.textContent = toolIcons[town.currentTool] || '🕸️';
 
@@ -469,7 +469,7 @@ export class HudController {
     } else {
       const town = this.store.getTown();
       const tool = town.currentTool;
-      const toolIcons = { rod: '🎣', water: '🚿', shovel: '⛏️', axe: '🪓', net: '🦋' };
+      const toolIcons = { rod: '🎣', water: '🚿', shovel: '⛏️', axe: '🔨', net: '🦋' };
       const toolLabels = {
         rod: `釣魚 (${town.fishBaits})`,
         water: `淋水 (${town.waterDrops})`,

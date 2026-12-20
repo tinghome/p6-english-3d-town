@@ -688,7 +688,7 @@ export class TownModals {
     const shakeBtn = document.getElementById('btn-modal-shake-tree');
     if (shakeBtn) {
       shakeBtn.textContent = town.currentTool === 'axe'
-        ? `🪓 搖樹摘果 (今日 ${treeQ.used}/${treeQ.limit})`
+        ? `🔨 搖樹摘果 (今日 ${treeQ.used}/${treeQ.limit})`
         : '🔒 需先裝備斧頭';
     }
 
@@ -856,7 +856,7 @@ export class TownModals {
       if (dep.reason === 'cooldown') {
         this.hud.showToast('⏳', `呢棵果樹已經摘過啦（需冷卻 8 小時，尚餘 ${formatCooldownRemaining(dep.remainingMs)} 重新結果）！去搵其他有果實嘅果樹啦！`);
       } else {
-        this.hud.showToast('🪓', '請先行近有果實嘅果樹旁邊，再用【🪓 斧頭】搖樹摘果！');
+        this.hud.showToast('🔨', '請先行近有果實嘅果樹旁邊，再用【🔨 斧頭】搖樹摘果！');
       }
       return;
     }

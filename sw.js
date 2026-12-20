@@ -1,4 +1,4 @@
-const CACHE_NAME = 'p6-eng-town-v2.2-gameplay-20261220';
+const CACHE_NAME = 'p6-eng-town-v2.2.1-glyphs-20261220';
 
 const CORE_ASSETS = [
   './',

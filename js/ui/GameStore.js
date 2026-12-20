@@ -20,7 +20,7 @@ export const GARDEN_CATALOG = [
   { id: 3, minGardenLv: 1, name: '4號藥圃：靈芝草', icon: '🍄' },
   { id: 4, minGardenLv: 1, name: '5號花圃：藍風信子', icon: '🌷' },
   { id: 5, minGardenLv: 1, name: '6號傳奇花圃：黃金玫瑰', icon: '🏵️' },
-  { id: 6, minGardenLv: 2, name: '7號擴建圃：法國薰衣草', icon: '🪻' },
+  { id: 6, minGardenLv: 2, name: '7號擴建圃：法國薰衣草', icon: '💐' },
   { id: 7, minGardenLv: 2, name: '8號擴建圃：紅枸杞', icon: '🍒' },
   { id: 8, minGardenLv: 2, name: '9號擴建圃：粉紅鬱金香', icon: '🌷' },
   { id: 9, minGardenLv: 3, name: '10號皇家圃：天山雪蓮', icon: '❄️' },
@@ -70,7 +70,7 @@ export const TOOL_META = {
   rod: { id: 'rod', icon: '🎣', name: '魚竿' },
   net: { id: 'net', icon: '🕸️', name: '捕蟲網' },
   shovel: { id: 'shovel', icon: '⛏️', name: '鏟子' },
-  axe: { id: 'axe', icon: '🪓', name: '斧頭' }
+  axe: { id: 'axe', icon: '🔨', name: '斧頭' }
 };
 
 export function formatCooldownRemaining(ms) {

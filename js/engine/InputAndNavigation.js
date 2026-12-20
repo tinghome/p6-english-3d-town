@@ -645,8 +645,8 @@ export class InputAndNavigation {
               treeRef: tr,
               requiredTool: 'axe',
               toolMismatch: true,
-              icon: '🪓',
-              bubbleText: '🔒 請切換【🪓 斧頭】搖樹摘果',
+              icon: '🔨',
+              bubbleText: '🔒 請切換【🔨 斧頭】搖樹摘果',
               ctaLabel: '需換斧頭'
             };
             break;
