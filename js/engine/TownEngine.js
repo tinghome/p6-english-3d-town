@@ -85,6 +85,7 @@ export class TownEngine {
     this._rafId = null;
     this.stageSlotMap = {};
     this.contextLost = false;
+    this.resourceCooldowns = { trees: {}, bugs: {}, fish: {} };
   }
 
   init(containerEl, initialState = {}) {
@@ -95,6 +96,7 @@ export class TownEngine {
     this.currentTool = initialState.currentTool || 'net';
     this.lightingMode = initialState.lightingMode || 'day';
     this.stageSlotMap = initialState.stageSlotMap || {};
+    this.resourceCooldowns = initialState.resourceCooldowns || { trees: {}, bugs: {}, fish: {} };
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x9be2f5);
@@ -157,6 +159,7 @@ export class TownEngine {
     this.worldGroup.add(this.outdoorGroup, this.roomGroup);
 
     this.outdoorBuilder.build(this.outdoorGroup, this.outdoorLv, initialState.gardenStages || [], initialState.stageSlotMap || {});
+    this.applyResourceCooldowns(this.resourceCooldowns);
     this.indoorBuilder.buildRoomArchitecture(this.roomGroup, this.indoorLv);
     this.indoorBuilder.buildAllFurniture(this.roomGroup);
     this.indoorBuilder.applyFurnitureLayout(initialState.furniture || {}, this.indoorLv);
@@ -210,7 +213,8 @@ export class TownEngine {
       this.playerAvatarMesh.position.copy(this.indoorPlayerPos);
     } else {
       this.outdoorGroup.add(this.playerAvatarMesh);
-      this.playerAvatarMesh.position.copy(this.playerPos);
+      const bridgeLift = (Math.abs(this.playerPos.x) <= 2.4 && Math.abs(this.playerPos.z + 3.0) < 2.45) ? 0.24 : 0;
+      this.playerAvatarMesh.position.set(this.playerPos.x, bridgeLift, this.playerPos.z);
     }
     this.playerAvatarMesh.rotation.y = this.playerRotationY;
   }
@@ -352,6 +356,7 @@ export class TownEngine {
     if (this.playerAvatarMesh) {
       rebuildEquippedToolMesh(this.pool, this.playerAvatarMesh.userData.toolMesh, toolId);
     }
+    this.input?.refreshProximity?.();
   }
 
   cycleOutfit(nextIndex) {
@@ -368,6 +373,7 @@ export class TownEngine {
         this.outdoorGroup.remove(this.petMesh);
       }
       this.outdoorBuilder.build(this.outdoorGroup, outdoorLv, gardenStages, this.stageSlotMap);
+      this.applyResourceCooldowns(this.resourceCooldowns);
       this.animatedBounces = this.animatedBounces.filter((a) => a.mesh && a.mesh.parent);
       this.syncPlayerMeshPosition();
       this.syncPetZone(false);
@@ -460,58 +466,243 @@ export class TownEngine {
     return { action: 'rotate_step' };
   }
 
-  shakeTree(specificTree = null) {
-    let targetTree = specificTree || this.outdoorBuilder.treeToShakeMesh;
-    if (!targetTree || !targetTree.userData || !targetTree.userData.treeFruits) {
-      targetTree = this.outdoorBuilder.allFruitTrees.find((tr) => tr.userData.fruitState !== 'harvested') || this.outdoorBuilder.allFruitTrees[0];
-    }
-    if (!targetTree) return;
+  applyResourceCooldowns(cooldowns = {}) {
+    this.resourceCooldowns = {
+      trees: { ...(cooldowns?.trees || {}) },
+      bugs: { ...(cooldowns?.bugs || {}) },
+      fish: { ...(cooldowns?.fish || {}) }
+    };
+    const now = Date.now();
 
+    this.outdoorBuilder.allFruitTrees.forEach((tr) => {
+      const u = tr.userData;
+      if (!u) return;
+      const exp = Number(this.resourceCooldowns.trees[u.treeIndex] || 0);
+      if (exp > now) {
+        if (u.dropTimer) { clearTimeout(u.dropTimer); u.dropTimer = null; }
+        u.fruitState = 'harvested';
+        u.respawnAt = exp;
+        if (u.treeFruits) u.treeFruits.forEach((f) => { f.visible = false; });
+      } else {
+        this.#regrowSingleTree(tr);
+      }
+    });
+
+    this.outdoorBuilder.flyingBugMeshes.forEach((bug) => {
+      const u = bug.userData;
+      if (!u) return;
+      const exp = Number(this.resourceCooldowns.bugs[u.bugIndex] || 0);
+      if (exp > now) {
+        bug.visible = false;
+        u.respawnAt = exp;
+      } else {
+        bug.visible = true;
+        u.respawnAt = 0;
+        if (this.resourceCooldowns.bugs) delete this.resourceCooldowns.bugs[u.bugIndex];
+      }
+    });
+
+    this.outdoorBuilder.pondFishMeshes.forEach((fish) => {
+      const u = fish.userData;
+      if (!u) return;
+      const exp = Number(this.resourceCooldowns.fish[u.fishIndex] || 0);
+      if (exp > now) {
+        fish.visible = false;
+        u.respawnAt = exp;
+      } else {
+        fish.visible = true;
+        u.respawnAt = 0;
+        if (this.resourceCooldowns.fish) delete this.resourceCooldowns.fish[u.fishIndex];
+      }
+    });
+
+    this.input?.refreshProximity?.();
+  }
+
+  findNearbyFruitTree(specificTree = null, maxDist = 4.0) {
+    const now = Date.now();
+    this.outdoorBuilder.allFruitTrees.forEach((tr) => {
+      const u = tr.userData;
+      if (u && u.fruitState === 'harvested' && u.respawnAt && now >= u.respawnAt) {
+        this.#regrowSingleTree(tr);
+      }
+    });
+
+    if (specificTree && specificTree.userData && specificTree.userData.treeFruits) {
+      const dist = Math.hypot(this.playerPos.x - specificTree.position.x, this.playerPos.z - specificTree.position.z);
+      return dist <= maxDist ? specificTree : null;
+    }
+
+    let bestReady = null;
+    let bestReadyDist = Infinity;
+    let bestAny = null;
+    let bestAnyDist = Infinity;
+
+    for (const tr of this.outdoorBuilder.allFruitTrees) {
+      const d = Math.hypot(this.playerPos.x - tr.position.x, this.playerPos.z - tr.position.z);
+      if (d <= maxDist) {
+        if (d < bestAnyDist) { bestAny = tr; bestAnyDist = d; }
+        if (tr.userData.fruitState !== 'harvested' && d < bestReadyDist) {
+          bestReady = tr;
+          bestReadyDist = d;
+        }
+      }
+    }
+    return bestReady || bestAny;
+  }
+
+  depleteTree(specificTree = null, maxDist = 4.0, cooldownMs = 28_800_000) {
+    if (this.currentTool !== 'axe') return { ok: false, reason: 'wrong_tool' };
+    const targetTree = this.findNearbyFruitTree(specificTree, maxDist);
+    if (!targetTree) return { ok: false, reason: 'out_of_range' };
+
+    const u = targetTree.userData;
+    const now = Date.now();
+    if (u.fruitState === 'harvested') {
+      const remainingMs = Math.max(1000, (u.respawnAt || (now + cooldownMs)) - now);
+      return { ok: false, reason: 'cooldown', remainingMs, fruitIcon: u.fruitIcon, fruitName: u.fruitName };
+    }
+
+    if (u.dropTimer) { clearTimeout(u.dropTimer); u.dropTimer = null; }
     this.outdoorBuilder.treeToShakeMesh = targetTree;
     this.toolSwingTimer = 1.0;
     this.treeShakeTimer = 1.0;
-    const u = targetTree.userData;
-
-    if (u.fruitState === 'on_tree') {
-      u.fruitState = 'dropped_on_ground';
-      u.treeFruits.forEach((fMesh, idx) => {
-        fMesh.visible = true;
-        this.animatedBounces.push({
-          mesh: fMesh,
-          startTime: performance.now() + idx * 70,
-          duration: 620,
-          startY: fMesh.userData.homePos.y,
-          targetY: fMesh.userData.dropPos.y
-        });
-        fMesh.position.x = fMesh.userData.dropPos.x;
-        fMesh.position.z = fMesh.userData.dropPos.z;
-      });
-      this.eventBus.emit('action:tree_shake_start', { fruitIcon: u.fruitIcon, fruitName: u.fruitName });
-      if (u.dropTimer) clearTimeout(u.dropTimer);
-      u.dropTimer = setTimeout(() => {
-        if (u.fruitState === 'dropped_on_ground') {
-          this.#collectTreeFruits(targetTree);
-        }
-      }, 720);
-    } else if (u.fruitState === 'dropped_on_ground') {
-      this.#collectTreeFruits(targetTree);
-    } else {
-      this.eventBus.emit('action:tree_empty', { fruitIcon: u.fruitIcon, fruitName: u.fruitName });
-    }
+    u.fruitState = 'harvested';
+    u.respawnAt = now + cooldownMs;
+    this.resourceCooldowns.trees[u.treeIndex] = u.respawnAt;
+    u.treeFruits.forEach((f) => {
+      f.visible = false;
+      f.position.copy(f.userData.homePos);
+    });
+    this.input?.refreshProximity?.();
+    return { ok: true, treeIndex: u.treeIndex, respawnAt: u.respawnAt, fruitIcon: u.fruitIcon, fruitName: u.fruitName };
   }
 
-  #collectTreeFruits(targetTree) {
-    const u = targetTree.userData;
-    if (!u) return;
-    u.fruitState = 'harvested';
-    u.treeFruits.forEach((f) => { f.visible = false; });
-    this.eventBus.emit('action:tree_harvest', { fruitIcon: u.fruitIcon, fruitName: u.fruitName });
+  depleteBug(specificBugIndex = null, maxDist = 4.8, cooldownMs = 28_800_000) {
+    if (this.currentTool !== 'net') return { ok: false, reason: 'wrong_tool' };
+    const now = Date.now();
+    this.outdoorBuilder.flyingBugMeshes.forEach((bug) => {
+      if (!bug.visible && bug.userData.respawnAt && now >= bug.userData.respawnAt) {
+        bug.visible = true;
+        bug.userData.respawnAt = 0;
+        if (this.resourceCooldowns?.bugs) delete this.resourceCooldowns.bugs[bug.userData.bugIndex];
+      }
+    });
+
+    let target = null;
+    if (typeof specificBugIndex === 'number') {
+      const cand = this.outdoorBuilder.flyingBugMeshes[specificBugIndex];
+      if (cand && !cand.visible) {
+        return { ok: false, reason: 'cooldown', remainingMs: Math.max(1000, (cand.userData.respawnAt || (now + cooldownMs)) - now) };
+      }
+      if (cand && cand.visible && Math.hypot(this.playerPos.x - cand.position.x, this.playerPos.z - cand.position.z) <= maxDist + 0.8) {
+        target = cand;
+      }
+    }
+
+    if (!target) {
+      let bestDist = Infinity;
+      for (const bug of this.outdoorBuilder.flyingBugMeshes) {
+        if (!bug.visible) continue;
+        const d = Math.hypot(this.playerPos.x - bug.position.x, this.playerPos.z - bug.position.z);
+        if (d <= maxDist && d < bestDist) {
+          target = bug;
+          bestDist = d;
+        }
+      }
+    }
+
+    if (target) {
+      target.visible = false;
+      target.userData.respawnAt = now + cooldownMs;
+      this.resourceCooldowns.bugs[target.userData.bugIndex] = target.userData.respawnAt;
+      this.input?.refreshProximity?.();
+      return { ok: true, bugIndex: target.userData.bugIndex, respawnAt: target.userData.respawnAt };
+    }
+
+    const invisibleBugs = this.outdoorBuilder.flyingBugMeshes.filter((b) => !b.visible);
+    const nearbyInvisible = invisibleBugs.filter((b) => Math.hypot(this.playerPos.x - b.userData.cx, this.playerPos.z - b.userData.cz) <= maxDist + 1.5);
+    const pool = nearbyInvisible.length > 0 ? nearbyInvisible : (invisibleBugs.length === this.outdoorBuilder.flyingBugMeshes.length ? invisibleBugs : []);
+    if (pool.length > 0) {
+      const minRem = Math.min(...pool.map((b) => Math.max(1000, (b.userData.respawnAt || (now + cooldownMs)) - now)));
+      return { ok: false, reason: 'cooldown', remainingMs: minRem };
+    }
+    return { ok: false, reason: 'out_of_range' };
+  }
+
+  depleteFish(specificFishIndex = null, cooldownMs = 28_800_000) {
+    if (this.currentTool !== 'rod') return { ok: false, reason: 'wrong_tool' };
+    if (Math.abs(this.playerPos.z + 3.0) > 4.6) return { ok: false, reason: 'out_of_range' };
+
+    const now = Date.now();
+    this.outdoorBuilder.pondFishMeshes.forEach((f) => {
+      if (!f.visible && f.userData.respawnAt && now >= f.userData.respawnAt) {
+        f.visible = true;
+        f.userData.respawnAt = 0;
+        if (this.resourceCooldowns?.fish) delete this.resourceCooldowns.fish[f.userData.fishIndex];
+      }
+    });
+
+    const visibleFish = this.outdoorBuilder.pondFishMeshes.filter((f) => f.visible);
+    if (visibleFish.length === 0) {
+      const minRem = Math.min(...this.outdoorBuilder.pondFishMeshes.map((f) => Math.max(1000, (f.userData.respawnAt || (now + cooldownMs)) - now)));
+      return { ok: false, reason: 'cooldown', remainingMs: minRem };
+    }
+
+    let targetFish = null;
+    if (typeof specificFishIndex === 'number') {
+      targetFish = visibleFish.find((f) => f.userData.fishIndex === specificFishIndex) || null;
+    }
+    if (!targetFish) {
+      let bestDist = Infinity;
+      for (const f of visibleFish) {
+        const d = Math.abs(this.playerPos.x - (5.5 + f.position.x));
+        if (d < bestDist) {
+          targetFish = f;
+          bestDist = d;
+        }
+      }
+    }
+
+    targetFish.visible = false;
+    targetFish.userData.respawnAt = now + cooldownMs;
+    this.resourceCooldowns.fish[targetFish.userData.fishIndex] = targetFish.userData.respawnAt;
+    if (this.outdoorBuilder.jumpingFishMesh) {
+      this.outdoorBuilder.jumpingFishMesh.position.set(targetFish.position.x, 0, targetFish.position.z);
+    }
+    this.input?.refreshProximity?.();
+    return { ok: true, fishIndex: targetFish.userData.fishIndex, respawnAt: targetFish.userData.respawnAt };
+  }
+
+  findNearbyGardenPlot(maxDist = 4.2) {
+    let best = null;
+    let bestDist = Infinity;
+    for (const plotMesh of this.outdoorBuilder.gardenPlotMeshes) {
+      const d = Math.hypot(this.playerPos.x - plotMesh.position.x, this.playerPos.z - plotMesh.position.z);
+      if (d <= maxDist && d < bestDist) {
+        best = { plotIndex: plotMesh.userData.plotIndex, plotMesh, dist: d };
+        bestDist = d;
+      }
+    }
+    return best;
+  }
+
+  shakeTree(specificTree = null) {
+    const res = this.depleteTree(specificTree, 4.0, 28_800_000);
+    if (res.ok) {
+      this.eventBus.emit('action:tree_harvest', { fruitIcon: res.fruitIcon, fruitName: res.fruitName });
+    } else if (res.reason === 'cooldown') {
+      this.eventBus.emit('action:tree_empty', { fruitIcon: res.fruitIcon, fruitName: res.fruitName, remainingMs: res.remainingMs });
+    }
+    return res;
   }
 
   #regrowSingleTree(targetTree) {
     const u = targetTree.userData;
     if (!u || !u.treeFruits) return;
     u.fruitState = 'on_tree';
+    u.respawnAt = 0;
+    if (this.resourceCooldowns?.trees) delete this.resourceCooldowns.trees[u.treeIndex];
     u.treeFruits.forEach((f) => {
       f.visible = true;
       f.position.copy(f.userData.homePos);
@@ -536,7 +727,9 @@ export class TownEngine {
 
   setNearInteractiveTarget(target) {
     this.nearInteractiveTarget = target;
-    const sig = target ? `${target.type}:${target.buildingSlot || target.villagerSlot || ''}` : 'none';
+    const sig = target
+      ? `${target.type}:${target.buildingSlot || target.villagerSlot || ''}:${target.requiredTool || ''}:${target.toolMismatch ? 1 : 0}:${target.icon || ''}:${target.ctaLabel || ''}`
+      : `none:${this.currentTool}`;
     if (sig !== this._lastNearSig) {
       this._lastNearSig = sig;
       this.eventBus.emit('proximity:changed', { target });
@@ -637,8 +830,22 @@ export class TownEngine {
   }
 
   #animateOutdoorEntities(step60, t) {
+    const now = Date.now();
+    this.outdoorBuilder.allFruitTrees.forEach((tr) => {
+      const u = tr.userData;
+      if (u && u.fruitState === 'harvested' && u.respawnAt && now >= u.respawnAt) {
+        this.#regrowSingleTree(tr);
+      }
+    });
+
     this.outdoorBuilder.flyingBugMeshes.forEach((bug, idx) => {
       const u = bug.userData;
+      if (!bug.visible && u.respawnAt && now >= u.respawnAt) {
+        bug.visible = true;
+        u.respawnAt = 0;
+        if (this.resourceCooldowns?.bugs) delete this.resourceCooldowns.bugs[u.bugIndex];
+      }
+      if (!bug.visible) return;
       const a = t * u.speed + u.angleOffset;
       const nextA = a + 0.05;
       const bx = u.cx + Math.cos(a) * u.radius;
@@ -697,12 +904,19 @@ export class TownEngine {
     });
 
     if (this.outdoorBuilder.pondFishGroup) {
-      this.outdoorBuilder.pondFishGroup.children.forEach((ch) => {
-        if (ch.userData && ch.userData.radius) {
-          ch.userData.angle += 0.016 * step60;
-          ch.position.x = ch.userData.cx + Math.cos(ch.userData.angle) * ch.userData.radius;
-          ch.position.z = Math.sin(ch.userData.angle) * (ch.userData.radius * 0.55);
-          ch.rotation.y = -ch.userData.angle + Math.PI / 2;
+      this.outdoorBuilder.pondFishMeshes.forEach((ch) => {
+        const u = ch.userData;
+        if (!ch.visible && u.respawnAt && now >= u.respawnAt) {
+          ch.visible = true;
+          u.respawnAt = 0;
+          if (this.resourceCooldowns?.fish) delete this.resourceCooldowns.fish[u.fishIndex];
+        }
+        if (!ch.visible) return;
+        if (u && u.radius) {
+          u.angle += 0.016 * step60;
+          ch.position.x = u.cx + Math.cos(u.angle) * u.radius;
+          ch.position.z = Math.sin(u.angle) * (u.radius * 0.55);
+          ch.rotation.y = -u.angle + Math.PI / 2;
         }
       });
     }
@@ -743,31 +957,40 @@ export class TownEngine {
     const dist = Math.hypot(dx, dz);
 
     const u = this.petMesh.userData;
-    if (dist > 8.0) {
-      petPos.set(targetX, 0, targetZ);
-    } else if (dist > 0.14) {
-      const alpha = Math.min(1, 0.11 * step60);
-      petPos.x += dx * alpha;
-      petPos.z += dz * alpha;
-      if (this.petTrickTimer <= 0) {
-        this.petMesh.rotation.y = Math.atan2(dx, dz);
+      if (dist > 8.0) {
+        petPos.set(targetX, 0, targetZ);
+      } else if (dist > 0.14) {
+        const alpha = Math.min(1, 0.11 * step60);
+        petPos.x += dx * alpha;
+        petPos.z += dz * alpha;
+        if (this.petTrickTimer <= 0) {
+          this.petMesh.rotation.y = Math.atan2(dx, dz);
+        }
+        const stride = Math.sin(t * 17) * 0.06;
+        if (u.legFL) u.legFL.position.z = 0.16 + stride;
+        if (u.legBR) u.legBR.position.z = -0.16 + stride;
+        if (u.legFR) u.legFR.position.z = 0.16 - stride;
+        if (u.legBL) u.legBL.position.z = -0.16 - stride;
+      } else {
+        if (this.petTrickTimer <= 0) {
+          this.petMesh.rotation.y = Math.atan2(pPos.x - petPos.x, pPos.z - petPos.z);
+        }
+        if (u.legFL) u.legFL.position.z = 0.16;
+        if (u.legBR) u.legBR.position.z = -0.16;
+        if (u.legFR) u.legFR.position.z = 0.16;
+        if (u.legBL) u.legBL.position.z = -0.16;
       }
-      const stride = Math.sin(t * 17) * 0.06;
-      if (u.legFL) u.legFL.position.z = 0.16 + stride;
-      if (u.legBR) u.legBR.position.z = -0.16 + stride;
-      if (u.legFR) u.legFR.position.z = 0.16 - stride;
-      if (u.legBL) u.legBL.position.z = -0.16 - stride;
-      this.petMesh.position.set(petPos.x, Math.abs(Math.sin(t * 17)) * 0.16, petPos.z);
-    } else {
-      if (this.petTrickTimer <= 0) {
-        this.petMesh.rotation.y = Math.atan2(pPos.x - petPos.x, pPos.z - petPos.z);
+
+      if (!isIndoor && Math.abs(petPos.z + 3.0) < 2.3 && Math.abs(petPos.x) > 2.15) {
+        if (Math.abs(pPos.z + 3.0) < 2.35) {
+          petPos.x = Math.max(-2.15, Math.min(2.15, petPos.x));
+        } else {
+          petPos.z = pPos.z >= -3.0 ? Math.max(-0.65, petPos.z) : Math.min(-5.35, petPos.z);
+        }
       }
-      if (u.legFL) u.legFL.position.z = 0.16;
-      if (u.legBR) u.legBR.position.z = -0.16;
-      if (u.legFR) u.legFR.position.z = 0.16;
-      if (u.legBL) u.legBL.position.z = -0.16;
-      this.petMesh.position.set(petPos.x, 0, petPos.z);
-    }
+      const petBridgeLift = (!isIndoor && Math.abs(petPos.x) <= 2.4 && Math.abs(petPos.z + 3.0) < 2.4) ? 0.24 : 0;
+      const petBounce = (dist <= 8.0 && dist > 0.14) ? Math.abs(Math.sin(t * 17)) * 0.16 : 0;
+      this.petMesh.position.set(petPos.x, petBridgeLift + petBounce, petPos.z);
 
     if (u.tailMesh) {
       u.tailMesh.rotation.z = Math.sin(t * 9) * 0.35;

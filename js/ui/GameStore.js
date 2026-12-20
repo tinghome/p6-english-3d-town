@@ -62,6 +62,30 @@ export const NPC_CATALOG = {
 };
 
 export const GACHA_COST_STARS = 3;
+export const RESPAWN_COOLDOWN_MS = 8 * 60 * 60 * 1000; // 8 hours
+export const DAILY_HARVEST_LIMIT = 3;
+
+export const TOOL_META = {
+  water: { id: 'water', icon: '🚿', name: '水壺' },
+  rod: { id: 'rod', icon: '🎣', name: '魚竿' },
+  net: { id: 'net', icon: '🕸️', name: '捕蟲網' },
+  shovel: { id: 'shovel', icon: '⛏️', name: '鏟子' },
+  axe: { id: 'axe', icon: '🪓', name: '斧頭' }
+};
+
+export function formatCooldownRemaining(ms) {
+  const totalSec = Math.max(1, Math.ceil(ms / 1000));
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  if (hrs > 0) {
+    return mins > 0 ? `${hrs} 小時 ${mins} 分鐘` : `${hrs} 小時`;
+  }
+  if (mins > 0) {
+    return secs > 0 ? `${mins} 分 ${secs} 秒` : `${mins} 分鐘`;
+  }
+  return `${secs} 秒`;
+}
 
 export const PET_CATALOG = [
   { id: 'shiba', name: '豆柴小汪 (Shiba Pup)', icon: '🐕', rarity: 'R', weight: 26, bodyHex: 0xe09f3e, accentHex: 0xfff8e7, collarHex: 0xe63946, soundText: '汪汪！自信滿滿！', desc: '忠心活潑的小柴犬，陪你從容行入面試室！' },
@@ -171,6 +195,17 @@ export function createDefaultState() {
       currentTool: 'net',
       lightingMode: 'day',
       activeWeekId: 'week_01',
+      resourceCooldowns: {
+        trees: {},
+        bugs: {},
+        fish: {}
+      },
+      dailyHarvest: {
+        date: getHKTDateString(),
+        bug: 0,
+        fish: 0,
+        tree: 0
+      },
       furniture: buildDefaultFurnitureState(),
       gardenStages: [3, 2, 1, 1, 0, 0, 1, 1, 2, 1, 2, 3, 2, 1, 2, 2, 3, 3],
       crittersCaught: { monarch: 1 },
@@ -265,6 +300,31 @@ export class GameStore {
       if (['water', 'rod', 'net', 'shovel', 'axe'].includes(t.currentTool)) def.town.currentTool = t.currentTool;
       if (['day', 'dusk', 'night'].includes(t.lightingMode)) def.town.lightingMode = t.lightingMode;
       if (typeof t.activeWeekId === 'string' && t.activeWeekId) def.town.activeWeekId = t.activeWeekId;
+
+      const now = Date.now();
+      const maxFuture = now + RESPAWN_COOLDOWN_MS;
+      if (t.resourceCooldowns && typeof t.resourceCooldowns === 'object') {
+        ['trees', 'bugs', 'fish'].forEach((kind) => {
+          const bucket = t.resourceCooldowns[kind];
+          if (bucket && typeof bucket === 'object') {
+            Object.keys(bucket).forEach((idxKey) => {
+              const ts = bucket[idxKey];
+              if (typeof ts === 'number' && Number.isFinite(ts) && ts > now) {
+                def.town.resourceCooldowns[kind][idxKey] = Math.min(Math.floor(ts), maxFuture);
+              }
+            });
+          }
+        });
+      }
+      const todayStr = getHKTDateString();
+      if (t.dailyHarvest && typeof t.dailyHarvest === 'object' && t.dailyHarvest.date === todayStr) {
+        def.town.dailyHarvest = {
+          date: todayStr,
+          bug: safeInt(t.dailyHarvest.bug, 0, 0, DAILY_HARVEST_LIMIT),
+          fish: safeInt(t.dailyHarvest.fish, 0, 0, DAILY_HARVEST_LIMIT),
+          tree: safeInt(t.dailyHarvest.tree, 0, 0, DAILY_HARVEST_LIMIT)
+        };
+      }
 
       if (t.furniture && typeof t.furniture === 'object') {
         Object.keys(def.town.furniture).forEach((fid) => {
@@ -649,6 +709,36 @@ export class GameStore {
       ...(weekPack.weekendParentTips || []).map((t, i) => `${i + 1}. ${t.title} — ${t.coachPoint}`)
     ];
     return lines.filter(Boolean).join('\n');
+  }
+
+  #ensureDailyHarvestToday() {
+    const today = getHKTDateString();
+    if (!this.state.town.dailyHarvest || this.state.town.dailyHarvest.date !== today) {
+      this.state.town.dailyHarvest = { date: today, bug: 0, fish: 0, tree: 0 };
+    }
+    return this.state.town.dailyHarvest;
+  }
+
+  getDailyHarvestStatus(kind) {
+    const dh = this.#ensureDailyHarvestToday();
+    const used = safeInt(dh[kind], 0, 0, DAILY_HARVEST_LIMIT);
+    return {
+      used,
+      limit: DAILY_HARVEST_LIMIT,
+      remaining: Math.max(0, DAILY_HARVEST_LIMIT - used)
+    };
+  }
+
+  recordHarvestInteraction(kind, cooldownBucket, entityIndex, respawnAt) {
+    const dh = this.#ensureDailyHarvestToday();
+    dh[kind] = Math.min(DAILY_HARVEST_LIMIT, safeInt(dh[kind], 0, 0, DAILY_HARVEST_LIMIT) + 1);
+    if (!this.state.town.resourceCooldowns || typeof this.state.town.resourceCooldowns !== 'object') {
+      this.state.town.resourceCooldowns = { trees: {}, bugs: {}, fish: {} };
+    }
+    if (!this.state.town.resourceCooldowns[cooldownBucket]) {
+      this.state.town.resourceCooldowns[cooldownBucket] = {};
+    }
+    this.state.town.resourceCooldowns[cooldownBucket][String(entityIndex)] = respawnAt;
   }
 
   resetAllSave() {

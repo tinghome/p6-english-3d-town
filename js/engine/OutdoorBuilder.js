@@ -140,6 +140,7 @@ export class OutdoorBuilder {
     this.flyingBugMeshes = [];
     this.allFruitTrees = [];
     this.pondFishGroup = null;
+    this.pondFishMeshes = [];
     this.jumpingFishMesh = null;
     this.windmillBladesMesh = null;
     this.gachaStarTopperMesh = null;
@@ -162,6 +163,7 @@ export class OutdoorBuilder {
     this.gardenPlotMeshes = [];
     this.flyingBugMeshes = [];
     this.allFruitTrees = [];
+    this.pondFishMeshes = [];
     this.lampBulbMaterials = [];
     this.interactables = [];
     this.windmillBladesMesh = null;
@@ -282,8 +284,9 @@ export class OutdoorBuilder {
       fTail.rotation.z = Math.PI / 2;
       fTail.position.x = -0.24;
       fish.add(fBody, fTail);
-      fish.userData = { isPondFish: true, angle: (f / 4) * Math.PI * 2, radius: 0.65 + (f % 2) * 0.45, cx: f < 2 ? 0 : -11 };
-      fish.traverse((c) => { if (c.isMesh) c.userData.isPondFish = true; });
+      fish.userData = { isPondFish: true, isFishShadow: true, fishIndex: f, respawnAt: 0, angle: (f / 4) * Math.PI * 2, radius: 0.65 + (f % 2) * 0.45, cx: f < 2 ? 0 : -11 };
+      fish.traverse((c) => { if (c.isMesh) { c.userData.isPondFish = true; c.userData.fishIndex = f; } });
+      this.pondFishMeshes.push(fish);
       this.pondFishGroup.add(fish);
     }
     this.jumpingFishMesh = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), this.pool.getToonMaterial(0xff9f1c));
@@ -668,6 +671,7 @@ export class OutdoorBuilder {
         fruitName: tc.fruit === 0xe63946 ? '紅蘋果 (Fresh Apple)' : '香甜柑橘 (Sweet Orange)',
         fruitIcon: tc.fruit === 0xe63946 ? '🍎' : '🍊',
         fruitState: 'on_tree',
+        respawnAt: 0,
         treeFruits
       };
       tGroup.traverse((c) => {
@@ -963,7 +967,8 @@ export class OutdoorBuilder {
         cz: bugCenters[b].z,
         angleOffset: b * 1.35,
         radius: 1.55,
-        speed: 0.95 + (b % 3) * 0.2
+        speed: 0.95 + (b % 3) * 0.2,
+        respawnAt: 0
       };
 
       this.flyingBugMeshes.push(bugGroup);

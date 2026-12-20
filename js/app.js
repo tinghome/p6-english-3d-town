@@ -8,7 +8,6 @@ import { HudController } from './ui/HudController.js';
 import { InterviewMissionModal } from './ui/InterviewMissionModal.js';
 import { ParentSummaryModal } from './ui/ParentSummaryModal.js';
 import { TownModals } from './ui/TownModals.js';
-import { getActivePlotCount } from './engine/OutdoorBuilder.js';
 
 function buildStageSlotMap(weekPack) {
   const map = {};
@@ -49,6 +48,7 @@ async function bootstrap() {
     gardenStages: town.gardenStages,
     equippedPetId: town.equippedPetId,
     equippedPetLevel: town.petsOwned?.[town.equippedPetId]?.level || 1,
+    resourceCooldowns: town.resourceCooldowns,
     stageSlotMap: buildStageSlotMap(activeWeek)
   });
 
@@ -158,19 +158,19 @@ async function bootstrap() {
       else if (near.type === 'villager_chat') townModals.openVillagerChat(near.villagerSlot);
       else if (near.type === 'my_home') engine.navigateToHome();
       else if (near.type === 'building_slot') openMissionBySlot(near.buildingSlot);
-      else if (near.type === 'tree') engine.shakeTree(near.treeRef);
-      else if (near.type === 'bug') townModals.catchRandomBug();
-      else if (near.type === 'fish') townModals.castFishingRod();
+      else if (near.type === 'tree') townModals.shakeFruitTree({ treeRef: near.treeRef });
+      else if (near.type === 'bug') townModals.catchRandomBug({ bugIndex: near.bugIndex });
+      else if (near.type === 'fish') townModals.castFishingRod({});
+      else if (near.type === 'plot') townModals.waterOrHarvestPlot(near.plotIndex);
       return;
     }
 
     const curTown = store.getTown();
     if (curTown.currentTool === 'rod') {
-      townModals.castFishingRod();
+      townModals.castFishingRod({});
     } else if (curTown.currentTool === 'water') {
-      const maxPlots = getActivePlotCount(curTown.outdoorLv);
-      const unwatered = curTown.gardenStages.slice(0, maxPlots).findIndex((s) => s < 3);
-      townModals.waterOrHarvestPlot(unwatered !== -1 ? unwatered : 0);
+      const nearPlot = engine.findNearbyGardenPlot(4.2);
+      townModals.waterOrHarvestPlot(nearPlot ? nearPlot.plotIndex : 0);
     } else if (curTown.currentTool === 'shovel') {
       if ((curTown.shovelCharges ?? 0) <= 0) {
         audio.playWrong();
@@ -192,9 +192,9 @@ async function bootstrap() {
           : `掘出【遠古寶石／鈴錢袋】！(+160 💰｜餘 ${curTown.shovelCharges} 次)`
       );
     } else if (curTown.currentTool === 'axe') {
-      engine.shakeTree();
+      townModals.shakeFruitTree({});
     } else {
-      townModals.catchRandomBug();
+      townModals.catchRandomBug({});
     }
   }
 
@@ -213,15 +213,16 @@ async function bootstrap() {
     audio.playBlip(580);
     hud.showToast(pet.icon, `【${pet.name} Lv.${lv}】開心轉圈：「${pet.soundText}」`);
   });
-  eventBus.on('action:bug', () => townModals.catchRandomBug());
-  eventBus.on('action:fish', () => townModals.castFishingRod());
-  eventBus.on('action:plot', ({ plotIndex }) => townModals.waterOrHarvestPlot(plotIndex));
+  eventBus.on('action:bug', (payload) => townModals.catchRandomBug(payload || {}));
+  eventBus.on('action:fish', (payload) => townModals.castFishingRod(payload || {}));
+  eventBus.on('action:tree', (payload) => townModals.shakeFruitTree(payload || {}));
+  eventBus.on('action:plot', ({ plotIndex, fromTap }) => townModals.waterOrHarvestPlot(plotIndex, { fromTap }));
   eventBus.on('proximity:changed', ({ target }) => hud.updateProximityUI(target));
 
   eventBus.on('action:tree_shake_start', () => audio.playPop());
   eventBus.on('action:tree_empty', () => {
     audio.playPop();
-    hud.showToast('🌳', '呢棵果樹已經摘晒啦！去商店答對 1 題英文題，全鎮果樹就會重新結滿鮮果！');
+    hud.showToast('⏳', '呢棵果樹已經摘過啦！需冷卻 8 小時後先會重新結滿鮮果（完成商店任務亦可提早恢復）。');
   });
   eventBus.on('action:tree_harvest', ({ fruitIcon, fruitName }) => {
     const t = store.getTown();

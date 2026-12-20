@@ -5,7 +5,11 @@ import {
   CRITTER_CATALOG,
   NPC_CATALOG,
   PET_CATALOG,
-  GACHA_COST_STARS
+  GACHA_COST_STARS,
+  TOOL_META,
+  RESPAWN_COOLDOWN_MS,
+  DAILY_HARVEST_LIMIT,
+  formatCooldownRemaining
 } from './GameStore.js';
 import { WeekPackLoader } from './WeekPackLoader.js';
 import { getActivePlotCount } from '../engine/OutdoorBuilder.js';
@@ -151,8 +155,8 @@ export class TownModals {
       this.openModal('fishing-modal');
     });
     document.getElementById('btn-close-fishing')?.addEventListener('click', () => this.closeModal('fishing-modal'));
-    document.getElementById('btn-modal-cast-rod')?.addEventListener('click', () => this.castFishingRod());
-    document.getElementById('btn-modal-shake-tree')?.addEventListener('click', () => this.engine.shakeTree());
+    document.getElementById('btn-modal-cast-rod')?.addEventListener('click', () => this.castFishingRod({}));
+    document.getElementById('btn-modal-shake-tree')?.addEventListener('click', () => this.shakeFruitTree({}));
 
     // Expand
     document.getElementById('btn-open-expand')?.addEventListener('click', () => {
@@ -215,6 +219,7 @@ export class TownModals {
     });
     document.getElementById('btn-close-garden')?.addEventListener('click', () => this.closeModal('garden-modal'));
     document.getElementById('btn-water-all')?.addEventListener('click', () => {
+      if (!this.ensureEquippedTool('water', '淋花／護理花圃')) return;
       const town = this.store.getTown();
       const maxPlots = getActivePlotCount(town.outdoorLv);
       if (town.waterDrops <= 0) {
@@ -250,7 +255,7 @@ export class TownModals {
       this.openModal('critters-modal');
     });
     document.getElementById('btn-close-critters')?.addEventListener('click', () => this.closeModal('critters-modal'));
-    document.getElementById('btn-catch-random')?.addEventListener('click', () => this.catchRandomBug());
+    document.getElementById('btn-catch-random')?.addEventListener('click', () => this.catchRandomBug({}));
 
     // Friends
     document.getElementById('btn-open-friends')?.addEventListener('click', () => {
@@ -636,10 +641,56 @@ export class TownModals {
     });
   }
 
+  ensureEquippedTool(requiredTool, actionLabel) {
+    const curTool = this.store.getTown().currentTool;
+    if (curTool === requiredTool) return true;
+
+    const reqMeta = TOOL_META[requiredTool] || { icon: '🔧', name: requiredTool };
+    const curMeta = TOOL_META[curTool] || { icon: '🔧', name: '其他工具' };
+    this.audio.playWrong();
+    if (this.engine.currentZone === 'outdoor' && !this.isAnyOpen()) {
+      document.getElementById('tool-drawer')?.classList.remove('hidden');
+      document.getElementById('btn-toggle-toolbag')?.setAttribute('aria-expanded', 'true');
+    }
+    this.hud.showToast(
+      reqMeta.icon,
+      `而家攞住【${curMeta.icon} ${curMeta.name}】！請先喺右下角「工具」揀選【${reqMeta.icon} ${reqMeta.name}】先可以${actionLabel}！`
+    );
+    return false;
+  }
+
+  checkDailyHarvestQuota(kind, actionLabel, icon) {
+    const q = this.store.getDailyHarvestStatus(kind);
+    if (q.remaining <= 0) {
+      this.audio.playWrong();
+      this.hud.showToast(
+        icon,
+        `今日${actionLabel}已達上限（${q.limit}/${q.limit} 次）！留返聽日再玩，先專心完成升中面試任務啦！`
+      );
+      return false;
+    }
+    return true;
+  }
+
   renderFishingModal() {
     const town = this.store.getTown();
     document.getElementById('modal-bait-count').textContent = String(town.fishBaits);
     document.getElementById('modal-fruit-count').textContent = String(town.fruitCount);
+
+    const fishQ = this.store.getDailyHarvestStatus('fish');
+    const treeQ = this.store.getDailyHarvestStatus('tree');
+    const castBtn = document.getElementById('btn-modal-cast-rod');
+    if (castBtn) {
+      castBtn.textContent = town.currentTool === 'rod'
+        ? `🎣 拋竿釣魚 (今日 ${fishQ.used}/${fishQ.limit})`
+        : '🔒 需先裝備魚竿';
+    }
+    const shakeBtn = document.getElementById('btn-modal-shake-tree');
+    if (shakeBtn) {
+      shakeBtn.textContent = town.currentTool === 'axe'
+        ? `🪓 搖樹摘果 (今日 ${treeQ.used}/${treeQ.limit})`
+        : '🔒 需先裝備斧頭';
+    }
 
     const listEl = document.getElementById('fish-list');
     listEl.innerHTML = '';
@@ -680,14 +731,38 @@ export class TownModals {
     });
   }
 
-  castFishingRod() {
+  castFishingRod({ fishIndex = null, tapPoint = null, fromTap = false } = {}) {
+    if (!this.ensureEquippedTool('rod', '釣魚')) return;
+    if (!this.checkDailyHarvestQuota('fish', '釣魚', '🎣')) return;
+
     const town = this.store.getTown();
     if (town.fishBaits <= 0) {
       this.audio.playWrong();
       this.hud.showToast('🐟', '魚餌用完啦！去商店答對 1 題英文題即送魚餌！');
       return;
     }
+
+    if (fromTap && Math.abs(this.engine.playerPos.z + 3.0) > 4.4) {
+      let dx = Math.max(-24, Math.min(24, tapPoint ? tapPoint.x : this.engine.playerPos.x));
+      if (Math.abs(dx) < 2.6) dx = dx >= 0 ? 3.6 : -3.6;
+      const dz = this.engine.playerPos.z >= -3.0 ? -0.55 : -5.45;
+      this.engine.input.planRouteTo(dx, dz, () => this.castFishingRod({ fishIndex }));
+      return;
+    }
+
+    const dep = this.engine.depleteFish(fishIndex, RESPAWN_COOLDOWN_MS);
+    if (!dep.ok) {
+      this.audio.playPop();
+      if (dep.reason === 'cooldown') {
+        this.hud.showToast('⏳', `河入面嘅魚暫時釣晒啦（需冷卻 8 小時，尚餘 ${formatCooldownRemaining(dep.remainingMs)} 重生）！`);
+      } else {
+        this.hud.showToast('🎣', '請先行去中央藍河河邊，再用【🎣 魚竿】拋竿釣魚！');
+      }
+      return;
+    }
+
     town.fishBaits -= 1;
+    this.store.recordHarvestInteraction('fish', 'fish', dep.fishIndex, dep.respawnAt);
     this.engine.triggerToolSwing();
     this.engine.triggerJumpFish();
 
@@ -700,20 +775,45 @@ export class TownModals {
     this.store.save();
     this.audio.playSuccess();
     this.hud.refreshAll();
-    this.hud.showToast(fish.icon, `Caught a ${fish.name}! (+${fish.bells} 💰｜餘 ${town.fishBaits} 魚餌)`);
+    const qAfter = this.store.getDailyHarvestStatus('fish');
+    this.hud.showToast(fish.icon, `釣到【${fish.name}】！(+${fish.bells} 💰｜今日釣魚 ${qAfter.used}/${qAfter.limit}｜8 小時後重生)`);
     if (!document.getElementById('fishing-modal').classList.contains('hidden')) {
       this.renderFishingModal();
     }
   }
 
-  catchRandomBug() {
+  catchRandomBug({ bugIndex = null, fromTap = false } = {}) {
+    if (!this.ensureEquippedTool('net', '捉昆蟲')) return;
+    if (!this.checkDailyHarvestQuota('bug', '捉昆蟲', '🦋')) return;
+
     const town = this.store.getTown();
     if (town.bugNets <= 0) {
       this.audio.playWrong();
       this.hud.showToast('🕸️', '捕蟲網用完啦！去商店答對 1 題英文題即送新捕蟲網！');
       return;
     }
+
+    if (fromTap && typeof bugIndex === 'number') {
+      const bugMesh = this.engine.outdoorBuilder.flyingBugMeshes[bugIndex];
+      if (bugMesh && bugMesh.visible && Math.hypot(this.engine.playerPos.x - bugMesh.position.x, this.engine.playerPos.z - bugMesh.position.z) > 4.6) {
+        this.engine.input.planRouteTo(bugMesh.userData.cx, bugMesh.userData.cz, () => this.catchRandomBug({ bugIndex }));
+        return;
+      }
+    }
+
+    const dep = this.engine.depleteBug(bugIndex, 4.8, RESPAWN_COOLDOWN_MS);
+    if (!dep.ok) {
+      this.audio.playPop();
+      if (dep.reason === 'cooldown') {
+        this.hud.showToast('⏳', `呢度嘅昆蟲已被捕獲（需冷卻 8 小時，尚餘 ${formatCooldownRemaining(dep.remainingMs)} 重生）！試下行去其他花叢搵蝴蝶啦！`);
+      } else {
+        this.hud.showToast('🦋', '附近見唔到蝴蝶／昆蟲！請先行近飛舞緊嘅蝴蝶旁邊再揮動捕蟲網！');
+      }
+      return;
+    }
+
     town.bugNets -= 1;
+    this.store.recordHarvestInteraction('bug', 'bugs', dep.bugIndex, dep.respawnAt);
     this.engine.triggerToolSwing();
 
     // Night mode gives a strong bonus chance for Firefly!
@@ -731,27 +831,83 @@ export class TownModals {
     this.store.save();
     this.audio.playSuccess();
     this.hud.refreshAll();
-    this.hud.showToast(bug.icon, `Caught a ${bug.name}! (+${bug.bells} 💰｜餘 ${town.bugNets} 網)`);
+    const qAfter = this.store.getDailyHarvestStatus('bug');
+    this.hud.showToast(bug.icon, `捕獲【${bug.name}】！(+${bug.bells} 💰｜今日捉蟲 ${qAfter.used}/${qAfter.limit}｜8 小時後重生)`);
     if (!document.getElementById('critters-modal').classList.contains('hidden')) {
       this.renderCrittersModal();
     }
   }
 
-  waterOrHarvestPlot(plotIndex) {
+  shakeFruitTree({ treeRef = null, fromTap = false } = {}) {
+    if (!this.ensureEquippedTool('axe', '搖樹摘果')) return;
+    if (!this.checkDailyHarvestQuota('tree', '摘果', '🍎')) return;
+
+    if (fromTap && treeRef) {
+      const dist = Math.hypot(this.engine.playerPos.x - treeRef.position.x, this.engine.playerPos.z - treeRef.position.z);
+      if (dist > 3.8) {
+        this.engine.input.planRouteTo(treeRef.position.x, treeRef.position.z + 1.45, () => this.shakeFruitTree({ treeRef }));
+        return;
+      }
+    }
+
+    const dep = this.engine.depleteTree(treeRef, 4.0, RESPAWN_COOLDOWN_MS);
+    if (!dep.ok) {
+      this.audio.playPop();
+      if (dep.reason === 'cooldown') {
+        this.hud.showToast('⏳', `呢棵果樹已經摘過啦（需冷卻 8 小時，尚餘 ${formatCooldownRemaining(dep.remainingMs)} 重新結果）！去搵其他有果實嘅果樹啦！`);
+      } else {
+        this.hud.showToast('🪓', '請先行近有果實嘅果樹旁邊，再用【🪓 斧頭】搖樹摘果！');
+      }
+      return;
+    }
+
+    const town = this.store.getTown();
+    town.fruitCount += 3;
+    town.harvestBag += 1;
+    town.bells += 180;
+    this.store.recordHarvestInteraction('tree', 'trees', dep.treeIndex, dep.respawnAt);
+    this.store.save();
+    this.audio.playSuccess();
+    this.hud.refreshAll();
+    const qAfter = this.store.getDailyHarvestStatus('tree');
+    this.hud.showToast(dep.fruitIcon, `摘取咗 3 顆${dep.fruitName}！(+180 💰｜今日摘果 ${qAfter.used}/${qAfter.limit}｜8 小時後重生)`);
+    if (!document.getElementById('fishing-modal').classList.contains('hidden')) {
+      this.renderFishingModal();
+    }
+  }
+
+  waterOrHarvestPlot(plotIndex, { fromTap = false, fromModal = false } = {}) {
+    if (!this.ensureEquippedTool('water', '淋花／護理花圃')) return;
+
     const town = this.store.getTown();
     const meta = GARDEN_CATALOG[plotIndex];
     if (!meta) return;
 
+    if (!fromModal) {
+      const plotMesh = this.engine.outdoorBuilder.gardenPlotMeshes[plotIndex];
+      const dist = plotMesh ? Math.hypot(this.engine.playerPos.x - plotMesh.position.x, this.engine.playerPos.z - plotMesh.position.z) : Infinity;
+      if (fromTap && plotMesh && dist > 3.8) {
+        this.engine.input.planRouteTo(plotMesh.position.x, plotMesh.position.z + 0.95, () => this.waterOrHarvestPlot(plotIndex));
+        return;
+      }
+      if (!fromTap && (!plotMesh || dist > 4.2)) {
+        this.audio.playPop();
+        this.hud.showToast('🚿', '請先行去屋企東側嘅私家花圃旁邊，再用【🚿 水壺】淋花！');
+        return;
+      }
+    }
+
     const stage = town.gardenStages[plotIndex] ?? 0;
+    this.engine.triggerToolSwing();
     if (stage >= 3) {
-      town.gardenStages[plotIndex] = 1;
+      town.gardenStages[plotIndex] = 0;
       town.harvestBag += 1;
       town.bells += 120;
       this.store.save();
       this.audio.playSuccess();
       this.engine.syncGarden(town.outdoorLv, town.gardenStages, false);
       this.hud.refreshAll();
-      this.hud.showToast(meta.icon, `收成【${meta.name}】！(+120 💰 & +1 鮮花禮盒)`);
+      this.hud.showToast(meta.icon, `收成【${meta.name}】！(+120 💰 & +1 鮮花禮盒，已重置為種子待重新淋水)`);
     } else {
       if (town.waterDrops <= 0) {
         this.audio.playWrong();
@@ -956,6 +1112,13 @@ export class TownModals {
     document.getElementById('modal-water-count').textContent = String(town.waterDrops);
     document.getElementById('harvest-bag-count').textContent = String(town.harvestBag);
 
+    const waterAllBtn = document.getElementById('btn-water-all');
+    if (waterAllBtn) {
+      waterAllBtn.textContent = town.currentTool === 'water'
+        ? '🚿 一鍵淋水 (消耗水滴)'
+        : '🔒 需先裝備水壺';
+    }
+
     const listEl = document.getElementById('garden-plots-list');
     listEl.innerHTML = '';
     const maxPlots = getActivePlotCount(town.outdoorLv);
@@ -981,7 +1144,7 @@ export class TownModals {
       btn.className = `btn-3d ${stage >= 3 ? 'btn-green' : 'btn-blue'}`;
       btn.textContent = stage >= 3 ? '🌸 收成 (+120 💰)' : '💧 淋水灌溉';
       btn.addEventListener('click', () => {
-        this.waterOrHarvestPlot(idx);
+        this.waterOrHarvestPlot(idx, { fromModal: true });
         this.renderGardenModal();
       });
 
@@ -993,6 +1156,14 @@ export class TownModals {
   renderCrittersModal() {
     const town = this.store.getTown();
     document.getElementById('modal-nets-count').textContent = String(town.bugNets);
+
+    const bugQ = this.store.getDailyHarvestStatus('bug');
+    const catchBtn = document.getElementById('btn-catch-random');
+    if (catchBtn) {
+      catchBtn.textContent = town.currentTool === 'net'
+        ? `🕸️ 揮網捉蟲 (今日 ${bugQ.used}/${bugQ.limit})`
+        : '🔒 需先裝備捕蟲網';
+    }
 
     const listEl = document.getElementById('critters-list');
     listEl.innerHTML = '';
@@ -1122,8 +1293,10 @@ export class TownModals {
 
     this.store.resetAllSave();
     const town = this.store.getTown();
+    this.engine.setEquippedTool(town.currentTool);
     this.engine.syncRoom(town.indoorLv, town.furniture, true);
     this.engine.syncGarden(town.outdoorLv, town.gardenStages, true);
+    this.engine.applyResourceCooldowns(town.resourceCooldowns);
     this.engine.setCompanionPet(town.equippedPetId, 1);
     this.engine.setLightingMode(town.lightingMode);
     if (this.activePack) {

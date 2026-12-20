@@ -3,6 +3,11 @@ import { ROOM_CENTER_X, getIndoorDimensions } from './IndoorBuilder.js';
 
 const THREE = window.THREE;
 
+// Exact river & bridge bounds matching OutdoorBuilder.js (#buildRiverAndBridge)
+const RIVER_Z = -3.0;
+const RIVER_HALF_DEPTH = 2.35; // River & bridge side-wall Z span: [-5.35, -0.65]
+const BRIDGE_HALF_WIDTH = 2.15; // Safe walkable deck between stone railings: [-2.15, 2.15]
+
 export class InputAndNavigation {
   constructor(engine) {
     this.engine = engine;
@@ -118,15 +123,33 @@ export class InputAndNavigation {
   planRouteTo(destX, destZ, onReachCallback = null) {
     this.waypointQueue = [];
     this.playerTargetPos = null;
-    const riverZ = -3.0;
-    const pz = this.engine.playerPos.z;
-    const onOppositeSides = (pz > riverZ && destZ < riverZ) || (pz < riverZ && destZ > riverZ);
 
-    if (onOppositeSides) {
-      this.waypointQueue.push({ x: 0, z: pz > riverZ ? -0.5 : -5.5 });
-      this.waypointQueue.push({ x: 0, z: destZ > riverZ ? -0.5 : -5.5 });
+    if (Math.abs(destZ - RIVER_Z) < RIVER_HALF_DEPTH && Math.abs(destX) > BRIDGE_HALF_WIDTH) {
+      destZ = destZ >= RIVER_Z ? -0.55 : -5.45;
+    }
+
+    const px = this.engine.playerPos.x;
+    const pz = this.engine.playerPos.z;
+    const playerOnBridge = Math.abs(pz - RIVER_Z) < (RIVER_HALF_DEPTH + 0.05) && Math.abs(px) <= (BRIDGE_HALF_WIDTH + 0.35);
+    const destOnBridge = Math.abs(destZ - RIVER_Z) < RIVER_HALF_DEPTH && Math.abs(destX) <= BRIDGE_HALF_WIDTH;
+
+    if (playerOnBridge) {
+      if (!destOnBridge && Math.abs(destX) > BRIDGE_HALF_WIDTH) {
+        this.waypointQueue.push({ x: 0, z: destZ >= RIVER_Z ? -0.55 : -5.45 });
+      }
+    } else if (destOnBridge) {
+      this.waypointQueue.push({ x: 0, z: pz >= RIVER_Z ? -0.55 : -5.45 });
+    } else if ((pz > RIVER_Z && destZ < RIVER_Z) || (pz < RIVER_Z && destZ > RIVER_Z)) {
+      this.waypointQueue.push({ x: 0, z: pz > RIVER_Z ? -0.55 : -5.45 });
+      this.waypointQueue.push({ x: 0, z: destZ > RIVER_Z ? -0.55 : -5.45 });
     }
     this.waypointQueue.push({ x: destX, z: destZ, onReach: onReachCallback });
+  }
+
+  refreshProximity() {
+    if (this.engine.currentZone === 'outdoor') {
+      this.#checkOutdoorProximity();
+    }
   }
 
   walkToBuildingSlot(buildingSlot) {
@@ -197,6 +220,17 @@ export class InputAndNavigation {
     if (intersects.length === 0) return;
 
     for (const hit of intersects) {
+      let isHidden = false;
+      let visCheck = hit.object;
+      while (visCheck && visCheck !== this.engine.outdoorGroup && visCheck !== this.engine.roomGroup) {
+        if (!visCheck.visible) {
+          isHidden = true;
+          break;
+        }
+        visCheck = visCheck.parent;
+      }
+      if (isHidden) continue;
+
       let obj = hit.object;
       while (obj) {
         const u = obj.userData || {};
@@ -213,14 +247,11 @@ export class InputAndNavigation {
           return;
         }
         if (u.isBug) {
-          this.engine.toolSwingTimer = 1.0;
-          this.engine.eventBus.emit('action:bug', { bugIndex: u.bugIndex });
+          this.engine.eventBus.emit('action:bug', { bugIndex: u.bugIndex, fromTap: true });
           return;
         }
         if (u.isPondFish) {
-          this.engine.toolSwingTimer = 1.0;
-          this.engine.jumpingFishTimer = 1.0;
-          this.engine.eventBus.emit('action:fish', {});
+          this.engine.eventBus.emit('action:fish', { fishIndex: typeof u.fishIndex === 'number' ? u.fishIndex : null, tapPoint: hit.point, fromTap: true });
           return;
         }
         if (u.isMyHome) {
@@ -229,12 +260,11 @@ export class InputAndNavigation {
         }
         if (u.isFruitTree) {
           const tRef = u.treeGroupRef || obj;
-          this.engine.shakeTree(tRef);
+          this.engine.eventBus.emit('action:tree', { treeRef: tRef, fromTap: true });
           return;
         }
         if (typeof u.plotIndex === 'number') {
-          this.engine.toolSwingTimer = 1.0;
-          this.engine.eventBus.emit('action:plot', { plotIndex: u.plotIndex });
+          this.engine.eventBus.emit('action:plot', { plotIndex: u.plotIndex, fromTap: true });
           return;
         }
         if (u.furnitureId) {
@@ -318,8 +348,20 @@ export class InputAndNavigation {
         let nextX = Math.max(-30, Math.min(30, p.x + vx));
         let nextZ = Math.max(-26, Math.min(37, p.z + vz));
 
-        if (Math.abs(nextZ + 3.0) < 1.9 && Math.abs(nextX) > 2.65) {
-          nextZ = p.z;
+        // 1) Lateral bridge railing block: while standing on the bridge Z-band, clamp X strictly between stone walls
+        if (Math.abs(p.z - RIVER_Z) < RIVER_HALF_DEPTH && Math.abs(nextX) > BRIDGE_HALF_WIDTH) {
+          nextX = Math.max(-BRIDGE_HALF_WIDTH, Math.min(BRIDGE_HALF_WIDTH, nextX));
+        }
+
+        // 2) Longitudinal riverbank block: while outside the bridge X-corridor, prevent Z from crossing into river
+        if (Math.abs(nextZ - RIVER_Z) < RIVER_HALF_DEPTH && Math.abs(nextX) > BRIDGE_HALF_WIDTH) {
+          if (Math.abs(p.z - RIVER_Z) >= RIVER_HALF_DEPTH) {
+            nextZ = p.z >= RIVER_Z
+              ? Math.max(RIVER_Z + RIVER_HALF_DEPTH, nextZ)
+              : Math.min(RIVER_Z - RIVER_HALF_DEPTH, nextZ);
+          } else {
+            nextX = Math.max(-BRIDGE_HALF_WIDTH, Math.min(BRIDGE_HALF_WIDTH, nextX));
+          }
         }
 
         if (nextX > -2.65 && nextX < 2.65 && nextZ > 23.25 && nextZ < 27.35) {
@@ -350,15 +392,17 @@ export class InputAndNavigation {
         }
 
         p.set(nextX, 0, nextZ);
+        const bridgeLift = (Math.abs(p.x) <= BRIDGE_HALF_WIDTH + 0.25 && Math.abs(p.z - RIVER_Z) < RIVER_HALF_DEPTH + 0.1) ? 0.24 : 0;
         this.engine.playerRotationY = Math.atan2(vx, vz);
-        avatar.position.set(p.x, Math.abs(Math.sin(t * 15)) * 0.16, p.z);
+        avatar.position.set(p.x, bridgeLift + Math.abs(Math.sin(t * 15)) * 0.16, p.z);
         avatar.rotation.y = this.engine.playerRotationY;
         const stride = Math.sin(t * 16) * 0.35;
         if (avatar.userData.legL) avatar.userData.legL.position.z = stride * 0.4;
         if (avatar.userData.legR) avatar.userData.legR.position.z = -stride * 0.4;
         if (avatar.userData.armL) avatar.userData.armL.rotation.x = -stride;
       } else {
-        avatar.position.set(this.engine.playerPos.x, 0, this.engine.playerPos.z);
+        const bridgeLift = (Math.abs(this.engine.playerPos.x) <= BRIDGE_HALF_WIDTH + 0.25 && Math.abs(this.engine.playerPos.z - RIVER_Z) < RIVER_HALF_DEPTH + 0.1) ? 0.24 : 0;
+        avatar.position.set(this.engine.playerPos.x, bridgeLift, this.engine.playerPos.z);
         if (avatar.userData.legL) avatar.userData.legL.position.z = 0;
         if (avatar.userData.legR) avatar.userData.legR.position.z = 0;
         if (avatar.userData.armL) avatar.userData.armL.rotation.x = 0;
@@ -496,41 +540,145 @@ export class InputAndNavigation {
     }
 
     if (!target) {
-      for (const tr of this.engine.outdoorBuilder.allFruitTrees) {
-        if (Math.hypot(px - tr.position.x, pz - tr.position.z) < 2.9) {
+      const tool = this.engine.currentTool;
+      const hasVisibleFish = this.engine.outdoorBuilder.pondFishMeshes.some((f) => f.visible);
+
+      // 1) Prioritize interactive resources matching the currently equipped tool
+      if (tool === 'axe') {
+        let bestTree = null;
+        let bestDist = Infinity;
+        for (const tr of this.engine.outdoorBuilder.allFruitTrees) {
+          const d = Math.hypot(px - tr.position.x, pz - tr.position.z);
+          if (d < 3.4 && d < bestDist) {
+            bestTree = tr;
+            bestDist = d;
+          }
+        }
+        if (bestTree) {
+          const isEmpty = bestTree.userData.fruitState === 'harvested';
           target = {
             type: 'tree',
-            treeRef: tr,
-            icon: tr.userData.fruitIcon || '🍎',
-            bubbleText: `${tr.userData.fruitIcon || '🍎'} 搖樹摘${tr.userData.fruitName || '果子'}`,
-            ctaLabel: '搖樹摘果子'
+            treeRef: bestTree,
+            requiredTool: 'axe',
+            icon: isEmpty ? '⏳' : (bestTree.userData.fruitIcon || '🍎'),
+            bubbleText: isEmpty ? '⏳ 果樹冷卻生長中（8小時重生）' : `${bestTree.userData.fruitIcon || '🍎'} 揮斧頭搖樹摘${bestTree.userData.fruitName || '果子'}`,
+            ctaLabel: isEmpty ? '果樹冷卻中' : '搖樹摘果子'
           };
-          break;
         }
-      }
-    }
-
-    if (!target) {
-      for (const bug of this.engine.outdoorBuilder.flyingBugMeshes) {
-        if (Math.hypot(px - bug.position.x, pz - bug.position.z) < 3.2) {
+      } else if (tool === 'net') {
+        let bestBug = null;
+        let bestDist = Infinity;
+        for (const bug of this.engine.outdoorBuilder.flyingBugMeshes) {
+          if (!bug.visible) continue;
+          const d = Math.hypot(px - bug.position.x, pz - bug.position.z);
+          if (d < 3.8 && d < bestDist) {
+            bestBug = bug;
+            bestDist = d;
+          }
+        }
+        if (bestBug) {
           target = {
             type: 'bug',
+            bugIndex: bestBug.userData.bugIndex,
+            requiredTool: 'net',
             icon: '🦋',
-            bubbleText: '🦋 揮網捉蝴蝶 / 昆蟲',
+            bubbleText: '🦋 揮捕蟲網捉蝴蝶／昆蟲',
             ctaLabel: '揮網捉昆蟲'
           };
-          break;
+        }
+      } else if (tool === 'rod') {
+        if (Math.abs(pz - RIVER_Z) < 3.8) {
+          target = {
+            type: 'fish',
+            requiredTool: 'rod',
+            icon: hasVisibleFish ? '🎣' : '⏳',
+            bubbleText: hasVisibleFish ? '🎣 河邊拋魚竿釣魚' : '⏳ 河魚冷卻重生中（8小時重生）',
+            ctaLabel: hasVisibleFish ? '河邊拋竿釣魚' : '河魚冷卻中'
+          };
+        }
+      } else if (tool === 'water') {
+        let bestPlot = null;
+        let bestDist = Infinity;
+        for (const plotMesh of this.engine.outdoorBuilder.gardenPlotMeshes) {
+          const d = Math.hypot(px - plotMesh.position.x, pz - plotMesh.position.z);
+          if (d < 3.0 && d < bestDist) {
+            bestPlot = plotMesh;
+            bestDist = d;
+          }
+        }
+        if (bestPlot) {
+          target = {
+            type: 'plot',
+            plotIndex: bestPlot.userData.plotIndex,
+            requiredTool: 'water',
+            icon: '🚿',
+            bubbleText: '🚿 用水壺淋花／收成花圃',
+            ctaLabel: '淋花／收成'
+          };
         }
       }
-    }
 
-    if (!target && Math.abs(pz + 3.0) < 3.6) {
-      target = {
-        type: 'fish',
-        icon: '🎣',
-        bubbleText: '🎣 河邊拋竿釣魚',
-        ctaLabel: '河邊拋竿釣魚'
-      };
+      // 2) Guide user when standing beside an available resource with a mismatched tool
+      if (!target && tool !== 'shovel') {
+        for (const bug of this.engine.outdoorBuilder.flyingBugMeshes) {
+          if (!bug.visible) continue;
+          if (Math.hypot(px - bug.position.x, pz - bug.position.z) < 3.0) {
+            target = {
+              type: 'bug',
+              bugIndex: bug.userData.bugIndex,
+              requiredTool: 'net',
+              toolMismatch: true,
+              icon: '🕸️',
+              bubbleText: '🔒 請切換【🕸️ 捕蟲網】捉昆蟲',
+              ctaLabel: '需換捕蟲網'
+            };
+            break;
+          }
+        }
+      }
+      if (!target && tool !== 'shovel') {
+        for (const tr of this.engine.outdoorBuilder.allFruitTrees) {
+          if (tr.userData.fruitState === 'harvested') continue;
+          if (Math.hypot(px - tr.position.x, pz - tr.position.z) < 2.9) {
+            target = {
+              type: 'tree',
+              treeRef: tr,
+              requiredTool: 'axe',
+              toolMismatch: true,
+              icon: '🪓',
+              bubbleText: '🔒 請切換【🪓 斧頭】搖樹摘果',
+              ctaLabel: '需換斧頭'
+            };
+            break;
+          }
+        }
+      }
+      if (!target && tool !== 'shovel') {
+        for (const plotMesh of this.engine.outdoorBuilder.gardenPlotMeshes) {
+          if (Math.hypot(px - plotMesh.position.x, pz - plotMesh.position.z) < 2.5) {
+            target = {
+              type: 'plot',
+              plotIndex: plotMesh.userData.plotIndex,
+              requiredTool: 'water',
+              toolMismatch: true,
+              icon: '🚿',
+              bubbleText: '🔒 請切換【🚿 水壺】淋花',
+              ctaLabel: '需換水壺'
+            };
+            break;
+          }
+        }
+      }
+      if (!target && tool !== 'shovel' && Math.abs(pz - RIVER_Z) < 3.3 && Math.abs(px) > BRIDGE_HALF_WIDTH && hasVisibleFish) {
+        target = {
+          type: 'fish',
+          requiredTool: 'rod',
+          toolMismatch: true,
+          icon: '🎣',
+          bubbleText: '🔒 請切換【🎣 魚竿】釣魚',
+          ctaLabel: '需換魚竿'
+        };
+      }
     }
 
     this.engine.setNearInteractiveTarget(target);
