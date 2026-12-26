@@ -1,4 +1,4 @@
-const CACHE_NAME = 'p6-eng-town-v2.3-voice-rewards-20261220';
+const CACHE_NAME = 'p6-eng-town-v2-3-20261227';
 
 const CORE_ASSETS = [
   './',
@@ -26,6 +26,7 @@ const CORE_ASSETS = [
   './data/weeks/manifest.json',
   './data/weeks/week_01.json',
   './data/weeks/week_02.json',
+  './data/weeks/week_03.json',
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',
   './assets/icon-512.png',

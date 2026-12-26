@@ -1,0 +1,1044 @@
+{
+  "id": "week_03",
+  "weekNumber": 3,
+  "title": "Week 3：社區關愛、跨代共融與公共禮儀",
+  "shortLabel": "🗓️ Week 3",
+  "themeFocus": "Part i 自然連讀與 -ed/-s 發音｜Part ii 雙重視角（個人＋管理方）分析社區難題",
+  "weekendParentTips": [
+    {
+      "title": "英語個人「社區關愛」追問模擬（Part i）",
+      "prompt": "Parent asks in English: 'How can young students make public places or residential estates friendlier for elderly neighbours?'",
+      "coachPoint": "引導學生用 3 步結構（立場 ➔ 具體社區或學校服務例子 ➔ 對跨代共融嘅得著），語調保持溫暖真誠，避免只講口號 'We should help the elderly'。"
+    },
+    {
+      "title": "粵語小組「雙重視角」拆解練習（Part ii）",
+      "prompt": "同學生討論「港鐵讓座誤會」或「社區圖書館長幼朗讀時段」：家長先扮演語氣急躁主張強硬方法嘅組員，學生需保持微笑零嘆氣，並同時從『個人／學生角度』同『管理處／職員角度』提出折衷方案。",
+      "coachPoint": "檢查有否先覆述隊友具體理據先再肯定（禁講「你講得好好」），以及有無主動點名邀請安靜組員加入討論。"
+    },
+    {
+      "title": "英語朗讀「自然連讀＋尾音」抽查（135–170 字）",
+      "prompt": "請學生以慢 15% 穩定語速朗讀 Day 1、Day 3 或 Day 5 短文，特別留意子音接母音自然連讀（例如 gather inside、glides across），同時咬清 -ed、-s 及 th 尾音。",
+      "coachPoint": "提醒遇 // 意群停頓半秒換氣，每句讀完輕輕抬頭望考官微笑，切忌低頭搶快。"
+    }
+  ],
+  "bookshelfTips": [
+    "🔗 自然連讀小秘訣：前字子音遇後字母音要順滑輕連（如 check_and_ask、walk_along），但字尾 -ed/-s 絕不可吞音！",
+    "🗣️ 社區關愛回答切入：講一件具體小行動（放大字體、輕放書包、寫繪本推介卡），比講大口號打動考官十倍！",
+    "⚖️ 粵語雙重視角必殺技：面對社區難題，同時諗「個人／學生可以點做」＋「屋苑／港鐵／圖書館管理方點配合」即見大局觀！",
+    "🎯 拒絕空泛讚美：講「我好同意黃同學提到【具體重點】，如果由管理處角度配合……」展示真正傾聽同協作。",
+    "😊 被指責或打斷時：放鬆膊頭、自然微笑、零嘆氣！先接納對方背後關心嘅合理原因，再溫和提出降溫解法。",
+    "🎀 進退場禮儀加分位：敲門問好、挺直雙腳平放、禮貌請考官重複、完結雙手輕扶椅子推入枱底先微笑道別！"
+  ],
+  "oralDialogues": [
+    {
+      "id": "W03_WARM_DEER",
+      "villagerSlot": "deer",
+      "lang": "en-GB",
+      "speech": "Good morning, {{playerName}}! Before entering {{targetSchoolLabel}}, let us warm up in English: 'What is one simple polite habit that makes busy public transport calmer for everyone?'",
+      "choices": [
+        {
+          "text": "'Lowering headphone volume and stepping aside at the doors make shared rides smoother—just like keeping order during {{leadershipTag}}, small considerate habits prevent stress.'",
+          "correct": true,
+          "replyZh": "清晰貼地又有層次！即時舉出兩個具體乘車禮儀再自然連結個人經歷，語氣平穩大方！(+120 💰)",
+          "modelSpeech": "Lowering headphone volume and stepping aside near the doors make shared rides much smoother. Just like keeping order calmly during school duties, small considerate habits help everyone travel without stress."
+        },
+        {
+          "text": "'People should always be polite and follow the rules on trains so Hong Kong looks nice.'",
+          "correct": false,
+          "replyZh": "太籠統似背口號啦！試下講一兩個具體日常動作（例如校細耳機音量、企埋一邊唔塞門口），印象分即刻倍增！",
+          "modelSpeech": "Lowering headphone volume and stepping aside near the doors make shared rides much smoother. Just like keeping order calmly during school duties, small considerate habits help everyone travel without stress."
+        }
+      ]
+    },
+    {
+      "id": "W03_WARM_SQUIRREL",
+      "villagerSlot": "squirrel",
+      "lang": "zh-HK",
+      "speech": "早晨 {{playerName}}！假設小組傾緊「港鐵讓座誤會」，有組員大聲話「學生即刻企起身道歉咪算囉，洗乜煩！」，你點樣保持微笑並帶出雙重視角？",
+      "choices": [
+        {
+          "text": "「陳同學好希望快啲平息爭執，呢份出發點好體貼！不過除咗學生冷靜解釋身體狀況或禮貌讓座，港鐵職員亦可以幫忙勸喻同廣播提醒，咁個人同管理方配合就更公道安全！」",
+          "correct": true,
+          "replyZh": "情商同視野都滿分！先肯認對方想平息爭執嘅好意，再拉闊到「學生＋港鐵職員」雙重視角，零嘆氣零對立！(+120 💰)",
+          "modelSpeech": "陳同學好希望快啲平息爭執，呢份出發點好體貼。不過除咗學生冷靜溝通同保持禮貌之外，港鐵職員亦可以從旁調停同廣播提醒互諒，個人同管理方雙向配合會更公道安全。"
+        },
+        {
+          "text": "「唔啱呀！如果學生真係唔舒服呢，點解要亂道歉？你根本無幫學生諗過。」",
+          "correct": false,
+          "replyZh": "語氣太急太否定組員啦！記得先微笑肯定對方關心和平解決嘅用心，再補充隱形需要同職員配合角度！",
+          "modelSpeech": "陳同學好希望快啲平息爭執，呢份出發點好體貼。不過除咗學生冷靜溝通同保持禮貌之外，港鐵職員亦可以從旁調停同廣播提醒互諒，個人同管理方雙向配合會更公道安全。"
+        }
+      ]
+    }
+  ],
+  "missions": [
+    {
+      "id": "W03_M1",
+      "num": 1,
+      "dayLabel": "Day 1",
+      "buildingSlot": "shop_1",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "1.跨代數碼館",
+      "shopName": "1. 跨代數碼安全館",
+      "signSubtitle": "防騙朗讀與連讀實戰",
+      "missionTitle": "Day 1｜Part i 英語個人面見：教導長者安全使用手機銀行",
+      "icon": "📱",
+      "npcKey": "barnaby",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣讀出自然連讀＋溫暖同理心？",
+        "whyAsked": "跨代共融與數碼安全貼近香港社區日常。考官透過你朗讀同追問，同時測試你嘅發音連貫度（Connected Speech ＋ -ed/-s 尾音）同面對長者時有無耐性。",
+        "howToStructure": "① 掃視連讀位（如 gather inside、pause, check, and ask）與難字尾音 ② 用慢 15% 穩定語速朗讀，遇 // 意群停半拍 ③ 追問運用「立場 ➔ 具體教長者小經驗／步驟 ➔ 社區價值」三步回答。",
+        "keyReminder": "讀到三個冷靜步驟 'pause, check, and ask' 時刻意拉清晰停頓，展現領袖表達節奏！"
+      },
+      "notes": [
+        {
+          "icon": "🔗",
+          "title": "自然連讀與尾音平衡",
+          "body": "留意 gather inside、thanked the teenagers 等自然過渡，同時必讀清 enlarges (/ɪz/)、worried (/d/)、pressed (/t/) 同 thoughtful (/θ/)。",
+          "highlight": "連讀要順滑，但切忌吞掉動詞過去式或複數尾音！"
+        },
+        {
+          "icon": "💛",
+          "title": "講「教長者」重細節不空談",
+          "body": "避免只講 'Be nice to old people'；改講 'enlarge the font size', 'sit at eye level', 'draw clear reminder cards' 即顯真誠貼地！",
+          "highlight": "具體操作細節令考官相信你真係識照顧人！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Patient Steps on a Bright Screen",
+        "passagePlain": "Every Friday afternoon, student volunteers gather inside our estate community hall to help elderly neighbours navigate modern smartphone apps safely. Recently, several retired residents worried nervously after receiving deceptive text messages demanding urgent bank transfers. Instead of rushing through complicated menus, each student sits quietly beside one senior resident, enlarges the screen text, and explains warning signs in warm, steady tones. Together, they practise spotting suspicious web links, protecting private passwords, and verifying unfamiliar callers before clicking anything quickly. One thoughtful volunteer drew simple reminder cards showing three calm steps: pause, check, and ask a trusted family member. Within a month, the elders pressed buttons with renewed confidence and thanked the teenagers enthusiastically for their patience. Sharing digital safety knowledge bridges generations, protects vulnerable neighbours from clever scams, and proves that genuine community care begins whenever young citizens slow down, listen closely, and guide others respectfully.",
+        "passageChunked": "Every Friday afternoon, // student volunteers gather inside our estate community hall // to help elderly neighbours navigate modern smartphone apps safely. // Recently, // several retired residents worried nervously // after receiving deceptive text messages // demanding urgent bank transfers. // Instead of rushing through complicated menus, // each student sits quietly beside one senior resident, // enlarges the screen text, // and explains warning signs in warm, steady tones. // Together, // they practise spotting suspicious web links, // protecting private passwords, // and verifying unfamiliar callers before clicking anything quickly. // One thoughtful volunteer drew simple reminder cards // showing three calm steps: // pause, check, // and ask a trusted family member. // Within a month, // the elders pressed buttons with renewed confidence // and thanked the teenagers enthusiastically for their patience. // Sharing digital safety knowledge bridges generations, // protects vulnerable neighbours from clever scams, // and proves that genuine community care begins // whenever young citizens slow down, // listen closely, // and guide others respectfully.",
+        "targetSecRange": [
+          52,
+          88
+        ],
+        "trickyWords": [
+          {
+            "word": "worried",
+            "phonetic": "/ˈwʌr.id/",
+            "category": "字尾 -ed (/d/)",
+            "tip": "重音第一音節，尾音輕柔收濁音 /d/，唔好讀成三音節或漏掉 d。"
+          },
+          {
+            "word": "enlarges",
+            "phonetic": "/ɪnˈlɑː.dʒɪz/",
+            "category": "第三人稱單數 -es (/ɪz/)",
+            "tip": "ge 結尾加 -s 必須多讀一個清楚 /ɪz/ 音節，切勿吞成單數。"
+          },
+          {
+            "word": "thoughtful",
+            "phonetic": "/ˈθɔːt.fəl/",
+            "category": "咬舌音 th",
+            "tip": "字首舌尖輕伸牙齒間送氣發清音 /θ/，唔好讀成 'foughtful'。"
+          },
+          {
+            "word": "pressed",
+            "phonetic": "/prest/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "清音 ss 後接清脆 /t/，讀成單音節唔好拖成 press-ed。"
+          },
+          {
+            "word": "enthusiastically",
+            "phonetic": "/ɪnˌθjuː.ziˈæs.tɪ.kəl.i/",
+            "category": "th ＋ 多音節字重音",
+            "tip": "第二音節咬舌 /θ/，主要重音穩落 -AS-，放慢拆段讀最清晰！"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W03_M1_Q1",
+          "question": "In the passage, volunteers paused and enlarged screen text instead of rushing. Why is patience especially important when teaching elderly neighbours technology?",
+          "coachHints": {
+            "standpoint": "In my view, patience helps elderly learners feel respected and brave enough to ask questions instead of feeling embarrassed.",
+            "personalExample": "Just like guiding younger pupils step by step during {{leadershipTag}}, slowing down, pointing calmly, and letting senior neighbours practise tapping each button themselves builds real memory and trust.",
+            "takeaway": "When we teach at the learner's pace, useful technology becomes friendly rather than frightening."
+          },
+          "sampleResponse": "In my view, patience helps elderly neighbours feel respected rather than rushed or embarrassed when learning new apps. Just as I slow down and demonstrate calmly when guiding younger schoolmates, letting senior citizens practise each step gently builds real confidence. Teaching at their pace turns unfamiliar smartphones into helpful everyday tools."
+        },
+        {
+          "id": "W03_M1_Q2",
+          "question": "What is one simple safety rule you would tell a grandparent before they tap a link inside an unexpected text message?",
+          "coachHints": {
+            "standpoint": "I would advise them never to click urgent links or share one-time passwords before double-checking with someone they trust.",
+            "personalExample": "For example, during {{stemAchievementTag}} or daily computer use, verifying unfamiliar sources first always prevents costly mistakes; a simple 'pause, check, and ask' card keeps that habit easy to remember.",
+            "takeaway": "Taking ten extra seconds to verify protects both personal savings and peace of mind."
+          },
+          "sampleResponse": "I would remind my grandparent to follow three calm steps: pause, check, and ask before tapping any urgent message link. Real banks never demand instant transfers or secret one-time passwords by text. Verifying unexpected messages with a family member or calling the official hotline protects both their savings and peace of mind."
+        },
+        {
+          "id": "W03_M1_Q3",
+          "question": "Do you think students also gain something valuable by volunteering with senior citizens? Explain with a reason.",
+          "coachHints": {
+            "standpoint": "Yes, intergenerational volunteering teaches teenagers far more than technical skills alone—it deepens empathy and listening maturity.",
+            "personalExample": "While younger people share digital tips, older neighbours share rich life wisdom, calm perspective, and stories about our community's history.",
+            "takeaway": "Learning from both directions helps build a warmer, more united neighbourhood."
+          },
+          "sampleResponse": "Yes, definitely. When students volunteer with senior citizens, both generations learn from each other. While we share practical digital safety tips, elderly neighbours offer real life stories, calm judgement, and warm encouragement. That two-way exchange teaches young people deeper empathy and makes the whole community stronger."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀時我有注意自然連讀，並讀清 worried / enlarges / thoughtful / pressed / enthusiastically",
+        "回答追問時我有具體講出「放大字體／先停再查／讓對方親手試」等真實做法",
+        "我有自然微笑望住前方或鏡頭，展現關愛長者嘅溫和氣質"
+      ]
+    },
+    {
+      "id": "W03_M2",
+      "num": 2,
+      "dayLabel": "Day 2",
+      "buildingSlot": "shop_2",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "2.防騙義工議廳",
+      "shopName": "2. 長幼防騙議事廳",
+      "signSubtitle": "屋苑工作坊雙重視角討論",
+      "missionTitle": "Day 2｜Part ii 粵語小組討論：設計屋苑長幼防騙工作坊",
+      "icon": "🛡️",
+      "npcKey": "mochi",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣運用「個人＋管理方」雙重視角設計活動？",
+        "whyAsked": "屋苑防騙非常貼地，考官想睇學生識唔識同時兼顧「青少年義工可以點做（互動教學）」同「屋苑管理處／警務機構點配合（場地信任與長效宣傳）」，而唔係只靠派一張傳單。",
+        "howToStructure": "① 先具體肯定隊友建議嘅長者友善設計 ② 遇陳同學嫌長者唔會聽或話太麻煩，保持微笑零嘆氣拆解 ③ 主動邀請安靜林同學補充管理處合作點子 ④ 整合雙重視角總結。",
+        "keyReminder": "講到防騙方法時記得簡單易記（例如口訣＋角色扮演模擬），展示你真係有為長者設身處地著想！"
+      },
+      "notes": [
+        {
+          "icon": "🎭",
+          "title": "義工個人層面：趣味易記",
+          "body": "用「情景角色扮演」、大字體漫畫提示卡同「停・查・問」口訣代替悶人講座，長者即場學得更投入。",
+          "highlight": "把複雜科技講到淺白好玩先係真溝通高手！"
+        },
+        {
+          "icon": "🏢",
+          "title": "屋苑管理處層面：建立信任",
+          "body": "單靠小朋友未必令長者即信，配合管理處貼通知、喺大堂設諮詢枱及聯同社區中心派發防騙貼紙，雙管齊下最有效。",
+          "highlight": "提得出「個人＋管理方」合作立刻展現大局思維！",
+          "isHighlight": true
+        }
+      ],
+      "discussionPrompt": "討論題目：「屋苑走廊或公園出現長者被詐騙短訊誤導情況，青少年義工隊可以點樣設計長幼防騙工作坊？」",
+      "brainstormAngles": [
+        "🙋 義工教學設計：大字體圖卡、廣東話口訣（先停、查證、問家人）、一對一模擬收短訊練習",
+        "🏢 屋苑管理處配合：於大堂告示板同公園涼亭預告活動、提供安全場地及官方防騙熱線貼紙",
+        "👨‍👩‍👧 家屬延伸支援：整一張可貼喺雪櫃門嘅求助卡，等長者平日遇事第一時間有方法聯絡家人"
+      ],
+      "peers": {
+        "supportive": {
+          "name": "黃同學 (友善型)",
+          "avatar": "🐶",
+          "trait": "構思生動易明嘅長者模擬互動環節"
+        },
+        "dominant": {
+          "name": "陳同學 (搶話型)",
+          "avatar": "🦁",
+          "trait": "心急覺得講座太悶，不如印傳單派完算數"
+        },
+        "quiet": {
+          "name": "林同學 (安靜型)",
+          "avatar": "🐰",
+          "trait": "細心諗緊管理處點配合先令長者放心參與"
+        }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定並接力深化",
+          "speakerRole": "supportive",
+          "peerSpeech": "「我覺得工作坊唔好只係坐喺度講書，可以用真實詐騙短訊做個小劇場，一對一教公公婆婆點樣睇穿假連結，咁佢哋一定記得更牢！」",
+          "coachPrompt": "輪到 {{playerName}} 回應！請先精準肯定黃同學嘅具體亮點，再補充義工配合細節：",
+          "choices": [
+            {
+              "text": "「好讚賞你講得咁有趣！咁我自己準備咗三個防騙步驟想介紹俾大家聽：第一唔好覆、第二問家人、第三報警。」",
+              "quality": "vague",
+              "feedback": "⚠️ 「讚賞你講得咁有趣」太籠統，無覆述人哋『小劇場＋一對一模擬假連結』嘅好處，就急住跳去背自己三點。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「我好同意黃同學提議用『小劇場加一對一模擬』幫長者睇穿假連結，咁樣真係比乾巴巴聽講座深刻好多！順住呢個形式，義工仲可以整張大字體『停・查・問』口訣卡俾佢哋即場跟住練習。」",
+              "quality": "best",
+              "feedback": "✅ 非常出色！精準覆述『小劇場＋一對一模擬』並講清點解有效，再順滑補上大字體口訣卡，互動同實用兼備！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「演小劇場好麻煩又要背稿喎，我覺得直接派小冊子叫佢哋自己返屋企睇仲快啲。」",
+              "quality": "weak",
+              "feedback": "⚠️ 過快否定隊友創意，而且長者睇細字小冊子未必容易吸收重點。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好同意黃同學提議用小劇場加一對一模擬教長者辨識假連結，比單純聽講座深刻得多！配合呢個形式，我哋仲可以整張大字體停查問口訣卡，等佢哋一邊玩一邊記得。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 被打斷嫌麻煩時：保持微笑・零嘆氣化解",
+          "speakerRole": "dominant",
+          "peerSpeech": "「哎呀搞咩工作坊啫！啲長者坐唔定又未必肯出嚟聽後生仔講嘢啦，不如喺公園派疊傳單收工仲慳時間！」",
+          "smileCue": "😊 情緒教練提醒：陳同學語氣好急兼打斷你否定工作坊，記得放鬆膊頭、微笑點頭、零嘆氣！接納佢提醒嘅「長者未必肯坐定嚟聽」現實難點。",
+          "coachPrompt": "{{playerName}} 點樣微笑接住陳同學對「參與度」嘅真實擔憂，再用管理方配合化解？",
+          "choices": [
+            {
+              "text": "（皺眉微嘆氣）「如果只係派傳單就等於敷衍交差啦，人哋會即刻丟落垃圾桶，完全無意義喎。」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣加話人『敷衍／無意義』容易觸發正面衝突，會即時喺小組禮儀分扣分！",
+              "bonusStar": 0
+            },
+            {
+              "text": "（微笑點頭）「陳同學提醒得非常現實——長者有時真係怕聽悶講座或者唔放心陌生青少年！正正因為咁，我哋唔搞長講座，改為喺公園涼亭設 15 分鐘流動輕鬆攤位，再邀請屋苑管理處事前出通告兼派員陪同，長者就安心又肯停低傾！」",
+              "quality": "best",
+              "feedback": "✅ 雙重視角＋高情商滿分！微笑肯認對方顧慮，順勢帶出『短時流動攤位＋管理處陪同背書』，完美化解派傳單僵局！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「哦……咁陳同學話驚無人嚟，不如我哋就只派傳單好唔好呀？」",
+              "quality": "vague",
+              "feedback": "⚠️ 輕易放棄工作坊題目要求，錯過咗展現解難同管理方合作視野嘅機會。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "陳同學提醒長者怕悶同擔心陌生人真係好現實！為咗解決呢一點，我哋可以改喺屋苑涼亭設十五分鐘輕鬆流動攤位，並請屋苑管理處協助貼通告同派職員陪同，咁長者會安心又樂意參加。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 主動邀請安靜組員加入（團隊加分位 +1🌟）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學默默喺紙上畫咗一個雪櫃同屋苑大堂，但望一望大家仲未敢插口…）",
+          "coachPrompt": "時間過咗大半，你留意到林同學（🐰）仲未講過話！點樣自然親切邀請佢表態？",
+          "choices": [
+            {
+              "text": "「喂林同學，你淨係畫畫唔出聲點得呀，快啲講句建議啦就到鐘啦！」",
+              "quality": "weak",
+              "feedback": "⚠️ 語氣太有壓迫感，會令害羞同學更加緊張唔敢發言。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「你係咪同意管理處貼通告？同意點個頭我哋就收隊啦。」",
+              "quality": "vague",
+              "feedback": "⚠️ 幫對方代言兼只問係或唔係，未能真正邀請佢貢獻新想法。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「我哋傾到義工小劇場同管理處配合宣傳；林同學，頭先見你喺筆記紙寫咗啲好有心思嘅構思，對於點樣令長者返到屋企遇事都記得求助，你點睇呀？好想聽下你分享！」",
+              "quality": "best",
+              "feedback": "🌟 獲得團隊加分 +1 🌟！溫柔點出進度並給出具體開放問題（返到屋企遇事點求助），令林同學安心講出實用延伸設計！",
+              "bonusStar": 1
+            }
+          ],
+          "sampleSpokenReply": "我哋傾到義工小劇場同管理處配合宣傳。林同學見你好細心記低筆記，對點樣令長者返到屋企遇事都記得求助，你有咩好點子呀？好想聽下你嘅分享！"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合雙重視角漂亮收尾",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你問我……我覺得可以送一塊磁鐵貼紙俾公公婆婆貼喺雪櫃門，上面印大隻防騙熱線、屋苑管理處電話同『先問家人』提示，返到屋企日日見到就唔易中招。」",
+          "coachPrompt": "好貼心嘅「雪櫃磁鐵求助貼紙」！請用最後 20 秒統合 3 位組員貢獻＋雙重視角收尾：",
+          "choices": [
+            {
+              "text": "「多謝各位嘅好點子！總結我哋『長幼防騙工作坊』共識：個人義工層面，採納黃同學嘅小劇場一對一模擬配大字口訣卡，並送出林同學構思嘅『雪櫃磁鐵求助貼』方便返屋企記牢；屋苑管理層面，回應陳同學關注，改設十五分鐘流動輕鬆攤位並由管理處提前出通告同陪同協助，建立信任。大家同意嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 滿分領袖總結！清楚分為「個人義工層面＋屋苑管理層面」雙重視角，同時逐一點名肯定 3 位隊友貢獻！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁我哋最後決定送雪櫃貼紙俾長者就完，多謝各位同老師。」",
+              "quality": "vague",
+              "feedback": "⚠️ 遺漏小劇場模擬同屋苑管理處協助背書等關鍵步驟，總結唔夠完整。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「我哋全部人都認為派防騙傳單最快最方便，討論完畢！」",
+              "quality": "weak",
+              "feedback": "⚠️ 與小組達成嘅工作坊互動共識完全相反，顯得無專心聽隊友意見。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結我哋長幼防騙工作坊共識：義工層面結合黃同學嘅一對一小劇場模擬、大字口訣卡，以及林同學提議嘅雪櫃磁鐵求助貼；管理層面則採納陳同學顧慮，設十五分鐘流動攤位並由屋苑管理處出通告陪同，大家同意嗎？多謝各位！"
+        }
+      ],
+      "selfCheckItems": [
+        "肯定黃同學時，我有覆述「小劇場＋一對一模擬假連結」再補充口訣卡",
+        "被陳同學質疑參與度時，我微笑零嘆氣並帶出屋苑管理處配合方案",
+        "我有主動邀請林同學發言，並用「義工＋管理方」雙重視角完整總結"
+      ]
+    },
+    {
+      "id": "W03_M3",
+      "num": 3,
+      "dayLabel": "Day 3",
+      "buildingSlot": "shop_3",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "3.漂書大堂館",
+      "shopName": "3. 社區漂書大堂館",
+      "signSubtitle": "共享閱讀朗讀＋責任思辨",
+      "missionTitle": "Day 3｜Part i 英語個人面見：屋苑大堂社區漂書箱與共享精神",
+      "icon": "📚",
+      "npcKey": "hoot",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣令「社區漂書」回答有生活畫面又顯責任感？",
+        "whyAsked": "名校重視學生有否把「環保＋閱讀＋社區信任」連成日常習慣。考官同時聽你讀連讀短句（such as 'lift lobby', 'trade pre-loved books'）流唔流暢，同問到「如果有人整爛書／唔還書點算」時你有幾成熟理性。",
+        "howToStructure": "① 先用 15 秒默讀標記長字重音與 -ed/-s ② 朗讀維持自然連貫起伏，切勿逐字機械斷開 ③ 追問用「立場 ➔ 具體改善機制（個人自律＋鄰里管理）➔ 社區收穫」回答。",
+        "keyReminder": "記得讀清 launched (/t/)、mended (/ɪd/) 同 throughout (/θ/)，語調帶出溫暖故事感！"
+      },
+      "notes": [
+        {
+          "icon": "🔊",
+          "title": "三組易錯尾音＋重音",
+          "body": "留意過去式清音 launched (/t/)、額外音節 mended (/ɪd/)、濁複數 neighbours (/z/)，以及多音節重音 generosity (-ROS-)。",
+          "highlight": "長字放慢拆音節順讀，字尾乾脆交代！"
+        },
+        {
+          "icon": "🏗️",
+          "title": "雙重視角延伸去英文追問",
+          "body": "答社區共享難題時，可以講 'On one hand, readers should..., and on the other hand, helpers can...'，即時顯出中學生思辨水準！",
+          "highlight": "個人自律＋管理維護並重最有說服力！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Shared Stories Beside the Lift",
+        "passagePlain": "Beside the bright lifts of three neighbouring apartment blocks, painted wooden cabinets now invite busy residents to trade pre-loved books freely. Last spring, a group of primary pupils launched this simple exchange corner after noticing that thick storybooks often gathered dust on home shelves once children finished reading them. Every weekend, student helpers tidy the neatly stacked rows, wipe dusty corners carefully, and attach cheerful recommendation notes inside favourite adventures. Parents pause cheerfully between errands, grandparents borrow large-print travel guides, and younger siblings discover colourful science picture books without spending a single dollar. When one caring resident accidentally left a torn cover behind, neighbours mended the spine cleanly instead of complaining loudly. These modest lobby libraries quietly reduce household waste, spark friendly conversations between unfamiliar floors, and strengthen mutual trust throughout the building. Small acts of shared generosity transform ordinary hallways into welcoming spaces where stories connect every generation warmly.",
+        "passageChunked": "Beside the bright lifts // of three neighbouring apartment blocks, // painted wooden cabinets now invite busy residents // to trade pre-loved books freely. // Last spring, // a group of primary pupils launched // this simple exchange corner // after noticing that thick storybooks often gathered dust on home shelves // once children finished reading them. // Every weekend, // student helpers tidy the neatly stacked rows, // wipe dusty corners carefully, // and attach cheerful recommendation notes inside favourite adventures. // Parents pause cheerfully between errands, // grandparents borrow large-print travel guides, // and younger siblings discover colourful science picture books // without spending a single dollar. // When one caring resident accidentally left a torn cover behind, // neighbours mended the spine cleanly // instead of complaining loudly. // These modest lobby libraries quietly reduce household waste, // spark friendly conversations between unfamiliar floors, // and strengthen mutual trust throughout the building. // Small acts of shared generosity // transform ordinary hallways into welcoming spaces // where stories connect every generation warmly.",
+        "targetSecRange": [
+          54,
+          90
+        ],
+        "trickyWords": [
+          {
+            "word": "launched",
+            "phonetic": "/lɔːntʃt/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "ch 後接 -ed 讀短促清音 /t/，單音節唔好拖長成 launch-ed。"
+          },
+          {
+            "word": "mended",
+            "phonetic": "/ˈmen.dɪd/",
+            "category": "字尾 -ed (/ɪd/)",
+            "tip": "d 結尾動詞必須清晰讀出額外 /ɪd/ 音節。"
+          },
+          {
+            "word": "neighbours",
+            "phonetic": "/ˈneɪ.bəz/",
+            "category": "字尾複數 -s (/z/)",
+            "tip": "英式拼寫 neighbours，尾音讀清楚濁音 /z/ 避免變成單數。"
+          },
+          {
+            "word": "throughout",
+            "phonetic": "/θruːˈaʊt/",
+            "category": "咬舌音 th ＋ 雙母音",
+            "tip": "字首咬舌 /θ/，緊接長 /uː/ 與 /aʊt/，自然連貫讀出！"
+          },
+          {
+            "word": "generosity",
+            "phonetic": "/ˌdʒen.əˈrɒs.ə.ti/",
+            "category": "多音節字重音",
+            "tip": "主重音落喺第三音節 -ROS-，開頭係軟音 /dʒ/ 唔係硬 g。"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W03_M3_Q1",
+          "question": "In the passage, student helpers put cheerful recommendation notes inside favourite books. If you donated one book to your lobby box, what would you write?",
+          "coachHints": {
+            "standpoint": "I would choose a story that taught me courage or curiosity and write a short, encouraging note without spoiling the ending.",
+            "personalExample": "For example, I might briefly describe one surprising turning point from a science mystery or adventure book I enjoyed, plus why I think both kids and parents would smile while reading it.",
+            "takeaway": "A warm handwritten note makes a shared book feel like a gift from a friend rather than just an old object."
+          },
+          "sampleResponse": "I would donate an inspiring adventure or science mystery book and slip a short handwritten note inside the front cover. Without spoiling the ending, I would explain which brave choice surprised me most and wish the next reader happy reading. A warm personal note turns an ordinary book swap into a friendly neighbourhood greeting."
+        },
+        {
+          "id": "W03_M3_Q2",
+          "question": "What if some residents take books from the exchange box and never return them? How could the estate solve that kindly?",
+          "coachHints": {
+            "standpoint": "Instead of locking the box or posting angry warnings, I think gentle reminders and shared ownership work far better.",
+            "personalExample": "Just like organizing team resources during {{stemAchievementTag}}, putting up a friendly sign saying 'Take one, share one when you can' and inviting student volunteers to run monthly tidy-up days keeps the shelf balanced.",
+            "takeaway": "Trust combined with simple visual reminders encourages honesty while keeping the corner welcoming."
+          },
+          "sampleResponse": "Instead of closing the box or writing angry warning signs, I believe combining gentle trust with simple management works much better. A cheerful poster reminding neighbours to borrow and swap when ready, paired with a monthly student helper tidy-up day and donation basket, keeps the shelf fresh without discouraging anyone."
+        },
+        {
+          "id": "W03_M3_Q3",
+          "question": "How does a small lobby project like this teach students qualities they will also need at {{targetSchoolLabel}}?",
+          "coachHints": {
+            "standpoint": "Running a community shelf teaches consistency, empathy for different age groups, and calm problem-solving.",
+            "personalExample": "Like serving responsibly during {{leadershipTag}}, tidying the cabinet even on ordinary weekends shows that real leadership means caring quietly behind the scenes, not only holding big titles.",
+            "takeaway": "Those steady habits help new secondary students contribute warmly to both classmates and clubs."
+          },
+          "sampleResponse": "A simple lobby library teaches steady responsibility, empathy, and teamwork. Showing up on ordinary weekends to sort shelves, fix torn spines, and choose large-print books for seniors proves that leadership happens quietly behind the scenes. Bringing that caring attitude into secondary school helps everyone feel part of a supportive campus."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀漂書短文時，我有讀清 launched / mended / neighbours / throughout / generosity",
+        "回答「唔還書點算」時，我有提出溫和提醒＋管理維護雙向解法（無抱怨語氣）",
+        "回答追問時有真實畫面同個人體會，語速穩定唔趕口"
+      ]
+    },
+    {
+      "id": "W03_M4",
+      "num": 4,
+      "dayLabel": "Day 4",
+      "buildingSlot": "shop_4",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "4.港鐵禮儀議廳",
+      "shopName": "4. 港鐵禮儀協調廳",
+      "signSubtitle": "讓座衝突雙重視角實戰",
+      "missionTitle": "Day 4｜Part ii 粵語小組討論：港鐵讓座指責——學生與職員各自應如何處理？",
+      "icon": "🚇",
+      "npcKey": "mochi",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點解呢條係經典「雙重視角」名校考題？",
+        "whyAsked": "題目明確問「當事學生」同「港鐵職員」各自應該點做！考官專睇有無組員只顧講其中一邊漏咗另一邊，亦測試你遇上乘客公開指責時識唔識冷靜降溫、顧及自身安全同尊重「隱形需要」。",
+        "howToStructure": "① 先肯定隊友對學生情緒處理嘅具體意見 ② 遇搶話主張「還口拍片」或「一律趕落車」，微笑零嘆氣化解 ③ 拉安靜組員補充「港鐵職員」制度同廣播角色 ④ 清晰分成『學生＋職員』兩邊總結。",
+        "keyReminder": "千祈唔好漏答任何一邊！一句「就當事學生而言……而港鐵職員方面……」即刻令條理滿分！"
+      },
+      "notes": [
+        {
+          "icon": "🎒",
+          "title": "當事學生視角：禮貌・安全・護隱私",
+          "body": "保持冷靜唔好大聲還口！如果無不適就主動微笑讓座；如果真係身體唔舒服，溫和講出原因兼保護自己，必要時轉去下一卡或按車廂對講機求助。",
+          "highlight": "切忌拍片上網公審或同陌生乘客鬥大聲！"
+        },
+        {
+          "icon": "🚉",
+          "title": "港鐵職員視角：調停・核實・教育",
+          "body": "先隔開雙方冷靜語氣、留意學生是否安全或需要休息；之後喺月台／車廂廣播溫馨提醒「關愛座歡迎有隱形需要人士使用」，促進互相體諒。",
+          "highlight": "職員角色係中立調停與安全保障，唔係偏幫大聲嗰方！",
+          "isHighlight": true
+        }
+      ],
+      "discussionPrompt": "討論題目：「港鐵車廂內有乘客因讓座問題大聲指責穿著校服嘅學生，當事學生同港鐵職員各自應該點做？」",
+      "brainstormAngles": [
+        "🙋 當事學生：零還口冷靜降溫、禮貌說明自身情況或主動讓座、若感威脅即時移往安全位置並按求助鐘",
+        "🚉 港鐵職員：迅速分隔雙方保障安全、中立聆聽兩邊說法、提供備用座位／協助，並透過廣播溫和宣傳互諒",
+        "💡 預防文化：宣傳「關愛座給任何有需要人士（包括不適或疲倦人士）」，減少只憑外表判斷嘅誤會"
+      ],
+      "peers": {
+        "supportive": {
+          "name": "黃同學 (友善型)",
+          "avatar": "🐶",
+          "trait": "提醒當事學生先穩住情緒同顧及自身安全"
+        },
+        "dominant": {
+          "name": "陳同學 (搶話型)",
+          "avatar": "🦁",
+          "trait": "好嬲話應該即刻拍片駁嘴兼要求趕走乘客"
+        },
+        "quiet": {
+          "name": "林同學 (安靜型)",
+          "avatar": "🐰",
+          "trait": "一直諗緊港鐵職員點樣喺長遠減低呢類誤會"
+        }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定組員＋切換職員視角",
+          "speakerRole": "supportive",
+          "peerSpeech": "「我覺得嗰位學生千祈唔好大聲還口，如果自己身體無問題就禮貌起身讓位；如果真係發燒或唔舒服，應該平靜講清楚原因，唔好越鬧越激動。」",
+          "coachPrompt": "輪到 {{playerName}} 接話！先肯定黃同學講學生冷靜溝通嘅具體亮點，再自然帶出「安全保障」或「港鐵職員視角」：",
+          "choices": [
+            {
+              "text": "「我非常認同黃同學先處理學生冷靜溝通同說明真實需要，呢一點確實最有效降溫！順住安全考量，如果對方繼續激動，學生應慢慢行去靠近車門對講機位求助，同時我哋亦要睇下港鐵職員點樣即場接手調停。」",
+              "quality": "best",
+              "feedback": "✅ 條理清晰極具大局觀！精準覆述對方「冷靜溝通／說明需要」重點，再自然補上安全位置並開啟「港鐵職員」另一半題目視角！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「係呀你講得好好，我好贊成唔好鬧交，咁做學生真係要忍讓啲啦。」",
+              "quality": "vague",
+              "feedback": "⚠️ 讚美空泛兼未回應題目下半部分「港鐵職員應該點做」，亦無講清遇險安全做法。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「其實學生唔舒服點解仲要解釋？直接戴起耳機唔理佢咪算囉。」",
+              "quality": "weak",
+              "feedback": "⚠️ 完全忽略對方善意建議，而且戴耳機無視對方有時反而會激怒乘客令衝突升級。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好認同黃同學提到學生要冷靜溝通同講清楚自己有冇唔舒服，確實最能降溫！同時如果對方依然激動，學生要行近車廂對講機保安全，再交由港鐵職員中立接手處理。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 遇衝動意見：保持微笑・零嘆氣拆解",
+          "speakerRole": "dominant",
+          "peerSpeech": "「我覺得咁樣太軟弱啦！畀人當眾鬧仲忍氣吞聲？梗係攞手機拍片反擊放上網，再叫職員即刻趕佢落車先公道啦！」",
+          "smileCue": "😊 情緒教練提醒：陳同學好替學生唔抵所以講得好激動！保持自然微笑、零嘆氣、唔皺眉，先肯定佢想保護公道嘅正義感，再用理性法治同安全角度回應。",
+          "coachPrompt": "{{playerName}} 點樣微笑接住陳同學想「討回公道」嘅心意，同時避免拍片衝突風險？",
+          "choices": [
+            {
+              "text": "（皺眉嘆氣）「你咁做只會火上加油啦！拍片上網放人哋上去自己仲可能犯規，完全唔成熟！」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣兼指責隊友「唔成熟」係小組面試大忌！應該先接納對方想維護公道嘅情緒。",
+              "bonusStar": 0
+            },
+            {
+              "text": "（哦一聲細細聲）「唔……咁或者學生真係拍返幾秒保護自己都無辦法嘅。」",
+              "quality": "vague",
+              "feedback": "⚠️ 無堅持安全冷靜原則，而且未提出港鐵職員嘅正確中立調停做法。",
+              "bonusStar": 0
+            },
+            {
+              "text": "（微笑點頭）「好明白陳同學係好替受委屈學生唔抵，份正義感好真摯！不過拍片公審好容易令雙方衝突升級甚至影響安全；其實交俾港鐵職員即時隔開兩位、冷靜聽雙方解釋同確保學生無受嚇，先至既公道又保障私隱安全。」",
+              "quality": "best",
+              "feedback": "✅ 極高情商！先微笑理解對方保護公道嘅正義感，再冷靜講出拍片升級風險，巧妙切入「港鐵職員中立調停保護私隱」專業角色！",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好明白陳同學係好替受委屈嘅學生唔抵！不過拍片公審容易令衝突升級同影響安全，反而由港鐵職員中立隔開雙方、了解情況同保障學生安心落車或休息，先係最公道安全嘅處理。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 主動邀請安靜組員加入（+1🌟 團隊精神）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學一直細心點頭，手指輕輕指住筆記上寫嘅『廣播』同『隱形需要』四個字…）",
+          "coachPrompt": "距離完結唔多時間，林同學仲未發言！點樣溫柔拉佢加入補完「港鐵職員長遠預防」呢一角？",
+          "choices": [
+            {
+              "text": "「我哋啱啱傾完當事學生冷靜求助同職員即時分隔雙方；林同學，頭先見你一直專心思考長遠預防，你覺得港鐵職員或車廂宣傳點樣做，先可以減少大家誤會隱形需要呀？好想聽你分享！」",
+              "quality": "best",
+              "feedback": "🌟 獲得團隊加分 +1 🌟！短結前面進度＋溫柔問具體長遠問題，俾足尊重令安靜隊友自信分享好點子！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「林同學你唔講我哋就直接總結啦，時間唔等人㗎喎！」",
+              "quality": "weak",
+              "feedback": "⚠️ 剝奪安靜組員發言機會並催促，會扣減團隊協作分。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「你講下港鐵職員做得好唔好啦？隨便講兩句呀！」",
+              "quality": "vague",
+              "feedback": "⚠️ 問題太模糊太急，俾一個具體方向（例如點減低隱形需要誤會）會更容易幫隊友接話。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我哋傾到當事學生安全求助同職員即場調停。林同學見你一直好專心思考，對港鐵方面可以點樣宣傳減少對隱形需要嘅誤會，你有咩睇法呀？"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 清晰雙重視角總結收尾",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你問我……我覺得港鐵職員除咗即場幫忙調解，平時仲可以用車廂廣播同溫馨卡通貼紙提醒大家：關愛座唔係淨係睇外表年齡，身體唔舒服一樣有需要，等大家多一份同理心。」",
+          "coachPrompt": "好貼心嘅「關愛座隱形需要」宣傳！請喺最後 20 秒分成「當事學生」＋「港鐵職員」雙重視角整合全員共識：",
+          "choices": [
+            {
+              "text": "「咁我哋最後決定叫港鐵貼啲卡通貼紙就搞掂，多謝老師。」",
+              "quality": "vague",
+              "feedback": "⚠️ 只提最後一個點子，漏咗當事學生冷靜做法同職員即場分隔調停兩大核心。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「大家一致同意以後搭港鐵見到有人鬧交就即刻報警解決，討論完畢！」",
+              "quality": "weak",
+              "feedback": "⚠️ 過分誇張且同前面三位同學提出嘅冷靜互諒方案不符。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「多謝各位嘅精彩補充！我哋分開兩邊總結：第一，當事學生採納黃同學建議，冷靜唔還口、有需要就禮貌解釋或讓座，遇到威脅就移往對講機求助；第二，港鐵職員方面，結合陳同學對公道嘅重視同林同學嘅預防構思，即場中立分隔保障安全私隱，長遠透過溫馨廣播同貼紙教育大家尊重隱形需要！大家同意嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 教科書級雙重視角總結！第一學生、第二港鐵職員，逐一串連 3 位組員真實貢獻，語氣沈穩大方！",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結我哋兩邊共識：當事學生保持冷靜唔還口、禮貌溝通需要並善用對講機保安全；港鐵職員就即場中立分隔保護私隱同公道，長遠加推溫馨廣播同貼紙提醒尊重隱形需要。多謝各位！"
+        }
+      ],
+      "selfCheckItems": [
+        "我有同時照顧「當事學生」同「港鐵職員」兩邊視角，無漏答題目",
+        "面對拍片反擊嘅衝動建議，我保持微笑零嘆氣並肯定對方正義感再理性化解",
+        "我有主動邀請林同學補完長遠預防角度，並清楚整合三人共識"
+      ]
+    },
+    {
+      "id": "W03_M5",
+      "num": 5,
+      "dayLabel": "Day 5",
+      "buildingSlot": "shop_5",
+      "missionType": "ENGLISH_INDIVIDUAL",
+      "shortTab": "5.渡輪禮儀站",
+      "shopName": "5. 維港渡輪禮儀站",
+      "signSubtitle": "公共空間朗讀與同理品格",
+      "missionTitle": "Day 5｜Part i 英語個人面見：繁忙渡輪上嘅共享空間與公共禮儀",
+      "icon": "⛴️",
+      "npcKey": "hoot",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣由日常渡輪小畫面講出成熟公民質素？",
+        "whyAsked": "香港學生日日搭港鐵、巴士同渡輪。考官問公共禮儀題時，好欣賞學生留意到「微小但真實」嘅空間細節（書包唔阻路、耳機收細聲、留意拎重物長者），而唔係空泛講 'Everyone should be good'。",
+        "howToStructure": "① 讀穩連讀（例如 glide smoothly、stepped aside）與字尾音 ② 遇 // 意群停頓令故事更有維港微風嘅節奏感 ③ 追問以「具體觀察 ➔ 自己做法 ➔ 對城市氣氛影響」自然作答。",
+        "keyReminder": "特別留意 smoothly 嘅濁咬舌音 /ð/ 同 considerate 嘅重音位置！"
+      },
+      "notes": [
+        {
+          "icon": "🌊",
+          "title": "語調配合畫面節奏",
+          "body": "讀前半段「擠迫喧鬧」時穩實清楚，讀後半段「微笑禮讓、海面平靜」時放鬆帶笑，自然營造故事起伏。",
+          "highlight": "有畫面感嘅朗讀即時脫穎而出！"
+        },
+        {
+          "icon": "🔤",
+          "title": "字尾音＋濁咬舌音 checkpoints",
+          "body": "必讀清 frustrated (/ɪd/)、slipped (/t/)、journeys (/z/)、smoothly (/ð/) 同 considerate (-SID-)。",
+          "highlight": "每個動詞 -ed 同名詞 -s 收音清晰唔漏掉！"
+        }
+      ],
+      "readingAloud": {
+        "passageTitle": "Gentle Voices Across the Harbour",
+        "passagePlain": "Every weekday evening, crowded green ferries glide smoothly across the shimmering harbour, carrying tired commuters, curious tourists, and uniformed students home together. Because the wooden cabin fills rapidly after office hours, small habits shape everyone's comfort during the short crossing. Recently, a group of students noticed how loud phone videos, sprawling backpacks, and blocked doorway steps often frustrated weary passengers after long working days. Rather than ignoring the problem, those teenagers started modelling considerate behaviour calmly on every trip. They slipped heavy schoolbags beside their ankles, lowered headphone volume quietly, and offered window benches swiftly whenever elderly travellers boarded with heavy shopping carts. Before long, other passengers softened their voices, tidied stray wrappers, and exchanged warm smiles across the swaying deck. Public courtesy never depends on strict warning posters alone; instead, respectful choices remind busy city dwellers that shared journeys feel calmer whenever we notice the needs around us.",
+        "passageChunked": "Every weekday evening, // crowded green ferries glide smoothly across the shimmering harbour, // carrying tired commuters, curious tourists, // and uniformed students home together. // Because the wooden cabin fills rapidly after office hours, // small habits shape everyone's comfort during the short crossing. // Recently, // a group of students noticed how loud phone videos, // sprawling backpacks, and blocked doorway steps // often frustrated weary passengers after long working days. // Rather than ignoring the problem, // those teenagers started modelling considerate behaviour calmly on every trip. // They slipped heavy schoolbags beside their ankles, // lowered headphone volume quietly, // and offered window benches swiftly // whenever elderly travellers boarded with heavy shopping carts. // Before long, // other passengers softened their voices, // tidied stray wrappers, // and exchanged warm smiles across the swaying deck. // Public courtesy never depends on strict warning posters alone; // instead, respectful choices remind busy city dwellers // that shared journeys feel calmer // whenever we notice the needs around us.",
+        "targetSecRange": [
+          54,
+          90
+        ],
+        "trickyWords": [
+          {
+            "word": "smoothly",
+            "phonetic": "/ˈsmuːð.li/",
+            "category": "濁咬舌音 th (/ð/)",
+            "tip": "舌尖輕貼上齒背震動聲帶發濁音 /ð/，切忌讀成清音 /θ/ 或 'smood-ly'。"
+          },
+          {
+            "word": "frustrated",
+            "phonetic": "/frʌsˈtreɪ.tɪd/",
+            "category": "字尾 -ed (/ɪd/)",
+            "tip": "t 結尾必讀額外 /ɪd/ 音節，主重音穩落 -TRA-。"
+          },
+          {
+            "word": "slipped",
+            "phonetic": "/slɪpt/",
+            "category": "字尾 -ed (/t/)",
+            "tip": "短元音 /ɪ/ 配清音 /t/ 單音節收尾，唔好誤讀成長音 'sleeped'。"
+          },
+          {
+            "word": "considerate",
+            "phonetic": "/kənˈsɪd.ər.ət/",
+            "category": "多音節字重音",
+            "tip": "重音放第二音節 -SID-，最後 -ate 讀輕弱音 /ət/ 而唔係 /eɪt/！"
+          },
+          {
+            "word": "journeys",
+            "phonetic": "/ˈdʒɜː.niz/",
+            "category": "字尾複數 -s (/z/)",
+            "tip": "ey 結尾直接加濁音 /z/，長元音 /ɜː/ 保持飽滿穩定。"
+          }
+        ]
+      },
+      "followUpQuestions": [
+        {
+          "id": "W03_M5_Q1",
+          "question": "In the passage, the students wore uniforms and started modelling considerate behaviour themselves. Why does setting a quiet example matter more than warning posters?",
+          "coachHints": {
+            "standpoint": "In my opinion, seeing a real person act kindly naturally inspires others to copy that habit without feeling scolded.",
+            "personalExample": "Just like reminding younger pupils gently during {{leadershipTag}}, quietly putting a backpack by my feet or lowering my voice makes strangers smile and relax far faster than pointing at strict rules.",
+            "takeaway": "Good manners spread warmly when we practise them first instead of waiting for someone else."
+          },
+          "sampleResponse": "In my opinion, quiet role-modelling works much better than strict posters because people naturally copy warm behaviour they see around them. Whenever a uniformed student slips a heavy bag off the aisle and smiles while offering a seat, the whole cabin feels calmer. Kind actions speak louder than loud signs."
+        },
+        {
+          "id": "W03_M5_Q2",
+          "question": "When someone plays a loud video on a ferry or bus near you, how should a student handle the situation politely?",
+          "coachHints": {
+            "standpoint": "I would stay calm, smile politely, and avoid staring angrily or speaking rudely to a stranger.",
+            "personalExample": "If it genuinely disturbs nearby passengers, I could kindly say 'Excuse me, would you mind lowering the volume a little?'—or ask staff gently if the person reacts strongly, keeping my own safety first.",
+            "takeaway": "Respectful words paired with sensible safety protect both peace and kindness in public spaces."
+          },
+          "sampleResponse": "I would stay calm and never glare angrily or argue with a stranger. If the sound truly bothered nearby passengers, I could politely say, 'Excuse me, could you kindly lower the volume a little?' However, if someone reacted sharply, I would step aside quietly and ask ferry staff for help so everyone stays safe."
+        },
+        {
+          "id": "W03_M5_Q3",
+          "question": "What does 'shared public space' mean to you in a crowded city like Hong Kong?",
+          "coachHints": {
+            "standpoint": "To me, a shared public space means a place belonging equally to everyone—young pupils, tired workers, tourists, and seniors alike.",
+            "personalExample": "Because Hong Kong is lively and compact, small habits like queueing neatly, keeping walkways clear, and tidying stray litter immediately help hundreds of strangers feel comfortable.",
+            "takeaway": "Caring for shared spaces turns a crowded city into a welcoming home."
+          },
+          "sampleResponse": "To me, a shared public space belongs equally to everyone, from tired commuters and tourists to senior citizens and students. Because Hong Kong is so busy and compact, simple daily choices like queueing neatly, tucking bags aside, and keeping exits clear make life smoother for everyone. Mutual respect turns crowded journeys into welcoming ones."
+        }
+      ],
+      "selfCheckItems": [
+        "朗讀渡輪短文時，我有讀清 smoothly / frustrated / slipped / considerate / journeys",
+        "回答「陌生人開大聲睇片」時我有兼顧「禮貌表達＋安全向職員求助」",
+        "表達香港公共空間觀察時語氣自然有畫面，眼神接觸穩定"
+      ]
+    },
+    {
+      "id": "W03_M6",
+      "num": 6,
+      "dayLabel": "Day 6",
+      "buildingSlot": "shop_6",
+      "missionType": "CANTONESE_GROUP",
+      "shortTab": "6.長幼朗讀議廳",
+      "shopName": "6. 跨代朗讀議事廳",
+      "signSubtitle": "社區圖書館雙重視角討論",
+      "missionTitle": "Day 6｜Part ii 粵語小組討論：社區圖書館週末『青少年朗讀陪伴長者時段』",
+      "icon": "👴",
+      "npcKey": "barnaby",
+      "estimatedMins": 12,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣兼顧「長幼暖心陪伴」同「圖書館管理需要」？",
+        "whyAsked": "圖書館本質要保持安靜，而朗讀陪伴又需要開聲傾談！考官專睇你會唔會只講「好有意義一定要搞」，定係懂得運用雙重視角解決場地隔音、義工培訓同預約流程等真實管理細節。",
+        "howToStructure": "① 先肯定隊友講到跨代溫暖陪伴嘅具體意義 ② 遇陳同學擔心「吵親其他讀者」，微笑零嘆氣拆解空間安排 ③ 邀請林同學構思書籍／培訓配合 ④ 總結「長幼受惠＋圖書館管理妥當」方案。",
+        "keyReminder": "記得同時兼顧『青少年＋長者嘅得著』同『其他安靜溫習讀者嘅權利』，先係高班折衷方案！"
+      },
+      "notes": [
+        {
+          "icon": "📖",
+          "title": "長幼層面：雙向滋養",
+          "body": "長者視力轉弱但喜歡聽故事與報章交流；青少年則可訓練普通話／粵語／英語清晰朗讀、聆聽耐性同跨代同理心。",
+          "highlight": "強調「雙贏共融」比單向施捨高層次得多！"
+        },
+        {
+          "icon": "🤫",
+          "title": "圖書館管理視角：分區・預約・選書",
+          "body": "利用獨立活動室隔音、設 45 分鐘預約時段控制人數、準備大字版經典散文或歷史圖片書，完全唔會打擾靜讀區學生。",
+          "highlight": "顧及其他安靜讀者權益即刻贏盡考官好感！",
+          "isHighlight": true
+        }
+      ],
+      "discussionPrompt": "討論題目：「社區圖書館應否增設週末『青少年朗讀陪伴長者時段』？」",
+      "brainstormAngles": [
+        "❤️ 跨代價值：緩解獨居長者孤單、改善視力弱長者接觸閱讀嘅困難，同時練學生表達力與耐性",
+        "🔇 管理顧慮：擔心朗讀聲影響溫習中嘅學生與市民、人流過多導致座位緊張",
+        "⚙️ 雙贏設計：安排於獨立隔音活動室、週末上午非高峰設 45 分鐘預約時段、由館員協助培訓同精選讀物"
+      ],
+      "peers": {
+        "supportive": {
+          "name": "黃同學 (友善型)",
+          "avatar": "🐶",
+          "trait": "欣賞朗讀陪伴幫到視力弱嘅長者同減輕孤單"
+        },
+        "dominant": {
+          "name": "陳同學 (搶話型)",
+          "avatar": "🦁",
+          "trait": "擔心圖書館變嘈雜街市，影響學生溫習考公開試"
+        },
+        "quiet": {
+          "name": "林同學 (安靜型)",
+          "avatar": "🐰",
+          "trait": "細心考慮點樣簡化培訓同揀啱長者鍾意嘅書籍"
+        }
+      },
+      "rounds": [
+        {
+          "roundNum": 1,
+          "skillKey": "SPECIFIC_AFFIRMATION",
+          "skillTitle": "第 1 回合｜🎯 具體肯定雙向意義再補實用層面",
+          "speakerRole": "supportive",
+          "peerSpeech": "「我覺得好應該設立呀！好多公公婆婆眼濛睇細字好辛苦，平日又未必有人陪佢哋傾偈；如果有青少年讀故仔同舊報紙俾佢哋聽，佢哋一定好開心，感覺被社區記住。」",
+          "coachPrompt": "輪到 {{playerName}} 回應！請先覆述黃同學嘅具體亮點，再補充對「青少年自身」嘅雙贏價值：",
+          "choices": [
+            {
+              "text": "「我非常同意黃同學點出好多眼濛長者需要聲音陪伴，呢份關懷真係好溫暖！從另一角度睇，對青少年都好有得著——可以訓練清晰發音同聆聽長者故事，令閱讀變成真正雙向嘅跨代交流。」",
+              "quality": "best",
+              "feedback": "✅ 雙贏視野滿分！先具體肯定「解決眼濛長者閱讀困難與孤單」，再順勢補上「青少年練口才＋聽生命故事」雙向價值！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「好呀黃同學講得好啱！圖書館都應該多搞啲唔同活動，我好支持。」",
+              "quality": "vague",
+              "feedback": "⚠️ 太簡短空泛，無具體點出對方講到『眼濛長者＋情感陪伴』嘅關鍵痛點。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「老人家想聽故仔返屋企叫屋企人讀唔得咩，圖書館唔應該做呢啲嘢。」",
+              "quality": "weak",
+              "feedback": "⚠️ 欠缺同理心（好多獨居或雙老長者平日無人陪伴），亦太武斷否定隊友觀點。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我好認同黃同學提到呢個時段能幫到眼濛長者同陪伴佢哋！其實呢個活動仲係雙向共融，青少年一樣可以練好發音表達同聽長者分享人生故事。"
+        },
+        {
+          "roundNum": 2,
+          "skillKey": "CALM_INTERRUPTION",
+          "skillTitle": "第 2 回合｜😊 面對「吵到溫習」反對：微笑零嘆氣解難",
+          "speakerRole": "dominant",
+          "peerSpeech": "「停一停先啦！圖書館本質係安靜睇書溫習嘅地方嚟㗎！你哋成班人周末喺度大聲朗讀，啲中學生溫書點集中精神呀？根本兩邊有衝突！」",
+          "smileCue": "😊 情緒教練提醒：陳同學好緊張「圖書館要安靜」呢個核心原則！保持放鬆微笑、零嘆氣，肯定佢保護其他讀者權利嘅細心，再提出場地管理解法！",
+          "coachPrompt": "{{playerName}} 點樣微笑化解陳同學嘅憂慮，展示「圖書館管理方」可行安排？",
+          "choices": [
+            {
+              "text": "「哦……可能你講得啱，如果真係好嘈不如叫佢哋去公園讀好過啦。」",
+              "quality": "vague",
+              "feedback": "⚠️ 太易退縮轉移去公園（天氣同安全不便長者），錯過喺圖書館制度內解決空間衝突嘅機會。",
+              "bonusStar": 0
+            },
+            {
+              "text": "（皺眉微嘆氣）「唔好咁自私啦！溫書日日都可以搵地方，俾長者每個禮拜開心一個鐘都唔得呀？」",
+              "quality": "weak",
+              "feedback": "⚠️ 嘆氣＋批評隊友「自私」係絕對紅牌！尊重其他讀者安靜權係十分合理嘅論點。",
+              "bonusStar": 0
+            },
+            {
+              "text": "（微笑點頭）「多謝陳同學提醒我哋一定要保障靜讀區溫習同學嘅安靜環境！從圖書館管理角度其實好易平衡：只需將活動放喺獨立隔音活動室，固定於週末上午非高峰設 45 分鐘預約時段，就完全唔會打擾大堂溫書嘅讀者啦！」",
+              "quality": "best",
+              "feedback": "✅ 管理思維極出色！零嘆氣微笑肯定『保障溫習讀者安靜權利』，再用『獨立隔音活動室＋上午非高峰預約』一舉化解衝突！",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "多謝陳同學提醒保障溫習讀者嘅安靜權利！圖書館管理其實好容易做到雙贏：將朗讀時段安排喺獨立隔音活動室，並固定週末上午非高峰做四十五分鐘預約，就完全唔會影響大堂安靜。"
+        },
+        {
+          "roundNum": 3,
+          "skillKey": "INVITE_QUIET_PEER",
+          "skillTitle": "第 3 回合｜🤝 主動邀請安靜組員加入（團隊加分位 +1🌟）",
+          "speakerRole": "quiet",
+          "peerSpeech": "（林同學輕輕點頭好似認同隔音活動室，但寫低咗「選書」同「簡短培訓」幾個字仲未開口…）",
+          "coachPrompt": "陳同學同黃同學各有重點，現在仲有空間請一直未出聲嘅林同學（🐰）補完實務細節！",
+          "choices": [
+            {
+              "text": "「林同學你唔講好浪費㗎喎，快啲講句贊唔贊成啦！」",
+              "quality": "weak",
+              "feedback": "⚠️ 催促施壓唔會令安靜組員安心表達具體好主意。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「我哋傾好咗雙贏價值同隔音活動室管理安排；林同學，頭先見你好細心記住細節，如果你負責籌備，你覺得喺『揀書』或者『青少年義工準備』方面有咩貼士令長者同學生都更舒服呀？」",
+              "quality": "best",
+              "feedback": "🌟 獲得團隊加分 +1 🌟！總結進度再點出開放具體問題，引導安靜組員從『選書／培訓』層面發亮！",
+              "bonusStar": 1
+            },
+            {
+              "text": "「既然林同學無反對隔音房，咁我哋當全組贊成準備完場啦！」",
+              "quality": "vague",
+              "feedback": "⚠️ 無真正聽取隊友聲音就當佢同意，錯過寶貴團隊互動。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "我哋傾到活動嘅雙贏價值同隔音室管理安排。林同學見你好細心記筆記，如果喺揀書或者義工準備方面，你有咩好貼士令長者同青少年都更舒服呀？"
+        },
+        {
+          "roundNum": 4,
+          "skillKey": "SUMMARY_CONSENSUS",
+          "skillTitle": "第 4 回合｜🏁 整合長幼與管理方雙贏共識",
+          "speakerRole": "quiet",
+          "peerSpeech": "「多謝你問我……我覺得館員可以預先準備大字版經典散文、香港舊照片故事集同輕量聲音訓練卡，教青少年讀慢啲、讀完留幾分鐘俾長者分享感受，咁就唔會變單方面讀書。」",
+          "coachPrompt": "超溫暖又有質素嘅選書＋雙向交流貼士！請用最後 20 秒統合 3 位組員貢獻收尾：",
+          "choices": [
+            {
+              "text": "「總結我哋一致贊成社區圖書館試辦週末『青少年朗讀陪伴長者時段』：第一，發揮黃同學提出嘅聲音關懷與跨代雙贏交流；第二，回應陳同學關注，由管理方設於獨立隔音室、安排週末上午 45 分鐘預約時段以保護靜讀區；第三，採納林同學建議，由館員預選大字版經典讀物及香港舊照書、加設簡短語速培訓並預留長者回應時間！大家同意嗎？多謝各位！」",
+              "quality": "best",
+              "feedback": "✅ 圓滿滿分總結！清楚分三點串起『跨代價值＋管理方案＋選書互動』，每位組員嘅名字同貢獻無一遺漏！",
+              "bonusStar": 0
+            },
+            {
+              "text": "「咁我哋最後決定揀舊照片書讀俾老人家聽，討論完成，謝謝！」",
+              "quality": "vague",
+              "feedback": "⚠️ 遺漏獨立隔音活動室同保護靜讀區等關鍵管理措施。",
+              "bonusStar": 0
+            },
+            {
+              "text": "「大家都同意每星期日開放全個圖書館大廳大聲朗讀，多謝老師！」",
+              "quality": "weak",
+              "feedback": "⚠️ 明顯聽錯共識，直接違反保護其他安靜讀者嘅核心結論。",
+              "bonusStar": 0
+            }
+          ],
+          "sampleSpokenReply": "總結我哋共識：支持圖書館試辦跨代朗讀時段，兼顧黃同學提到嘅聲音關懷同雙向交流；管理方採納陳同學關注，使用獨立隔音活動室並設週末上午預約制保護靜讀區；內容就跟隨林同學提議，精選大字經典與舊照書並預留互動時間，謝謝各位！"
+        }
+      ],
+      "selfCheckItems": [
+        "肯定黃同學時，我有指出「幫到眼濛長者＋青少年雙向成長」具體好處",
+        "面對擔心吵親溫習同學嘅質疑，我微笑零嘆氣並提出獨立隔音室＋預約制",
+        "我有主動邀請林同學補完選書／培訓細節，並完整總結三位隊友貢獻"
+      ]
+    },
+    {
+      "id": "W03_M7",
+      "num": 7,
+      "dayLabel": "Day 7",
+      "buildingSlot": "town_hall",
+      "missionType": "ETIQUETTE_CHECK",
+      "shortTab": "🏛️ 禮儀與時事館",
+      "shopName": "🏛️ 禮儀與時事總部",
+      "signSubtitle": "進退場禮儀＋長幼數碼安全快答",
+      "missionTitle": "Day 7｜面試禮儀五步曲 ＆ 時事微訓練：青少年義工教長者數碼安全",
+      "icon": "🏛️",
+      "npcKey": "kk",
+      "estimatedMins": 10,
+      "preCoachTip": {
+        "title": "30 秒啟導錦囊：點樣將「跨代關愛氣度」帶入面試房每一秒？",
+        "whyAsked": "經過成個禮拜嘅社區關愛與雙重視角訓練，最後一關檢視你嘅真誠儀態。考官透過敲門眼神、微笑坐姿、零嘆氣請重複，同 45 秒時事快答，感受你係咪一位既尊重長輩又具公民責任感嘅中一新生。",
+        "howToStructure": "記熟五連環：「敲門問好 ➔ 坐直微笑望考官 ➔ 零嘆氣禮貌請重複 ➔ 3 步時事快答（立場 ➔ 社區觀察＋雙重視角 ➔ 學生小行動）➔ 致謝雙手推椅道別」！",
+        "keyReminder": "答長幼數碼安全時事題時，自然保持溫和眼神與穩定語速，最易贏得考官讚賞！"
+      },
+      "notes": [
+        {
+          "icon": "🚪",
+          "title": "進退場「黃金十五秒」檢核",
+          "body": "門外輕敲兩聲 ➔ 企定微笑望考官問好 ➔ 待示意才坐椅面三分二 ➔ 完結雙手輕托椅子推入枱底（零聲響）先鞠躬講道別句！",
+          "highlight": "一入房到出門保持一致禮貌最見家教！"
+        },
+        {
+          "icon": "📱",
+          "title": "本週時事快答焦點：長幼數碼安全",
+          "body": "題目：「Youth volunteers teaching digital safety to senior citizens」——記得講出點解需要（防詐騙與孤單）＋雙向合作（學生耐性教學＋屋苑/社區機構支援）。",
+          "highlight": "兼顧個人關愛＋社區管理配合即刻高一個層次！"
+        }
+      ],
+      "checkpoints": [
+        {
+          "stepNum": 1,
+          "title": "Step 1｜敲門與進場問好 (Knock & Greet)",
+          "actionCue": "企喺門外輕敲兩聲 ➔ 開門微笑步入 ➔ 站在椅子旁企直望向考官清晰講：'Good morning, teachers. Thank you very much for inviting me today.'",
+          "pitfallWarning": "🚫 切忌未敲門直接行入、低頭細細聲急講，或未待考官示意就搶先拉開椅子坐低。",
+          "practicePrompt": "即刻企直開聲示範一次自信溫暖嘅進場問好：",
+          "sampleSpoken": "Good morning, teachers. Thank you very much for inviting me today."
+        },
+        {
+          "stepNum": 2,
+          "title": "Step 2｜端正坐姿與自然眼神 (Upright Posture & Eye Contact)",
+          "actionCue": "坐椅面三分二（背脊挺直不靠椅背）、雙腳平放地面、雙手自然放膝上，微笑望住發問老師。",
+          "pitfallWarning": "🚫 切忌轉動椅子、抖腳、托腮、搓手掌或諗嘢時眼神亂飄上天花板。",
+          "practicePrompt": "挺直坐好保持微笑 10 秒，用清晰自然語速介紹自己嘅社區服務興趣：",
+          "sampleSpoken": "My name is {{playerName}}, and I enjoy learning through teamwork and helping neighbours of different ages feel supported."
+        },
+        {
+          "stepNum": 3,
+          "title": "Step 3｜冷靜抗壓與零嘆氣回應 (Calm Listening & Zero Sighing)",
+          "actionCue": "遇上英文長題聽唔清，或討論時被其他人打斷反駁，保持眉頭舒展微笑，禮貌講：'Pardon me, could you kindly repeat that question?'",
+          "pitfallWarning": "🚫 絕對禁止講 'Huh?'、'啊？'、發出嘆氣聲「唉…」、皺眉頭或翻白眼。",
+          "practicePrompt": "對住螢幕保持輕鬆微笑，開聲練習禮貌請求考官重複問題：",
+          "sampleSpoken": "Pardon me, could you kindly repeat that question? Thank you very much."
+        },
+        {
+          "stepNum": 4,
+          "title": "Step 4｜香港社區時事微快答：青少年義工教長者數碼安全 (45 秒實戰)",
+          "actionCue": "題目（可用英語或粵語練習一次）：'Recently, more youth volunteers have been teaching digital safety to senior citizens. Why is this programme meaningful, and how can schools or estates make it work even better?'",
+          "coachHints": {
+            "standpoint": "Youth volunteers teaching digital safety to senior citizens is deeply meaningful because it protects vulnerable elders from text scams while bringing different generations closer together.",
+            "personalExample": "Just like guiding peers patiently during {{leadershipTag}}, teenage volunteers can sit calmly one-on-one to enlarge text and practise 'pause, check, and ask' cards, while estate offices or libraries provide safe booths and official notices so seniors feel trusting.",
+            "takeaway": "Pairing young people's patience with trusted community management creates a safer, warmer Hong Kong for everyone."
+          },
+          "pitfallWarning": "🚫 避免只講一句 'Old people do not know phones so we should help them'，記得同時講出『意義』加『義工＋屋苑/學校配合』雙重視角！",
+          "practicePrompt": "按下 45 秒錄音，運用「立場 ➔ 個人做法與管理方配合 ➔ 社區收穫」三步作答：",
+          "sampleSpoken": "In my view, youth volunteers teaching digital safety to senior citizens is deeply meaningful because it protects elderly neighbours from clever scams while building warm intergenerational trust. Personally, students can sit patiently one-on-one, enlarge screen text, and practise simple pause, check, and ask cards. Meanwhile, schools and estate offices can provide safe booths and clear notices so elders feel reassured. Combining youthful patience with community support creates a kinder, safer neighbourhood."
+        },
+        {
+          "stepNum": 5,
+          "title": "Step 5｜致謝、雙手輕推椅子與微笑道別 (Thank, Push Chair In & Say Goodbye)",
+          "actionCue": "考官宣布完結後先企起身站定 ➔ 雙手輕扶椅子推回桌下（避免拖出刺耳聲響）➔ 轉向考官微微鞠躬道謝道別再步出課室。",
+          "pitfallWarning": "🚫 切忌唔推返張凳急步衝出門口、單手大力拖凳發出響聲，或未出門已開始嘆氣。",
+          "practicePrompt": "配合起身雙手輕推椅子動作，清晰微笑講完道別句：",
+          "sampleSpoken": "Thank you very much for your time, teachers. Have a lovely day. Goodbye!"
+        }
+      ],
+      "selfCheckItems": [
+        "我已實地開聲完成「敲門問好」及「站起雙手輕推椅子道別」完整動作",
+        "練習期間我有特別留意全程保持微笑、坐直、自然眼神及零嘆氣",
+        "我已用「立場 ➔ 義工＋屋苑雙重視角 ➔ 社區得著」完成 45 秒時事快答"
+      ]
+    }
+  ]
+}
