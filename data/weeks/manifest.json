@@ -1,5 +1,5 @@
 {
-  "currentWeek": "week_02",
+  "currentWeek": "week_03",
   "weeks": [
     {
       "id": "week_01",
@@ -16,6 +16,14 @@
       "title": "Week 2：運動抗逆、時間管理與同理解難",
       "shortLabel": "🗓️ Week 2",
       "themeFocus": "Part i 語速控制與經歷轉折表達｜Part ii 體育與靜觀時間平衡、校園朋輩調解"
+    },
+    {
+      "id": "week_03",
+      "weekNumber": 3,
+      "file": "./data/weeks/week_03.json",
+      "title": "Week 3：社區關愛、跨代共融與公共禮儀",
+      "shortLabel": "🗓️ Week 3",
+      "themeFocus": "Part i 自然連讀與 -ed/-s 發音｜Part ii 雙重視角（個人＋管理方）分析社區難題"
     }
   ]
 }
